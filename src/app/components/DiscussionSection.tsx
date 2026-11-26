@@ -11,6 +11,17 @@ interface DiscussionSectionProps {
 
 const GITHUB_REPO = 'dataradixlabs/github.dataradix.in';
 
+/**
+ * TODO: FIX PROPER CROSS-DEVICE DISCUSSION SYNC
+ * 
+ * Current status:
+ * - Reads from local JSON seed and GitHub Issues API (GET)
+ * - On-page form currently saves to client localStorage (does not sync cross-browser/cross-device)
+ * 
+ * Target Architecture for proper global sync:
+ * - Option A: Free Cloudflare Worker or Vercel serverless function as secure proxy with GITHUB_PAT to post comments to GitHub Issues API.
+ * - Option B: Free serverless database table (Supabase / Cloudflare D1 / KV) to store comments globally with real-time sync.
+ */
 export function DiscussionSection({ problemSlug, problemTitle, githubIssueNumber }: DiscussionSectionProps) {
   const storageKey = `dataradix_discussions_${problemSlug}`;
   const likesCountKey = `dataradix_comment_likes_count_${problemSlug}`;
