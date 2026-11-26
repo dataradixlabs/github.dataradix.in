@@ -57,8 +57,8 @@ export function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-foreground" />
-                <span>San Francisco, CA 94105</span>
+                <MapPin className="w-4 h-4 text-foreground flex-shrink-0" />
+                <span>Bestech Square Tech Tower, Mohali, Punjab, India</span>
               </div>
             </div>
           </div>

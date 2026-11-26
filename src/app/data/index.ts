@@ -1372,9 +1372,9 @@ export const CONTACT_METHODS = [
   {
     icon: MapPin,
     title: 'Visit Us',
-    content: '123 Tech Street',
-    description: 'San Francisco, CA 94105',
-    link: 'https://maps.google.com',
+    content: 'Bestech Square Tech Tower',
+    description: 'Mohali, Punjab, India',
+    link: 'https://maps.google.com/?q=Bestech+Square+Tech+Tower+Mohali',
   },
   {
     icon: Clock,
@@ -1387,11 +1387,11 @@ export const CONTACT_METHODS = [
 
 export const OFFICE_LOCATIONS = [
   {
-    city: 'San Francisco',
-    address: '123 Tech Street, CA 94105',
-    phone: '+1 (234) 567-890',
-    email: 'sf@DataRadix.com',
-    flag: '🇺🇸',
+    city: 'Mohali',
+    address: 'Bestech Square Tech Tower, Punjab, India',
+    phone: '+91 94178 25577',
+    email: 'info@dataradix.in',
+    flag: '🇮🇳',
   },
   {
     city: 'New York',
