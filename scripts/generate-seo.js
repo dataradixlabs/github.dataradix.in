@@ -13,6 +13,7 @@ const staticRoutes = [
   '/about',
   '/services',
   '/case-studies',
+  '/learn',
   '/blog',
   '/contact',
   '/3d-capabilities',
@@ -48,6 +49,13 @@ async function generateSitemap() {
   const baseBlogPostsMatch = dataContent.match(/const BASE_BLOG_POSTS = \[([\s\S]*?)\];/);
   const caseStudiesMatch = dataContent.match(/export const CASE_STUDIES = \[([\s\S]*?)\];/);
 
+  const scalaDataPath = path.resolve(__dirname, '../src/app/data/scalaLeetCode.ts');
+  let scalaSlugs = [];
+  if (fs.existsSync(scalaDataPath)) {
+    const scalaContent = fs.readFileSync(scalaDataPath, 'utf-8');
+    scalaSlugs = [...scalaContent.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
+  }
+
   const extractIds = (block) => {
     if (!block) return [];
     return [...block.matchAll(/id:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
@@ -61,7 +69,8 @@ async function generateSitemap() {
     ...services.map(id => `/services/${id}`),
     ...baseBlogs.map(id => `/blog/${id}`),
     ...queuedBlogIds.map(id => `/blog/${id}`),
-    ...caseStudies.map(id => `/case-studies/${id}`)
+    ...caseStudies.map(id => `/case-studies/${id}`),
+    ...scalaSlugs.map(slug => `/learn/scala/${slug}`)
   ];
 
   const allRoutes = [...new Set([...staticRoutes, ...dynamicRoutes])];

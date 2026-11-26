@@ -26,6 +26,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dataradix.in/learn</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dataradix.in/blog</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -428,5 +434,11 @@
       <image:loc>https://dataradix.in/case-studies/smart-retail-pos-system-development.svg</image:loc>
       <image:title>smart retail pos system development architecture case study</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://dataradix.in/learn/scala/1207-unique-number-of-occurrences</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

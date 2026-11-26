@@ -61,6 +61,7 @@ export function Navbar() {
     { path: '/about', label: 'About' },
     { path: '/services', label: 'Services' },
     { path: '/case-studies', label: 'Case Studies' },
+    { path: '/learn', label: 'Learn' },
     { path: '/blog', label: 'Blog' },
     { path: '/contact', label: 'Contact' },
   ];

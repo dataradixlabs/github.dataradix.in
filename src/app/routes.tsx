@@ -15,6 +15,8 @@ const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(m => ({ defa
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const Capabilities3DPage = lazy(() => import('./pages/Capabilities3DPage').then(m => ({ default: m.Capabilities3DPage })));
 const ShowreelPage = lazy(() => import('./pages/ShowreelPage').then(m => ({ default: m.ShowreelPage })));
+const LearnPage = lazy(() => import('./pages/LearnPage').then(m => ({ default: m.LearnPage })));
+const LearnDetailPage = lazy(() => import('./pages/LearnDetailPage').then(m => ({ default: m.LearnDetailPage })));
 const DeveloperPortfolioPage = lazy(() => import('./pages/DeveloperPortfolioPage').then(m => ({ default: m.DeveloperPortfolioPage })));
 const DeveloperPortfolioPage2 = lazy(() => import('./pages/DeveloperPortfolioPage2').then(m => ({ default: m.DeveloperPortfolioPage2 })));
 const DeveloperPortfolioPage3 = lazy(() => import('./pages/DeveloperPortfolioPage3').then(m => ({ default: m.DeveloperPortfolioPage3 })));
@@ -48,6 +50,8 @@ export function AppRoutes() {
             <Route path="/case-studies/:id" element={<CaseStudyDetailPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:id" element={<BlogPostPage />} />
+            <Route path="/learn" element={<LearnPage />} />
+            <Route path="/learn/scala/:slug" element={<LearnDetailPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/3d-capabilities" element={<Capabilities3DPage />} />
             <Route path="/showreel" element={<ShowreelPage />} />

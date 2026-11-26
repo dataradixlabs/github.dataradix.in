@@ -7,6 +7,7 @@ import {
   ShieldCheck, Gauge
 } from 'lucide-react';
 import { QUEUED_BLOG_POSTS } from './catalog/generatedCatalog.ts';
+export * from './scalaLeetCode';
 
 export const SERVICES = [
   {

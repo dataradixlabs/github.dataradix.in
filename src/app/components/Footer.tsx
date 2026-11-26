@@ -10,6 +10,7 @@ export function Footer() {
       { label: 'About Us', path: '/about' },
       { label: 'Services', path: '/services' },
       { label: 'Case Studies', path: '/case-studies' },
+      { label: 'Learn (Scala)', path: '/learn' },
       { label: 'Blog', path: '/blog' },
     ],
     services: [
