@@ -11,6 +11,7 @@ export interface ScalaLeetCodeProblem {
   solutionCode: string;
   timeComplexity: string;
   spaceComplexity: string;
+  githubIssueNumber?: number; // Optional dedicated GitHub Issue for community discussions
   explanation: {
     approach: string;
     keyPoints: string[];
@@ -37,6 +38,7 @@ export const SCALA_LEETCODE_PROBLEMS: ScalaLeetCodeProblem[] = [
 }`,
     timeComplexity: 'O(N)',
     spaceComplexity: 'O(N)',
+    githubIssueNumber: 1,
     explanation: {
       approach: 'Leverage functional transformations in Scala to count item frequencies without mutable state, then verify if frequency counts contain duplicates.',
       keyPoints: [

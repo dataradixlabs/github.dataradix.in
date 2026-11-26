@@ -1,0 +1,19 @@
+[
+  {
+    "id": "comment-1",
+    "author": "Aman Jindal",
+    "avatar": "AJ",
+    "timestamp": "2026-11-27T00:15:00.000Z",
+    "content": "Using `arr.groupBy(identity).values.map(_.size)` is so much more readable and concise compared to Java's `HashMap<Integer, Integer>` with iterative loops. In Scala, immutable functional pipelines eliminate off-by-one errors and mutable state entirely.",
+    "likes": 5,
+    "role": "Author"
+  },
+  {
+    "id": "comment-2",
+    "author": "Scala Dev",
+    "avatar": "SD",
+    "timestamp": "2026-11-27T00:30:00.000Z",
+    "content": "For anyone wondering why `freq.size == freq.distinct.size` works: `distinct` will remove any duplicate occurrence counts. If two numbers appeared the exact same number of times (e.g. both appeared 3 times), `distinct` drops one count, making its size smaller than the original `freq.size`.",
+    "likes": 3
+  }
+]

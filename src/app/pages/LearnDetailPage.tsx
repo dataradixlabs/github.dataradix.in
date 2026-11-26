@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Code2, Copy, Check, CheckCircle2, Sparkles, Clock, HardDrive, Share2 } from 'lucide-react';
 import { SCALA_LEETCODE_PROBLEMS, ScalaLeetCodeProblem } from '@/app/data/scalaLeetCode';
 import { SEOManager } from '@/app/components/ui/SEOManager';
+import { DiscussionSection } from '@/app/components/DiscussionSection';
 
 export function LearnDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -267,6 +268,13 @@ export function LearnDetailPage() {
               ))}
             </div>
           </div>
+
+          {/* Community Discussion Section */}
+          <DiscussionSection
+            problemSlug={problem.slug}
+            problemTitle={problem.title}
+            githubIssueNumber={problem.githubIssueNumber}
+          />
 
           {/* Bottom CTA / Navigation */}
           <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
