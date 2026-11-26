@@ -1365,9 +1365,9 @@ export const CONTACT_METHODS = [
   {
     icon: Phone,
     title: 'Call Us',
-    content: '+91 *******',
+    content: '+91 94178 25577',
     description: 'Mon-Fri from 9am to 6pm',
-    link: 'tel:+91*******',
+    link: 'tel:+919417825577',
   },
   {
     icon: MapPin,
