@@ -1,0 +1,11 @@
+[
+  {
+    "id": "comment-1",
+    "author": "Aman Jindal",
+    "avatar": "AJ",
+    "timestamp": "2026-11-27T22:58:00.000Z",
+    "content": "Using `nums.zipWithIndex.foldLeft` with an accumulator tuple `(seen, result)` showcases true functional state threading. Once `result` matches `Some(_)`, it bypasses unnecessary map allocations for the rest of the stream.",
+    "likes": 4,
+    "role": "Author"
+  }
+]

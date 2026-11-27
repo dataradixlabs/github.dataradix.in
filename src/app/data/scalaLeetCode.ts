@@ -64,5 +64,70 @@ export const SCALA_LEETCODE_PROBLEMS: ScalaLeetCodeProblem[] = [
         }
       ]
     }
+  },
+  {
+    id: 1,
+    slug: '1-two-sum',
+    title: 'Two Sum',
+    difficulty: 'Easy',
+    leetcodeUrl: 'https://leetcode.com/problems/two-sum/',
+    category: 'Arrays & Hashing',
+    tags: ['Array', 'Hash Table'],
+    scalaConcepts: ['zipWithIndex', 'foldLeft', 'Pattern Matching', 'Option / Some / None', 'Immutable Map'],
+    summary: 'Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. You may assume that each input would have exactly one solution.',
+    solutionCode: `object Solution {
+    def twoSum(nums: Array[Int], target: Int): Array[Int] = {
+        nums.zipWithIndex
+            .foldLeft((Map.empty[Int, Int], Option.empty[Array[Int]])) {
+                case ((seen, result), (num, index)) =>
+                    result match {
+                        case Some(_) => (seen, result)
+
+                        case None =>
+                            seen.get(target - num) match {
+                                case Some(prevIndex) =>
+                                    (seen, Some(Array(prevIndex, index)))
+
+                                case None =>
+                                    (seen + (num -> index), None)
+                            }
+                    }
+            }._2.getOrElse(Array.empty[Int])
+    }
+}`,
+    timeComplexity: 'O(N)',
+    spaceComplexity: 'O(N)',
+    githubIssueNumber: 2,
+    explanation: {
+      approach: 'Single-pass functional fold over zipped index pairs, maintaining an accumulator tuple (seenMap, foundResultOption) with pattern matching for clean railway-oriented control flow.',
+      keyPoints: [
+        'nums.zipWithIndex pairs every element with its 0-based array index without imperative index loops.',
+        'foldLeft carries an accumulator of (seen: Map[Int, Int], result: Option[Array[Int]]) cleanly eliminating mutable variables.',
+        'Pattern matching on result short-circuits further updates once the pair is found (case Some(_) => (seen, result)).',
+        'Pattern matching on seen.get(target - num) handles complement presence gracefully with Some(prevIndex) vs None.'
+      ],
+      walkthrough: [
+        {
+          step: 'Pair elements with indices',
+          codeSnippet: 'nums.zipWithIndex',
+          details: 'Transforms Array(2, 7, 11, 15) into Array((2, 0), (7, 1), (11, 2), (15, 3)).'
+        },
+        {
+          step: 'Check existing match in accumulator',
+          codeSnippet: 'result match { case Some(_) => ... case None => ... }',
+          details: 'If a valid answer was already stored in earlier iterations, keep carrying it forward.'
+        },
+        {
+          step: 'Lookup required complement in immutable Map',
+          codeSnippet: 'seen.get(target - num) match { case Some(prevIndex) => ... }',
+          details: 'For target = 9 and current element 7 at index 1: lookup 9 - 7 = 2. Found prevIndex = 0! Produce Some(Array(0, 1)).'
+        },
+        {
+          step: 'Extract result',
+          codeSnippet: '._2.getOrElse(Array.empty[Int])',
+          details: 'Extracts the second tuple element (the Option[Array[Int]]) and defaults safely to an empty array if not found.'
+        }
+      ]
+    }
   }
 ];
