@@ -1,0 +1,11 @@
+[
+  {
+    "id": "comment-1",
+    "author": "Aman Jindal",
+    "avatar": "AJ",
+    "timestamp": "2026-11-28T23:50:00.000Z",
+    "content": "For interviews, Approach 1 (Mathematical) or Approach 2 (@tailrec) is strongly recommended over `s == s.reverse`. Interviewers specifically look for avoiding String object allocations and handling edge cases like negative numbers and integer overflow.",
+    "likes": 5,
+    "role": "Author"
+  }
+]

@@ -129,5 +129,77 @@ export const SCALA_LEETCODE_PROBLEMS: ScalaLeetCodeProblem[] = [
         }
       ]
     }
+  },
+  {
+    id: 9,
+    slug: '9-palindrome-number',
+    title: 'Palindrome Number',
+    difficulty: 'Easy',
+    leetcodeUrl: 'https://leetcode.com/problems/palindrome-number/',
+    category: 'Math',
+    tags: ['Math', 'Recursion', 'Two Pointers'],
+    scalaConcepts: ['Modulo & Integer Division', 'Tail Recursion (@tailrec)', 'Zero Allocation', 'String Conversion'],
+    summary: 'Given an integer x, return true if x is a palindrome, and false otherwise. Can you solve it without converting the integer to a string?',
+    solutionCode: `object Solution {
+    // Approach 1: Mathematical Reversal (Zero String Allocation - Recommended for Interviews)
+    def isPalindrome(x: Int): Boolean = {
+        if (x < 0) return false
+
+        var num = x
+        var reversed = 0
+
+        while (num > 0) {
+            reversed = reversed * 10 + num % 10
+            num /= 10
+        }
+
+        reversed == x
+    }
+
+    // Approach 2: Functional Tail-Recursive Reversal
+    def isPalindromeRecursive(x: Int): Boolean = {
+        @annotation.tailrec
+        def reverse(n: Int, rev: Long): Long = {
+            if (n == 0) rev
+            else reverse(n / 10, rev * 10 + n % 10)
+        }
+
+        x >= 0 && reverse(x, 0L) == x
+    }
+
+    // Approach 3: String Conversion / Two-Pointer
+    def isPalindromeString(x: Int): Boolean = {
+        val s = x.toString
+        s == s.reverse
+    }
+}`,
+    timeComplexity: 'O(log10 n)',
+    spaceComplexity: 'O(1)',
+    githubIssueNumber: 3,
+    explanation: {
+      approach: 'Compare three standard approaches: Mathematical integer digit extraction (O(1) memory), pure functional tail-recursion with Long accumulator, and standard String reversal.',
+      keyPoints: [
+        'Approach 1 (Mathematical): Negative numbers can never be palindromes due to the leading minus sign. By extracting digits with num % 10 and building reversed * 10, we achieve zero object allocations on the JVM heap.',
+        'Approach 2 (Tail-Recursive): Purely functional without mutable variables. Marking with @annotation.tailrec compiles down to a JVM goto loop, giving mathematical elegance without stack overflow risk.',
+        'Approach 3 (String): One-liner s == s.reverse. Very clear in Scala, but incurs string allocation and character array copying overhead.'
+      ],
+      walkthrough: [
+        {
+          step: 'Guard against negative numbers',
+          codeSnippet: 'if (x < 0) return false',
+          details: 'Example: -121 reversed is 121-, which does not equal -121. Hence all negative numbers immediately return false.'
+        },
+        {
+          step: 'Extract and reverse digits mathematically',
+          codeSnippet: 'reversed = reversed * 10 + num % 10; num /= 10',
+          details: 'For x = 121: Iteration 1 gives reversed = 1, num = 12; Iteration 2 gives reversed = 12, num = 1; Iteration 3 gives reversed = 121, num = 0.'
+        },
+        {
+          step: 'Equality check',
+          codeSnippet: 'reversed == x',
+          details: 'Compares the reconstructed number with original x in O(1) auxiliary space.'
+        }
+      ]
+    }
   }
 ];
