@@ -21,6 +21,8 @@ const DeveloperPortfolioPage = lazy(() => import('./pages/DeveloperPortfolioPage
 const DeveloperPortfolioPage2 = lazy(() => import('./pages/DeveloperPortfolioPage2').then(m => ({ default: m.DeveloperPortfolioPage2 })));
 const DeveloperPortfolioPage3 = lazy(() => import('./pages/DeveloperPortfolioPage3').then(m => ({ default: m.DeveloperPortfolioPage3 })));
 const DeveloperPortfolioPage4 = lazy(() => import('./pages/DeveloperPortfolioPage4').then(m => ({ default: m.DeveloperPortfolioPage4 })));
+const GenericLandingPage = lazy(() => import('./pages/GenericLandingPage').then(m => ({ default: m.GenericLandingPage })));
+import { LANDING_PAGES_REGISTRY } from '@/app/data/landingPages';
 
 // Loading component
 function PageLoader() {
@@ -104,6 +106,15 @@ export function AppRoutes() {
             <Route path="/learn/scala/:slug" element={<LearnDetailPage />} />
             <Route path="/3d-capabilities" element={<Capabilities3DPage />} />
             <Route path="/showreel" element={<ShowreelPage />} />
+
+            {/* Standalone Landing Pages & Vertical Hubs (Phase 2) */}
+            {Object.entries(LANDING_PAGES_REGISTRY).map(([slug, data]) => (
+              <Route
+                key={slug}
+                path={`/${slug}`}
+                element={<GenericLandingPage data={data} />}
+              />
+            ))}
 
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
