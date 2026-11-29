@@ -17,6 +17,9 @@ const Capabilities3DPage = lazy(() => import('./pages/Capabilities3DPage').then(
 const ShowreelPage = lazy(() => import('./pages/ShowreelPage').then(m => ({ default: m.ShowreelPage })));
 const LearnPage = lazy(() => import('./pages/LearnPage').then(m => ({ default: m.LearnPage })));
 const LearnDetailPage = lazy(() => import('./pages/LearnDetailPage').then(m => ({ default: m.LearnDetailPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
+const CookiePage = lazy(() => import('./pages/CookiePage').then(m => ({ default: m.CookiePage })));
 const DeveloperPortfolioPage = lazy(() => import('./pages/DeveloperPortfolioPage').then(m => ({ default: m.DeveloperPortfolioPage })));
 const DeveloperPortfolioPage2 = lazy(() => import('./pages/DeveloperPortfolioPage2').then(m => ({ default: m.DeveloperPortfolioPage2 })));
 const DeveloperPortfolioPage3 = lazy(() => import('./pages/DeveloperPortfolioPage3').then(m => ({ default: m.DeveloperPortfolioPage3 })));
