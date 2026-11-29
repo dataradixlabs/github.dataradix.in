@@ -7,6 +7,7 @@ import {
   ShieldCheck, Gauge, CheckCircle2, Lock
 } from 'lucide-react';
 import { QUEUED_BLOG_POSTS } from './catalog/generatedCatalog.ts';
+import { ALL_PHASE_4_BLOG_POSTS } from './catalog/phase4Catalog.ts';
 export * from './scalaLeetCode';
 
 export const SERVICES = [
@@ -2731,6 +2732,11 @@ export const BLOG_POSTS = [
       const todayIso = new Date().toISOString().split('T')[0];
       return post.publishDate <= todayIso;
     })
+    .map(post => ({
+      ...post,
+      icon: Database,
+    })),
+  ...ALL_PHASE_4_BLOG_POSTS
     .map(post => ({
       ...post,
       icon: Database,

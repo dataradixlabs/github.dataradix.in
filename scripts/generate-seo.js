@@ -45,6 +45,33 @@ async function generateSitemap() {
     }
   }
 
+  // Phase 4 Generated Blog Batches
+  let phase4BlogIds = [];
+  for (let b = 1; b <= 5; b++) {
+    const batchFile = path.resolve(__dirname, `../src/app/data/catalog/generatedCatalog_batch_${b}.ts`);
+    if (fs.existsSync(batchFile)) {
+      try {
+        const batchContent = fs.readFileSync(batchFile, 'utf-8');
+        const ids = [...batchContent.matchAll(/"id":\s*"([^"]+)"/g)].map(m => m[1]);
+        phase4BlogIds.push(...ids);
+      } catch (e) {
+        console.error(`Error reading generatedCatalog_batch_${b} in generate-seo:`, e);
+      }
+    }
+  }
+
+  // Phase 2 Landing Page Slugs
+  const landingPagesPath = path.resolve(__dirname, '../src/app/data/landingPages.ts');
+  let landingPageSlugs = [];
+  if (fs.existsSync(landingPagesPath)) {
+    try {
+      const landingContent = fs.readFileSync(landingPagesPath, 'utf-8');
+      landingPageSlugs = [...landingContent.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(m => `/${m[1]}`);
+    } catch (e) {
+      console.error('Error reading landingPages in generate-seo:', e);
+    }
+  }
+
   const servicesMatch = dataContent.match(/export const SERVICES = \[([\s\S]*?)\];/);
   const baseBlogPostsMatch = dataContent.match(/const BASE_BLOG_POSTS = \[([\s\S]*?)\];/);
   const caseStudiesMatch = dataContent.match(/export const CASE_STUDIES = \[([\s\S]*?)\];/);
@@ -66,9 +93,11 @@ async function generateSitemap() {
   const caseStudies = extractIds(caseStudiesMatch ? caseStudiesMatch[1] : '');
 
   const dynamicRoutes = [
+    ...landingPageSlugs,
     ...services.map(id => `/services/${id}`),
     ...baseBlogs.map(id => `/blog/${id}`),
     ...queuedBlogIds.map(id => `/blog/${id}`),
+    ...phase4BlogIds.map(id => `/blog/${id}`),
     ...caseStudies.map(id => `/case-studies/${id}`),
     ...scalaSlugs.map(slug => `/learn/scala/${slug}`)
   ];
