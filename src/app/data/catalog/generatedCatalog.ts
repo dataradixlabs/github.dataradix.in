@@ -10,6 +10,7 @@ export interface CatalogPost {
   author: { name: string; avatar: string; bio: string };
   date: string;
   publishDate: string;
+  modifiedDate?: string;
   readTime: string;
   category: string;
   iconName: string;
