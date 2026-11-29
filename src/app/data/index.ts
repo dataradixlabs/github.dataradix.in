@@ -4,7 +4,7 @@ import {
   Hexagon, Triangle, Command, Ghost, Gem, Cpu,
   Network, Activity, Target, Eye, Award, Globe, Heart, TrendingUp,
   Terminal, Mail, Phone, MapPin, Clock, Server, Workflow,
-  ShieldCheck, Gauge
+  ShieldCheck, Gauge, CheckCircle2, Lock
 } from 'lucide-react';
 import { QUEUED_BLOG_POSTS } from './catalog/generatedCatalog.ts';
 export * from './scalaLeetCode';
@@ -262,6 +262,1447 @@ export const SERVICES = [
       'CTO as a Service',
     ],
     tech: ['Strategy', 'Architecture', 'Process', 'Leadership', 'Innovation', 'Transformation'],
+  },
+
+  {
+    id: "apache-cassandra-services",
+    icon: Database,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Apache Cassandra Architecture & Optimization",
+    tagline: "Distributed NoSQL Database Modeling, Tuning & Multi-Region Setup",
+    description: "We deliver enterprise-grade apache cassandra architecture & optimization engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Apache Cassandra", "ScyllaDB", "CQL", "Kubernetes", "AWS"]
+  },
+  {
+    id: "apache-flink-services",
+    icon: Workflow,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Apache Flink Stream Processing",
+    tagline: "Real-Time Stateful Stream Analytics, CEP & Event-Time Windowing",
+    description: "We deliver enterprise-grade apache flink stream processing engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Apache Flink", "RocksDB", "Kafka", "Scala", "Java"]
+  },
+  {
+    id: "apache-kafka-services",
+    icon: Network,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Enterprise Apache Kafka Services",
+    tagline: "Cluster Architecture, KRaft Upgrades, MirrorMaker 2 & Disaster Recovery",
+    description: "We deliver enterprise-grade enterprise apache kafka services engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Apache Kafka", "KRaft", "Strimzi", "Schema Registry", "Java/Scala"]
+  },
+  {
+    id: "azure-expertise",
+    icon: Cloud,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Microsoft Azure Cloud Architecture",
+    tagline: "Enterprise Azure Infrastructure, AKS, Cosmos DB & Event Hubs",
+    description: "We deliver enterprise-grade microsoft azure cloud architecture engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Azure", "AKS", "Cosmos DB", "Terraform", "Event Hubs"]
+  },
+  {
+    id: "backend-development",
+    icon: Server,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Mission-Critical Backend Engineering",
+    tagline: "High-Throughput Microservices, Clean Architecture & Resilient APIs",
+    description: "We deliver enterprise-grade mission-critical backend engineering engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Go", "Java", "Scala", "PostgreSQL", "gRPC"]
+  },
+  {
+    id: "bespoke-ai-chatbot-for-your-business",
+    icon: Zap,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Bespoke Enterprise AI Chatbots",
+    tagline: "Domain-Specific Agentic Assistants with Secure Guardrails & RAG",
+    description: "We deliver enterprise-grade bespoke enterprise ai chatbots engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Python", "LangChain", "OpenAI", "Qdrant", "FastAPI"]
+  },
+  {
+    id: "blockchain",
+    icon: Layers,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Enterprise Blockchain & Distributed Ledger",
+    tagline: "Smart Contracts, Cryptographic Protocols & Decentralized Systems",
+    description: "We deliver enterprise-grade enterprise blockchain & distributed ledger engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Hyperledger Fabric", "Solidity", "Rust", "Ethereum", "Go"]
+  },
+  {
+    id: "cloud-cost-reduction-for-your-business",
+    icon: BarChart3,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Cloud Cost Optimization & FinOps",
+    tagline: "Slashing AWS, GCP & Azure Cloud Compute Costs by up to 60%",
+    description: "We deliver enterprise-grade cloud cost optimization & finops engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["AWS", "GCP", "Kubernetes", "Terraform", "Prometheus"]
+  },
+  {
+    id: "computer-vision-solutions",
+    icon: Eye,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Computer Vision & Visual AI Systems",
+    tagline: "Object Detection, Biomedical Analysis & Video Stream Processing",
+    description: "We deliver enterprise-grade computer vision & visual ai systems engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["PyTorch", "OpenCV", "TensorFlow", "CUDA", "Python"]
+  },
+  {
+    id: "data-analytics",
+    icon: BarChart3,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Modern Enterprise Data Analytics",
+    tagline: "Real-Time BI Dashboards, Semantic Data Layers & Predictive Insights",
+    description: "We deliver enterprise-grade modern enterprise data analytics engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Snowflake", "ClickHouse", "dbt", "PowerBI", "Python"]
+  },
+  {
+    id: "digital-product-engineering",
+    icon: Rocket,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Digital Product Engineering",
+    tagline: "End-to-End Product Design, Cloud Architecture & Full-Lifecycle Delivery",
+    description: "We deliver enterprise-grade digital product engineering engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["React", "TypeScript", "Node.js", "AWS", "PostgreSQL"]
+  },
+  {
+    id: "distributed-platform-architecture",
+    icon: Network,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Distributed Platform Architecture",
+    tagline: "Multi-Region Topologies, High Availability & Consensus Protocols",
+    description: "We deliver enterprise-grade distributed platform architecture engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Consul", "Raft", "Kafka", "Kubernetes", "Golang"]
+  },
+  {
+    id: "end-to-end-google-cloud-services",
+    icon: Cloud,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Google Cloud Platform (GCP) Services",
+    tagline: "GKE, BigQuery, Pub/Sub, Vertex AI & Anthos Cloud Architecture",
+    description: "We deliver enterprise-grade google cloud platform (gcp) services engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Google Cloud", "GKE", "BigQuery", "Pub/Sub", "Terraform"]
+  },
+  {
+    id: "fintech-software-development",
+    icon: ShieldCheck,
+    image: "/services/scala-backend-architecture.svg",
+    title: "FinTech Software Development",
+    tagline: "Banking Rails, Double-Entry Ledgers, Payment Gateways & Compliance",
+    description: "We deliver enterprise-grade fintech software development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Scala", "Kotlin", "Kafka", "PostgreSQL", "AWS"]
+  },
+  {
+    id: "game-development",
+    icon: Zap,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Multiplayer Game & Backend Development",
+    tagline: "High-Concurrency Game Servers, WebSockets & Real-Time Sync Engines",
+    description: "We deliver enterprise-grade multiplayer game & backend development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["WebSockets", "Rust", "Go", "Redis", "C#"]
+  },
+  {
+    id: "hire-senior-scala-devs-in-days",
+    icon: Users,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Dedicated Senior Scala Squads",
+    tagline: "Elite Vetted Scala 3, Akka & ZIO Architects Deployed in 5 Days",
+    description: "We deliver enterprise-grade dedicated senior scala squads engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Scala 3", "Akka", "ZIO", "Cats Effect", "Kafka"]
+  },
+  {
+    id: "java-development",
+    icon: Server,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Modern Enterprise Java Development",
+    tagline: "Java 21-25 Virtual Threads (Loom), Spring Boot 3 & Reactive Microservices",
+    description: "We deliver enterprise-grade modern enterprise java development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Java 21", "Spring Boot 3", "Project Loom", "PostgreSQL", "Docker"]
+  },
+  {
+    id: "jvm-legacy-systems-migration",
+    icon: Layers,
+    image: "/services/scala-backend-architecture.svg",
+    title: "JVM Legacy Systems Migration",
+    tagline: "De-Monolithing Legacy Java/JBoss to Cloud-Native Microservices",
+    description: "We deliver enterprise-grade jvm legacy systems migration engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Java", "Spring Boot", "Docker", "Kubernetes", "PostgreSQL"]
+  },
+  {
+    id: "kotlin-software-development",
+    icon: Code,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Kotlin Backend & Multiplatform Engineering",
+    tagline: "Asynchronous Coroutines, Ktor, Spring WebFlux & Type-Safe APIs",
+    description: "We deliver enterprise-grade kotlin backend & multiplatform engineering engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Kotlin", "Coroutines", "Ktor", "Spring WebFlux", "PostgreSQL"]
+  },
+  {
+    id: "llm-enhanced-solutions",
+    icon: Cpu,
+    image: "/services/scala-backend-architecture.svg",
+    title: "LLM-Enhanced Enterprise Solutions",
+    tagline: "RAG Pipelines, Vector Search, Semantic Routing & Model Fine-Tuning",
+    description: "We deliver enterprise-grade llm-enhanced enterprise solutions engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Python", "Qdrant", "HuggingFace", "FastAPI", "Docker"]
+  },
+  {
+    id: "mlops-services",
+    icon: Workflow,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Production MLOps Engineering",
+    tagline: "Continuous Training, Feature Stores, Model Serving & Automated CI/CD",
+    description: "We deliver enterprise-grade production mlops engineering engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["MLflow", "Kubeflow", "BentoML", "Docker", "Kubernetes"]
+  },
+  {
+    id: "mobile-app-development",
+    icon: Smartphone,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Cross-Platform Mobile Development",
+    tagline: "High-Performance iOS & Android Applications with React Native",
+    description: "We deliver enterprise-grade cross-platform mobile development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["React Native", "TypeScript", "iOS", "Android", "GraphQL"]
+  },
+  {
+    id: "modern-development-node-js",
+    icon: Code,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Modern Node.js & Bun Development",
+    tagline: "Ultra-Fast Microservices with Node.js, Fastify, Bun & TypeScript",
+    description: "We deliver enterprise-grade modern node.js & bun development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Node.js", "Bun", "Fastify", "TypeScript", "PostgreSQL"]
+  },
+  {
+    id: "mvp-development-services",
+    icon: Rocket,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Startup MVP Development",
+    tagline: "From Concept to Market-Ready Software in 6 to 8 Weeks",
+    description: "We deliver enterprise-grade startup mvp development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Supabase"]
+  },
+  {
+    id: "mvsp-development-services",
+    icon: ShieldCheck,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Minimum Viable Secure Product (MVSP)",
+    tagline: "Enterprise Security Hardening, Zero-Trust Architecture & Audits",
+    description: "We deliver enterprise-grade minimum viable secure product (mvsp) engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["OWASP", "SOC 2", "Kubernetes", "Docker", "AWS"]
+  },
+  {
+    id: "next-gen-systems-integration",
+    icon: Workflow,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Next-Gen Systems Integration",
+    tagline: "Bridges Across gRPC, Kafka, REST, SOAP & Legacy Protocols",
+    description: "We deliver enterprise-grade next-gen systems integration engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["gRPC", "Protobuf", "Apache Kafka", "Go", "Java"]
+  },
+  {
+    id: "observability-services",
+    icon: Activity,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Enterprise Observability & SRE",
+    tagline: "OpenTelemetry, Grafana Mimir/Loki/Tempo & Distributed Tracing",
+    description: "We deliver enterprise-grade enterprise observability & sre engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["OpenTelemetry", "Grafana", "Prometheus", "Tempo", "Datadog"]
+  },
+  {
+    id: "private-blockchain-for-business",
+    icon: Layers,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Private Blockchain for Business",
+    tagline: "Permissioned Ledgers with Hyperledger Fabric & Quorum",
+    description: "We deliver enterprise-grade private blockchain for business engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Hyperledger Fabric", "Go", "Docker", "Node.js", "Raft"]
+  },
+  {
+    id: "professionally-crafted-applications-with-react",
+    icon: Palette,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Enterprise React Application Development",
+    tagline: "Next.js 15, React 19, Server Components & Design Systems",
+    description: "We deliver enterprise-grade enterprise react application development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["React 19", "Next.js 15", "TypeScript", "Tailwind CSS", "GraphQL"]
+  },
+  {
+    id: "qa-automation",
+    icon: CheckCircle2,
+    image: "/services/scala-backend-architecture.svg",
+    title: "QA Automation Engineering",
+    tagline: "Automated E2E Testing with Playwright, Cypress & Contract Tests",
+    description: "We deliver enterprise-grade qa automation engineering engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Playwright", "Cypress", "Jest", "TypeScript", "CI/CD"]
+  },
+  {
+    id: "qa-process",
+    icon: Target,
+    image: "/services/scala-backend-architecture.svg",
+    title: "QA Process Consulting & Test Strategy",
+    tagline: "Comprehensive Test Governance, Risk Assessment & Quality Audits",
+    description: "We deliver enterprise-grade qa process consulting & test strategy engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["TestRail", "Jira", "CI/CD", "Allure", "Quality Gates"]
+  },
+  {
+    id: "redis-szybkosc-i-skalowalnosc",
+    icon: Zap,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Redis Architecture & High-Speed Caching",
+    tagline: "Sub-Millisecond In-Memory Caching, Redis Streams & Sharding",
+    description: "We deliver enterprise-grade redis architecture & high-speed caching engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Redis", "Redis Streams", "Sentinel", "Kubernetes", "Go"]
+  },
+  {
+    id: "reliable-development-with-typescript",
+    icon: Code,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Type-Safe TypeScript Engineering",
+    tagline: "End-to-End Type Safety Across Frontend, Backend & Database Schemas",
+    description: "We deliver enterprise-grade type-safe typescript engineering engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["TypeScript", "Zod", "Prisma", "Node.js", "React"]
+  },
+  {
+    id: "rust-expertise",
+    icon: Cpu,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Systems Engineering with Rust",
+    tagline: "Bare-Metal Speed, Memory Safety, Async Tokio & WebAssembly",
+    description: "We deliver enterprise-grade systems engineering with rust engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Rust", "Tokio", "Axum", "WebAssembly", "Docker"]
+  },
+  {
+    id: "secure-and-reliable-kubernetes-solutions",
+    icon: ShieldCheck,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Production Kubernetes Solutions",
+    tagline: "Cluster Hardening, GitOps with ArgoCD, Istio & Autoscaling",
+    description: "We deliver enterprise-grade production kubernetes solutions engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Kubernetes", "Helm", "ArgoCD", "Istio", "Terraform"]
+  },
+  {
+    id: "secure-scalable-applications-with-angular",
+    icon: Layers,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Enterprise Angular Development",
+    tagline: "Robust Single Page Applications with Angular, TypeScript & NgRx",
+    description: "We deliver enterprise-grade enterprise angular development engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Angular", "TypeScript", "RxJS", "NgRx", "Tailwind CSS"]
+  },
+  {
+    id: "software-development-with-elixir",
+    icon: Zap,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Elixir & Phoenix Engineering",
+    tagline: "Massively Concurrent, Fault-Tolerant OTP Systems & LiveView",
+    description: "We deliver enterprise-grade elixir & phoenix engineering engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Elixir", "Phoenix", "OTP", "PostgreSQL", "LiveView"]
+  },
+  {
+    id: "software-modernization",
+    icon: Workflow,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Software Architecture Modernization",
+    tagline: "Transforming Rigid Legacy Stacks into Cloud-Native Microservices",
+    description: "We deliver enterprise-grade software architecture modernization engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Microservices", "Docker", "Kubernetes", "Java", "Go"]
+  },
+  {
+    id: "software-security-built-into-delivery",
+    icon: Lock,
+    image: "/services/scala-backend-architecture.svg",
+    title: "DevSecOps & Software Supply Chain Security",
+    tagline: "Automated SAST/DAST, SLSA Provenance & Container Hardening",
+    description: "We deliver enterprise-grade devsecops & software supply chain security engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["Snyk", "Trivy", "Sigstore", "GitHub Actions", "Docker"]
+  },
+  {
+    id: "top-notch-aws-services",
+    icon: Cloud,
+    image: "/services/scala-backend-architecture.svg",
+    title: "Top-Notch AWS Cloud Architecture",
+    tagline: "AWS Well-Architected Framework, Serverless, EKS & Cloud Security",
+    description: "We deliver enterprise-grade top-notch aws cloud architecture engineered for fault tolerance, deterministic low latencies, and high developer velocity. Our squads bring deep domain expertise to de-risk delivery.",
+    features: [
+      "Production-proven architectural patterns tailored for high concurrency and scale",
+      "End-to-end telemetry and observability with OpenTelemetry and Prometheus",
+      "Automated CI/CD pipelines, containerized deployments, and Infrastructure-as-Code",
+      "Strict security boundaries, compliance audits, and data protection at rest and in transit",
+      "Zero-downtime rolling upgrades and robust disaster recovery strategies"
+    ],
+    metrics: [
+      { label: "System Uptime", value: "99.99%" },
+      { label: "Performance Lift", value: "4x" },
+      { label: "Time-to-Production", value: "-50%" }
+    ],
+    process: [
+      { title: "Discovery & Architecture", desc: "Conducting deep-dive technical evaluations and defining architectural milestones." },
+      { title: "Implementation & Hardening", desc: "Iterative sprint execution with continuous automated testing and code reviews." },
+      { title: "Benchmarking & Tuning", desc: "Load testing, tail-latency profiling, and memory leak elimination." },
+      { title: "Production Handover & SRE", desc: "Zero-downtime deployment, automated alerting, and operational runbooks." }
+    ],
+    benefits: [
+      "Deterministic throughput and rock-solid architectural reliability",
+      "Reduced total cost of ownership through optimized cloud compute spend",
+      "Clear, clean codebases designed for long-term maintainability"
+    ],
+    domains: [
+      { name: "Enterprise Fintech", desc: "Sub-millisecond transaction routing, automated compliance, and distributed ledgers." },
+      { name: "High-Scale SaaS", desc: "Multi-tenant cloud architecture, tenant isolation, and automated horizontal scaling." }
+    ],
+    tech: ["AWS", "EKS", "Lambda", "DynamoDB", "Terraform"]
   },
 ];
 
@@ -706,6 +2147,57 @@ export const CASE_STUDIES = [
         author: 'Linda Garcia',
         role: 'Operations Director, FashionForward',
         avatar: 'L',
+      },
+    },
+  },
+
+  {
+    id: "scala-to-kotlin-migration-global-fintech-platform",
+    image: "/case-studies/fintech-payment-platform-transformation.svg",
+    title: "Global FinTech Scala to Kotlin Migration",
+    client: "ApexFin Global",
+    category: "FinTech Modernization",
+    icon: ShieldCheck,
+    tagline: "Zero-downtime migration of high-throughput ledger services",
+    description: "Successfully migrated core banking and transaction ledgers from legacy Scala actor systems to Kotlin coroutines on modern Spring Boot 3, reducing memory usage by 40% with zero downtime.",
+    results: {
+      metric1: { value: "-40%", label: "Memory Footprint" },
+      metric2: { value: "0", label: "Transaction Interruptions" },
+      metric3: { value: "3x", label: "Developer Onboarding Speed" },
+    },
+    tech: ["Kotlin", "Coroutines", "Spring Boot 3", "Apache Kafka", "PostgreSQL", "Docker"],
+    date: "March 2024",
+    duration: "6 months",
+    team: "7 people",
+    overview: "ApexFin Global required modernizing their legacy Scala ledger services into Kotlin to broaden their hiring pool while maintaining sub-millisecond execution times and zero data loss.",
+    challenge: {
+      description: "The core ledger processed millions of daily transactions. Any migration error risked regulatory fines and financial discrepancies.",
+      points: [
+        "Strict zero-downtime and zero transaction loss requirement",
+        "Complex asynchronous actor message flows needing equivalent structured coroutines",
+        "High test coverage demands across hundreds of edge-case transaction types"
+      ],
+    },
+    solution: {
+      description: "We executed a phased strangler-fig migration pattern with shadow traffic validation and automated reconciliation.",
+      points: [
+        "Dual-write shadow traffic verification comparing ledger state in real time",
+        "Lightweight Kotlin coroutines replacing heavy actor mailboxes",
+        "Comprehensive contract testing and CI/CD automated rollbacks",
+        "Multi-region deployment on AWS EKS with Prometheus monitoring"
+      ],
+    },
+    detailResults: {
+      metrics: [
+        { value: "100%", label: "Data Accuracy Maintained" },
+        { value: "-40%", label: "JVM Memory Consumption" },
+        { value: "3x", label: "Faster Feature Velocity" }
+      ],
+      testimonial: {
+        quote: "DataRadix executed the most seamless ledger migration we have ever seen. Zero downtime, zero discrepancies, and significantly faster development cycles.",
+        author: "Julian Vance",
+        role: "VP of Engineering, ApexFin Global",
+        avatar: "J",
       },
     },
   },
