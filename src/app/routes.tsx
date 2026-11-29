@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router';
+import { Routes, Route, Navigate, useParams } from 'react-router';
 import { SEOManager } from '@/app/components/ui/SEOManager';
 import { RootLayout } from '@/app/components/RootLayout';
 
@@ -31,6 +31,25 @@ function PageLoader() {
   );
 }
 
+// Canonical Blog Article Alias Resolver
+function BlogPostAliasResolver() {
+  const { id } = useParams();
+  const BLOG_ALIASES: Record<string, string> = {
+    'contract-testing-with-pact': 'microservices-communication-contract-testing-with-pact-framework',
+    'testing-microservices-contract-tests': 'microservices-communication-contract-testing-with-pact-framework',
+    'structured-concurrency-and-scoped-values-in-java': 'java-structured-concurrency-scoped-values-vs-threadlocal-under-high-load',
+    'dependency-injection-scala-guide': 'scala-3-context-functions-dependency-injection-without-framework-magic',
+    'the-no-framework-scala-dependency-injection-framework': 'scala-3-context-functions-dependency-injection-without-framework-magic',
+    'reactive-kafka-with-akka-streams': 'building-reliable-at-least-once-delivery-with-akka-streams-and-kafka-offsets',
+  };
+
+  const targetId = id && BLOG_ALIASES[id] ? BLOG_ALIASES[id] : id;
+  if (id && BLOG_ALIASES[id]) {
+    return <Navigate to={`/blog/${targetId}`} replace />;
+  }
+  return <BlogPostPage />;
+}
+
 export function AppRoutes() {
   return (
     <>
@@ -43,18 +62,50 @@ export function AppRoutes() {
           <Route path="/developer-portfolio-4" element={<DeveloperPortfolioPage4 />} />
           <Route element={<RootLayout />}>
             <Route path="/" element={<HomePage />} />
+            
+            {/* Core Pages & Canonical Aliases */}
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/about-us" element={<AboutPage />} />
+            
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact-us" element={<ContactPage />} />
+
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPage />} />
+
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/terms-and-conditions" element={<TermsPage />} />
+
+            {/* Services & Semantic Aliases */}
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/web-application-development" element={<Navigate to="/services/web-development-services" replace />} />
+            <Route path="/services/cloud-devops" element={<Navigate to="/services/cloud-infrastructure-devops" replace />} />
+            <Route path="/services/devops-as-a-service" element={<Navigate to="/services/cloud-infrastructure-devops" replace />} />
+            <Route path="/services/data-engineering" element={<Navigate to="/services/scala-data-engineering" replace />} />
+            <Route path="/services/big-data-software-development" element={<Navigate to="/services/scala-data-engineering" replace />} />
+            <Route path="/services/ai-ml-development" element={<Navigate to="/services/data-engineering-ai-solutions" replace />} />
+            <Route path="/services/machine-learning-services" element={<Navigate to="/services/data-engineering-ai-solutions" replace />} />
+            <Route path="/services/software-development-audit-and-consulting" element={<Navigate to="/services/it-strategy-consulting" replace />} />
+            <Route path="/services/scala" element={<Navigate to="/services/scala-backend-engineering" replace />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
+
+            {/* Case Studies */}
             <Route path="/case-studies" element={<CaseStudiesPage />} />
             <Route path="/case-studies/:id" element={<CaseStudyDetailPage />} />
+
+            {/* Blogs & Semantic Aliases */}
             <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:id" element={<BlogPostPage />} />
+            <Route path="/blogs" element={<BlogPage />} />
+            <Route path="/blog/:id" element={<BlogPostAliasResolver />} />
+            <Route path="/blogs/:id" element={<BlogPostAliasResolver />} />
+
+            {/* Learn & Capabilities */}
             <Route path="/learn" element={<LearnPage />} />
             <Route path="/learn/scala/:slug" element={<LearnDetailPage />} />
-            <Route path="/contact" element={<ContactPage />} />
             <Route path="/3d-capabilities" element={<Capabilities3DPage />} />
             <Route path="/showreel" element={<ShowreelPage />} />
+
+            {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
