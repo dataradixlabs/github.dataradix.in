@@ -14,6 +14,7 @@ const staticRoutes = [
   '/services',
   '/case-studies',
   '/learn',
+  '/tools',
   '/blog',
   '/contact',
   '/3d-capabilities',
@@ -83,6 +84,13 @@ async function generateSitemap() {
     scalaSlugs = [...scalaContent.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
   }
 
+  const toolsDataPath = path.resolve(__dirname, '../src/app/data/tools.ts');
+  let toolSlugs = [];
+  if (fs.existsSync(toolsDataPath)) {
+    const toolsContent = fs.readFileSync(toolsDataPath, 'utf-8');
+    toolSlugs = [...toolsContent.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
+  }
+
   const extractIds = (block) => {
     if (!block) return [];
     return [...block.matchAll(/id:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
@@ -99,7 +107,8 @@ async function generateSitemap() {
     ...queuedBlogIds.map(id => `/blog/${id}`),
     ...phase4BlogIds.map(id => `/blog/${id}`),
     ...caseStudies.map(id => `/case-studies/${id}`),
-    ...scalaSlugs.map(slug => `/learn/scala/${slug}`)
+    ...scalaSlugs.map(slug => `/learn/scala/${slug}`),
+    ...toolSlugs.map(slug => `/tools/${slug}`)
   ];
 
   const allRoutes = [...new Set([...staticRoutes, ...dynamicRoutes])];

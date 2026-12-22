@@ -17,6 +17,23 @@ const Capabilities3DPage = lazy(() => import('./pages/Capabilities3DPage').then(
 const ShowreelPage = lazy(() => import('./pages/ShowreelPage').then(m => ({ default: m.ShowreelPage })));
 const LearnPage = lazy(() => import('./pages/LearnPage').then(m => ({ default: m.LearnPage })));
 const LearnDetailPage = lazy(() => import('./pages/LearnDetailPage').then(m => ({ default: m.LearnDetailPage })));
+const ToolsPage = lazy(() => import('./pages/ToolsPage').then(m => ({ default: m.ToolsPage })));
+const SipCalculatorPage = lazy(() => import('./pages/tools/SipCalculatorPage').then(m => ({ default: m.SipCalculatorPage })));
+const LumpsumVsSipPage = lazy(() => import('./pages/tools/LumpsumVsSipPage').then(m => ({ default: m.LumpsumVsSipPage })));
+const SwpCalculatorPage = lazy(() => import('./pages/tools/SwpCalculatorPage').then(m => ({ default: m.SwpCalculatorPage })));
+const EmiCalculatorPage = lazy(() => import('./pages/tools/EmiCalculatorPage').then(m => ({ default: m.EmiCalculatorPage })));
+const SalaryCalculatorPage = lazy(() => import('./pages/tools/SalaryCalculatorPage').then(m => ({ default: m.SalaryCalculatorPage })));
+const PpfFdRdPage = lazy(() => import('./pages/tools/PpfFdRdPage').then(m => ({ default: m.PpfFdRdPage })));
+const FireCalculatorPage = lazy(() => import('./pages/tools/FireCalculatorPage').then(m => ({ default: m.FireCalculatorPage })));
+const JsonFormatterPage = lazy(() => import('./pages/tools/JsonFormatterPage').then(m => ({ default: m.JsonFormatterPage })));
+const JwtDecoderPage = lazy(() => import('./pages/tools/JwtDecoderPage').then(m => ({ default: m.JwtDecoderPage })));
+const RegexTesterPage = lazy(() => import('./pages/tools/RegexTesterPage').then(m => ({ default: m.RegexTesterPage })));
+const CronBuilderPage = lazy(() => import('./pages/tools/CronBuilderPage').then(m => ({ default: m.CronBuilderPage })));
+const EncodingUuidPage = lazy(() => import('./pages/tools/EncodingUuidPage').then(m => ({ default: m.EncodingUuidPage })));
+const KafkaEstimatorPage = lazy(() => import('./pages/tools/KafkaEstimatorPage').then(m => ({ default: m.KafkaEstimatorPage })));
+const MvpCostEstimatorPage = lazy(() => import('./pages/tools/MvpCostEstimatorPage').then(m => ({ default: m.MvpCostEstimatorPage })));
+const CloudCostEstimatorPage = lazy(() => import('./pages/tools/CloudCostEstimatorPage').then(m => ({ default: m.CloudCostEstimatorPage })));
+const RunwayCalculatorPage = lazy(() => import('./pages/tools/RunwayCalculatorPage').then(m => ({ default: m.RunwayCalculatorPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
 const CookiePage = lazy(() => import('./pages/CookiePage').then(m => ({ default: m.CookiePage })));
@@ -107,6 +124,25 @@ export function AppRoutes() {
             {/* Learn & Capabilities */}
             <Route path="/learn" element={<LearnPage />} />
             <Route path="/learn/scala/:slug" element={<LearnDetailPage />} />
+
+            {/* Free Tools Hub */}
+            <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/tools/sip-calculator" element={<SipCalculatorPage />} />
+            <Route path="/tools/lumpsum-vs-sip" element={<LumpsumVsSipPage />} />
+            <Route path="/tools/swp-calculator" element={<SwpCalculatorPage />} />
+            <Route path="/tools/emi-calculator" element={<EmiCalculatorPage />} />
+            <Route path="/tools/salary-calculator" element={<SalaryCalculatorPage />} />
+            <Route path="/tools/ppf-fd-rd-calculator" element={<PpfFdRdPage />} />
+            <Route path="/tools/fire-calculator" element={<FireCalculatorPage />} />
+            <Route path="/tools/json-formatter" element={<JsonFormatterPage />} />
+            <Route path="/tools/jwt-decoder" element={<JwtDecoderPage />} />
+            <Route path="/tools/regex-tester" element={<RegexTesterPage />} />
+            <Route path="/tools/cron-builder" element={<CronBuilderPage />} />
+            <Route path="/tools/encoding-uuid" element={<EncodingUuidPage />} />
+            <Route path="/tools/kafka-estimator" element={<KafkaEstimatorPage />} />
+            <Route path="/tools/mvp-cost-estimator" element={<MvpCostEstimatorPage />} />
+            <Route path="/tools/cloud-cost-estimator" element={<CloudCostEstimatorPage />} />
+            <Route path="/tools/runway-calculator" element={<RunwayCalculatorPage />} />
             <Route path="/3d-capabilities" element={<Capabilities3DPage />} />
             <Route path="/showreel" element={<ShowreelPage />} />
 

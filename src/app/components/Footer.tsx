@@ -11,6 +11,7 @@ export function Footer() {
       { label: 'Services', path: '/services' },
       { label: 'Case Studies', path: '/case-studies' },
       { label: 'Learn (Scala)', path: '/learn' },
+      { label: 'Free Tools', path: '/tools' },
       { label: 'Blog', path: '/blog' },
     ],
     services: [
