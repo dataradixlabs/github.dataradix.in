@@ -26,19 +26,27 @@ export function BlogPage() {
     return 0;
   };
 
-  // 1. Sort all posts by latest modified / publish date descending
-  const sortedPosts = useMemo(() => {
-    return [...BLOG_POSTS].sort((a, b) => getSortTimestamp(b) - getSortTimestamp(a));
+  // 1. Separate published unique posts from Coming Soon roadmap titles
+  const publishedPosts = useMemo(() => {
+    return BLOG_POSTS.filter((p: any) => !p.comingSoon);
   }, []);
+
+  const comingSoonPosts = useMemo(() => {
+    return BLOG_POSTS.filter((p: any) => Boolean(p.comingSoon));
+  }, []);
+
+  const sortedPosts = useMemo(() => {
+    return [...publishedPosts].sort((a, b) => getSortTimestamp(b) - getSortTimestamp(a));
+  }, [publishedPosts]);
 
   // 2. Extract categories for dynamic filter pills
   const categories = useMemo(() => {
     const set = new Set<string>();
-    BLOG_POSTS.forEach(p => {
+    publishedPosts.forEach(p => {
       if (p.category) set.add(p.category.trim());
     });
     return ['All', ...Array.from(set).sort()];
-  }, []);
+  }, [publishedPosts]);
 
   // 3. Search and filter query filtering
   const filteredPosts = useMemo(() => {
@@ -386,6 +394,59 @@ export function BlogPage() {
                   </Link>
                 </motion.div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Coming Soon / Upcoming Topics */}
+      {comingSoonPosts.length > 0 && (
+        <section className="py-20 border-t border-border bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-xs text-muted-foreground tracking-widest uppercase mb-2">
+                  Editorial Roadmap
+                </p>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl">
+                  Coming Soon ({comingSoonPosts.length} Upcoming Topics)
+                </h2>
+                <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
+                  Original deep dives currently planned and in review. These topics are kept in our editorial queue until full articles are published.
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
+              {comingSoonPosts
+                .filter(post => {
+                  const q = searchQuery.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    post.title?.toLowerCase().includes(q) ||
+                    post.category?.toLowerCase().includes(q)
+                  );
+                })
+                .map((post: any) => (
+                  <Link
+                    key={post.id}
+                    to={`/blog/${post.id}`}
+                    className="p-5 bg-background hover:bg-muted transition-colors group flex flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-[10px] text-muted-foreground tracking-widest uppercase truncate">
+                          {post.category}
+                        </span>
+                        <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+                          Coming Soon
+                        </span>
+                      </div>
+                      <h3 className="font-display font-semibold text-sm group-hover:text-primary transition-colors line-clamp-2">
+                        {post.title}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
             </div>
           </div>
         </section>

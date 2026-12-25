@@ -61,7 +61,8 @@ export function SEOManager({
     };
 
     const finalDescription = description || DEFAULT_DESCRIPTION;
-    const finalCanonical = canonicalUrl || `${BASE_URL}${pathname === '/' ? '' : pathname}`;
+    const rawCanonical = canonicalUrl || `${BASE_URL}${pathname === '/' ? '/' : pathname}`;
+    const finalCanonical = rawCanonical.endsWith('/') ? rawCanonical : `${rawCanonical}/`;
     const finalImage = ogImage.startsWith('http') ? ogImage : `${BASE_URL}${ogImage}`;
 
     // Standard Meta Tags

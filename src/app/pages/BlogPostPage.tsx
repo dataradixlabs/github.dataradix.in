@@ -21,17 +21,20 @@ export function BlogPostPage() {
     );
   }
 
+  const isComingSoon = Boolean((post as any).comingSoon);
+
   return (
     <div className="overflow-x-hidden">
       <SEOManager 
-        title={post.title} 
+        title={isComingSoon ? `${post.title} (Coming Soon)` : post.title} 
         description={post.excerpt} 
-        ogType="article"
+        robots={isComingSoon ? 'noindex, follow' : 'index, follow'}
+        ogType={isComingSoon ? 'website' : 'article'}
         ogImage={post.image || '/logo.svg'}
         canonicalUrl={`https://dataradix.in/blog/${post.id}`}
         keywords={[post.title, post.category, 'Software Engineering', post.author.name, 'DataRadix Engineering']}
-        articleData={{
-          publishedTime: '2026-11-13T00:00:00Z',
+        articleData={isComingSoon ? undefined : {
+          publishedTime: (post as any).publishDate || '2026-11-13T00:00:00Z',
           authorName: post.author.name,
           section: post.category,
           tags: [post.category, 'Tech Architecture', 'Software Development']
@@ -41,12 +44,12 @@ export function BlogPostPage() {
           { name: 'Blog', url: '/blog' },
           { name: post.title, url: `/blog/${post.id}` }
         ]}
-        schema={{
+        schema={isComingSoon ? undefined : {
           '@type': 'BlogPosting',
           headline: post.title,
           description: post.excerpt,
           image: post.image ? (post.image.startsWith('http') ? post.image : `https://dataradix.in${post.image}`) : 'https://dataradix.in/logo.svg',
-          datePublished: '2026-11-13T00:00:00Z',
+          datePublished: (post as any).publishDate || '2026-11-13T00:00:00Z',
           author: {
             '@type': 'Person',
             name: post.author.name,
@@ -80,6 +83,11 @@ export function BlogPostPage() {
             animate={{ opacity: 1, y: 0 }}
           >
             <div className="flex items-center gap-4 mb-5">
+              {isComingSoon && (
+                <span className="text-xs font-semibold tracking-widest uppercase border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2.5 py-0.5">
+                  Coming Soon
+                </span>
+              )}
               <span className="text-xs text-muted-foreground tracking-widest uppercase border border-border px-2 py-0.5">
                 {post.category}
               </span>
@@ -151,13 +159,49 @@ export function BlogPostPage() {
       {/* Article Content */}
       <article className="py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="prose max-w-none"
-            dangerouslySetInnerHTML={{ __html: post.content || '' }}
-          />
+          {isComingSoon ? (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="border border-border bg-secondary p-8 sm:p-10"
+            >
+              <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">
+                Editorial Queue · Coming Soon
+              </p>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl mb-4">
+                This deep-dive article is currently being written
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                {post.excerpt || `Our engineering team is preparing an original, production-focused guide on ${post.title}.`}
+              </p>
+              <p className="text-sm text-muted-foreground mb-8">
+                In the meantime, explore our published technical articles or reach out if you would like to discuss this topic directly with our engineers.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background text-sm font-medium hover:bg-primary transition-colors"
+                >
+                  Browse Published Articles
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-border bg-background text-sm font-medium hover:bg-muted transition-colors"
+                >
+                  Request This Topic
+                </Link>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+              className="prose max-w-none"
+              dangerouslySetInnerHTML={{ __html: post.content || '' }}
+            />
+          )}
         </div>
       </article>
 

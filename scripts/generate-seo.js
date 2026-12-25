@@ -39,22 +39,27 @@ async function generateSitemap() {
       
       const todayIso = new Date().toISOString().split('T')[0];
       queuedBlogIds = posts
-        .filter(p => p.publishDate <= todayIso)
+        .filter(p => !p.comingSoon && p.publishDate <= todayIso)
         .map(p => p.id);
     } catch (e) {
       console.error('Error reading generatedCatalog in generate-seo:', e);
     }
   }
 
-  // Phase 4 Generated Blog Batches
+  // Phase 4 Generated Blog Batches (exclude comingSoon placeholder posts)
   let phase4BlogIds = [];
   for (let b = 1; b <= 5; b++) {
     const batchFile = path.resolve(__dirname, `../src/app/data/catalog/generatedCatalog_batch_${b}.ts`);
     if (fs.existsSync(batchFile)) {
       try {
         const batchContent = fs.readFileSync(batchFile, 'utf-8');
-        const ids = [...batchContent.matchAll(/"id":\s*"([^"]+)"/g)].map(m => m[1]);
-        phase4BlogIds.push(...ids);
+        const start = batchContent.indexOf('= [');
+        const end = batchContent.lastIndexOf(']');
+        if (start !== -1 && end !== -1) {
+          const batchPosts = JSON.parse(batchContent.slice(start + 2, end + 1));
+          const ids = batchPosts.filter(p => !p.comingSoon).map(p => p.id);
+          phase4BlogIds.push(...ids);
+        }
       } catch (e) {
         console.error(`Error reading generatedCatalog_batch_${b} in generate-seo:`, e);
       }
@@ -131,7 +136,7 @@ ${allRoutes.map(route => {
   }
 
   return `  <url>
-    <loc>${BASE_URL}${route}</loc>
+    <loc>${BASE_URL}${route === '' ? '/' : `${route}/`}</loc>
     <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
     <changefreq>${route === '' ? 'daily' : 'weekly'}</changefreq>
     <priority>${route === '' ? '1.0' : route.split('/').length > 2 ? '0.7' : '0.8'}</priority>${imageTag}
