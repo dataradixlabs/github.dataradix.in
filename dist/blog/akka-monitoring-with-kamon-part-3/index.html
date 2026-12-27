@@ -13,12 +13,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    <script type="module" crossorigin src="/assets/index-DnyZ4665.js"></script>
+    <script type="module" crossorigin src="/assets/index-DQEkZTvH.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
     <link rel="stylesheet" crossorigin href="/assets/index-D4mwE8AY.css">
-          <title>Akka Monitoring with Kamon (Part 3): Prometheus Alerting, Grafana Dashboards &amp; SRE Playbooks | DataRadix</title>
+      <title>Akka Monitoring with Kamon (Part 3): Prometheus Alerting, Grafana Dashboards &amp; SRE Playbooks | DataRadix</title>
     <meta name="description" content="Part 3 of the Kamon monitoring series. Build real-time Prometheus alert rules, Grafana visualizations, and automated SRE runbooks for high-volume Akka produc..." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://dataradix.in/blog/akka-monitoring-with-kamon-part-3/" />
@@ -46,7 +46,7 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-    <nav aria-label="Primary navigation">
+        <nav aria-label="Primary navigation">
     <a href="/">Home</a> |
     <a href="/services">Services</a> |
     <a href="/case-studies">Case Studies</a> |
@@ -56,19 +56,107 @@
     <a href="/about">About</a> |
     <a href="/contact">Contact</a>
   </nav>
-    <article>
-      <h1>DataRadix — Enterprise Software Engineering &amp; Digital Transformation</h1>
-      <p>Custom software development, Scala &amp; distributed systems architecture, cloud infrastructure, AI engineering, and developer tools.</p>
-      <section>
-          <h2>Core Services</h2>
-          <ul><li><a href="/services/scala-backend-engineering">Scala Backend Engineering</a> — High-Concurrency, Fault-Tolerant Distributed Microservices</li><li><a href="/services/scala-data-engineering">Scala Data Engineering</a> — Petabyte-Scale Distributed Data Pipelines &amp; Real-Time Streaming</li><li><a href="/services/web-development-services">Web Development</a> — High-Performance Web Architectures</li><li><a href="/services/cloud-infrastructure-devops">Cloud &amp; DevOps</a> — Scalable infrastructure and automation</li><li><a href="/services/data-engineering-ai-solutions">Data Engineering &amp; AI</a> — Transform data into actionable insights</li><li><a href="/services/ui-ux-design-experience">UI/UX Design</a> — Beautiful, intuitive user experiences</li><li><a href="/services/it-strategy-consulting">IT Consulting</a> — Strategic technology guidance</li><li><a href="/services/apache-cassandra-services">Apache Cassandra Architecture &amp; Optimization</a> — Distributed NoSQL Database Modeling, Tuning &amp; Multi-Region Setup</li><li><a href="/services/apache-flink-services">Apache Flink Stream Processing</a> — Real-Time Stateful Stream Analytics, CEP &amp; Event-Time Windowing</li><li><a href="/services/apache-kafka-services">Enterprise Apache Kafka Services</a> — Cluster Architecture, KRaft Upgrades, MirrorMaker 2 &amp; Disaster Recovery</li><li><a href="/services/azure-expertise">Microsoft Azure Cloud Architecture</a> — Enterprise Azure Infrastructure, AKS, Cosmos DB &amp; Event Hubs</li><li><a href="/services/backend-development">Mission-Critical Backend Engineering</a> — High-Throughput Microservices, Clean Architecture &amp; Resilient APIs</li></ul>
-        </section>
-        <section>
-          <h2>Latest Engineering Insights</h2>
-          <ul><li><a href="/blog/scala-apache-spark-iceberg-lakehouse">Building Real-Time Lakehouses with Scala, Apache Spark, and Apache Iceberg</a></li><li><a href="/blog/most-relevant-technologies-for-software-engineers-in-2027">The Most Relevant Technologies for Software Engineers in 2027</a></li><li><a href="/blog/mastering-akka-clustering">Mastering Akka Clustering: Build Systems That Don&#39;t Fall Apart</a></li><li><a href="/blog/high-performance-akka-http">High-Performance Akka HTTP: Beyond the Basic REST API</a></li><li><a href="/blog/akka-persistence-event-sourcing">Akka Persistence and Event Sourcing: Store What Happened, Not Just What Is</a></li><li><a href="/blog/future-of-ai-development">The Future of AI in Software Development</a></li><li><a href="/blog/microservices-best-practices">Microservices Architecture: Best Practices for 2026</a></li><li><a href="/blog/react-server-components">Understanding React Server Components</a></li><li><a href="/blog/kubernetes-production">Running Kubernetes in Production: Lessons Learned</a></li><li><a href="/blog/mobile-app-performance">Optimizing Mobile App Performance</a></li><li><a href="/blog/design-systems-guide">Building Scalable Design Systems</a></li><li><a href="/blog/5-scala-libraries-that-will-make-your-life-easier">5 Scala Libraries That Will Make Your Life Easier</a></li></ul>
-        </section>
-    </article>
-  </main></div>
+        <article>
+          <header>
+            <p>Observability &amp; SRE · November 29, 2026 · By Utkarsh</p>
+            <h1>Akka Monitoring with Kamon (Part 3): Prometheus Alerting, Grafana Dashboards &amp; SRE Playbooks</h1>
+            <p>Part 3 of the Kamon monitoring series. Build real-time Prometheus alert rules, Grafana visualizations, and automated SRE runbooks for high-volume Akka production clusters.</p>
+          </header>
+          <div><p class="lead text-lg text-slate-300 mb-6">Collecting metrics and distributed traces is useless if your operations and engineering squads cannot rapidly detect, understand, and triage production incidents. In this final installment of our Kamon series, we walk through exporting Kamon metrics to <strong>Prometheus</strong>, constructing actionable <strong>Grafana dashboards</strong>, and formulating mission-critical <strong>SRE alert rules and runbooks</strong> for Akka and Pekko clusters under heavy load.</p>
+
+<div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-6 my-8 shadow-xl">
+  <div class="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-wider mb-2">
+    <span>⚡ Production Observability Series</span>
+    <span>•</span>
+    <span>Part 3: Alerting & SRE Dashboards</span>
+  </div>
+  <h3 class="text-white font-bold text-lg mb-2">Actionable Dashboards Over Metric Clutter</h3>
+  <p class="text-slate-300 text-sm leading-relaxed">Avoid dashboard fatigue. We focus strictly on golden signals: Mailbox Latency (p95/p99), Dispatcher Thread Saturation, Dead Letter Ingestion Rates, and Garbage Collection Pause Overheads.</p>
+</div>
+
+<h2>Exposing the Prometheus Metrics Endpoint</h2>
+<p>Kamon features an embedded HTTP server that exposes formatted OpenMetrics/Prometheus counters, gauges, and histograms. Configure this in <code>application.conf</code>:</p>
+
+<div class="my-6 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+  <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+    <span>application.conf Kamon Prometheus Reporter</span>
+    <span>HOCON Configuration</span>
+  </div>
+  <pre class="p-4 text-sm font-mono text-cyan-300 overflow-x-auto leading-relaxed"><code>kamon {
+  prometheus {
+    start-embedded-http-server = yes
+    embedded-server {
+      hostname = "0.0.0.0"
+      port = 9095
+    }
+    buckets {
+      default-buckets = [
+        10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000
+      ]
+      time-buckets = [
+        0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5
+      ]
+    }
+  }
+}</code></pre>
+</div>
+
+<h2>Essential Prometheus Alert Rules for Production Akka</h2>
+<p>Below are battle-tested Prometheus alert rules designed to catch failure modes before customers experience service degradation:</p>
+
+<div class="my-6 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+  <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+    <span>prometheus_alerts.yml</span>
+    <span>PromQL Rules</span>
+  </div>
+  <pre class="p-4 text-sm font-mono text-cyan-300 overflow-x-auto leading-relaxed"><code>groups:
+  - name: AkkaClusterObservability
+    rules:
+      - alert: AkkaActorMailboxLatencyHigh
+        expr: histogram_quantile(0.99, sum(rate(akka_actor_time_in_mailbox_seconds_bucket[2m])) by (le, actor)) > 0.050
+        for: 1m
+        labels:
+          severity: critical
+          tier: backend
+        annotations:
+          summary: "Actor {{ $labels.actor }} experiencing severe mailbox queuing delays"
+          description: "p99 mailbox wait time is {{ $value }}s (> 50ms). Indicates worker thread starvation or slow downstream operations."
+
+      - alert: AkkaDeadLettersSpike
+        expr: sum(rate(akka_system_dead_letters_total[2m])) by (actor_system) > 10
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spike in Akka Dead Letters detected in {{ $labels.actor_system }}"
+          description: "System emitting {{ $value }} dead letters/sec. Indicates expired ask timeouts or messages routed to terminated actors."
+
+      - alert: AkkaDispatcherStarvation
+        expr: akka_dispatcher_active_threads / akka_dispatcher_parallelism_factor > 0.95
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Akka dispatcher pool near 100% saturation"
+          description: "Dispatcher threads are saturated. Suspect blocking I/O calls on the default actor dispatcher."</code></pre>
+</div>
+
+<h2>SRE Triage Runbook: How to Handle Mailbox Explosions</h2>
+<p>When the <code>AkkaActorMailboxLatencyHigh</code> alert fires during a production incident, follow this systematic runbook:</p>
+
+<div class="p-6 my-6 rounded-xl border border-rose-500/30 bg-rose-950/20 text-slate-300 text-sm">
+  <h4 class="text-rose-400 font-bold mb-3 flex items-center gap-2">
+    <span>🚨 Critical Alert Triage Runbook: Mailbox Queuing Incident</span>
+  </h4>
+  <ol class="space-y-3 list-decimal list-inside">
+    <li><strong>Isolate the Offending Dispatcher:</strong> Check Grafana to verify if the delay is confined to a specific actor group or the entire default dispatcher.</li>
+    <li><strong>Inspect Thread Dumps:</strong> Capture a JVM thread dump via <code>jcmd &lt;pid&gt; Thread.print</code>. Check if worker threads are blocked inside <code>java.net.SocketInputStream.read</code> or relational database drivers.</li>
+    <li><strong>Verify Mailbox Backpressure:</strong> If the mailbox size is growing linearly, enforce temporary admission rate-limiting at your edge gateway to allow actors to drain their queue safely.</li>
+    <li><strong>Dedicated Dispatcher Migration:</strong> Move actors performing unavoidable blocking I/O to a dedicated, bounded thread pool configured with <code>akka.actor.default-blocking-io-dispatcher</code>.</li>
+  </ol>
+</div></div>
+        </article>
+      </main></div>
   </body>
 </html>
   

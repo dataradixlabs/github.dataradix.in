@@ -13,12 +13,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    <script type="module" crossorigin src="/assets/index-DnyZ4665.js"></script>
+    <script type="module" crossorigin src="/assets/index-DQEkZTvH.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
     <link rel="stylesheet" crossorigin href="/assets/index-D4mwE8AY.css">
-          <title>Akka Persistence and Event Sourcing: Store What Happened, Not Just What Is | DataRadix</title>
+      <title>Akka Persistence and Event Sourcing: Store What Happened, Not Just What Is | DataRadix</title>
     <meta name="description" content="Why the current state is a lie and how to build truly resilient systems using Akka Persistence and Event Sourcing." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://dataradix.in/blog/akka-persistence-event-sourcing/" />
@@ -46,7 +46,7 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-    <nav aria-label="Primary navigation">
+        <nav aria-label="Primary navigation">
     <a href="/">Home</a> |
     <a href="/services">Services</a> |
     <a href="/case-studies">Case Studies</a> |
@@ -56,19 +56,61 @@
     <a href="/about">About</a> |
     <a href="/contact">Contact</a>
   </nav>
-    <article>
-      <h1>DataRadix — Enterprise Software Engineering &amp; Digital Transformation</h1>
-      <p>Custom software development, Scala &amp; distributed systems architecture, cloud infrastructure, AI engineering, and developer tools.</p>
-      <section>
-          <h2>Core Services</h2>
-          <ul><li><a href="/services/scala-backend-engineering">Scala Backend Engineering</a> — High-Concurrency, Fault-Tolerant Distributed Microservices</li><li><a href="/services/scala-data-engineering">Scala Data Engineering</a> — Petabyte-Scale Distributed Data Pipelines &amp; Real-Time Streaming</li><li><a href="/services/web-development-services">Web Development</a> — High-Performance Web Architectures</li><li><a href="/services/cloud-infrastructure-devops">Cloud &amp; DevOps</a> — Scalable infrastructure and automation</li><li><a href="/services/data-engineering-ai-solutions">Data Engineering &amp; AI</a> — Transform data into actionable insights</li><li><a href="/services/ui-ux-design-experience">UI/UX Design</a> — Beautiful, intuitive user experiences</li><li><a href="/services/it-strategy-consulting">IT Consulting</a> — Strategic technology guidance</li><li><a href="/services/apache-cassandra-services">Apache Cassandra Architecture &amp; Optimization</a> — Distributed NoSQL Database Modeling, Tuning &amp; Multi-Region Setup</li><li><a href="/services/apache-flink-services">Apache Flink Stream Processing</a> — Real-Time Stateful Stream Analytics, CEP &amp; Event-Time Windowing</li><li><a href="/services/apache-kafka-services">Enterprise Apache Kafka Services</a> — Cluster Architecture, KRaft Upgrades, MirrorMaker 2 &amp; Disaster Recovery</li><li><a href="/services/azure-expertise">Microsoft Azure Cloud Architecture</a> — Enterprise Azure Infrastructure, AKS, Cosmos DB &amp; Event Hubs</li><li><a href="/services/backend-development">Mission-Critical Backend Engineering</a> — High-Throughput Microservices, Clean Architecture &amp; Resilient APIs</li></ul>
-        </section>
-        <section>
-          <h2>Latest Engineering Insights</h2>
-          <ul><li><a href="/blog/scala-apache-spark-iceberg-lakehouse">Building Real-Time Lakehouses with Scala, Apache Spark, and Apache Iceberg</a></li><li><a href="/blog/most-relevant-technologies-for-software-engineers-in-2027">The Most Relevant Technologies for Software Engineers in 2027</a></li><li><a href="/blog/mastering-akka-clustering">Mastering Akka Clustering: Build Systems That Don&#39;t Fall Apart</a></li><li><a href="/blog/high-performance-akka-http">High-Performance Akka HTTP: Beyond the Basic REST API</a></li><li><a href="/blog/akka-persistence-event-sourcing">Akka Persistence and Event Sourcing: Store What Happened, Not Just What Is</a></li><li><a href="/blog/future-of-ai-development">The Future of AI in Software Development</a></li><li><a href="/blog/microservices-best-practices">Microservices Architecture: Best Practices for 2026</a></li><li><a href="/blog/react-server-components">Understanding React Server Components</a></li><li><a href="/blog/kubernetes-production">Running Kubernetes in Production: Lessons Learned</a></li><li><a href="/blog/mobile-app-performance">Optimizing Mobile App Performance</a></li><li><a href="/blog/design-systems-guide">Building Scalable Design Systems</a></li><li><a href="/blog/5-scala-libraries-that-will-make-your-life-easier">5 Scala Libraries That Will Make Your Life Easier</a></li></ul>
-        </section>
-    </article>
-  </main></div>
+        <article>
+          <header>
+            <p>Data Architecture · April 8, 2024 · By Utkarsh</p>
+            <h1>Akka Persistence and Event Sourcing: Store What Happened, Not Just What Is</h1>
+            <p>Why the current state is a lie and how to build truly resilient systems using Akka Persistence and Event Sourcing.</p>
+          </header>
+          <div>
+      <p>Traditional databases overwrite the past. Event sourcing keeps it. With Akka Persistence, your actors survive crashes, recover state automatically, and give you a full audit trail - all from a single architecture decision.</p>
+
+      <p>Think about your typical database row. It has a status column. Today it says "shipped". Yesterday it said "processing". Last week it said "pending". You don't know that - you only know what it says right now. If a bug corrupted that status three days ago, you have no way to trace it. The history is gone.</p>
+
+      <p>Event sourcing flips this. Instead of storing the current state, you store every event that changed that state. "Order placed", "Payment confirmed", "Item packed", "Shipped". Current state is just what you get when you replay those events from the start. The history is your source of truth - not a derived column in a table.</p>
+
+      <p>Akka Persistence gives you this model for actors. Your actors become persistent, their events go to a journal, and they can recover from any failure by replaying that journal. Let's go through how this actually works.</p>
+
+      <h2>The anatomy of a persistent actor</h2>
+      <p>In Akka Typed, persistent actors use the EventSourcedBehavior API. You define three things: a command handler, an event handler, and the initial state.</p>
+
+      <p>The command handler receives commands - "place order", "cancel order" - validates them against current state, and returns effects. An effect says: persist this event, then do this. Or: reply with this error. Or: stop the actor.</p>
+
+      <p>The event handler takes a persisted event and returns the new state. This function must be pure - no side effects. It's called both when you persist new events and when you replay old ones on recovery. If it's pure, recovery always produces the same result as live processing.</p>
+
+      <p>On startup, Akka replays the journal automatically. By the time your actor starts accepting commands, it's already caught up. No manual recovery code. No reconciliation logic. The framework handles it.</p>
+
+      <h2>What goes in a command vs an event</h2>
+      <p>This trips up developers new to event sourcing. A command is an intent - "I want this to happen." An event is a fact - "this happened." Commands can be rejected. Events cannot be undone - only compensated with new events.</p>
+
+      <p>So PlaceOrder is a command. It might fail if the item is out of stock. OrderPlaced is an event. Once persisted, it's permanent. To cancel it later, you persist a OrderCancelled event - you don't delete the original.</p>
+
+      <h2>Snapshots - because replaying 50,000 events on startup is painful</h2>
+      <p>Event sourcing has one well-known tradeoff: recovery time grows with journal length. An actor that's been running for months, processing thousands of events, could take seconds to recover. In a system that restarts frequently - say, on Kubernetes - this adds up.</p>
+
+      <p>Snapshots solve this. At configurable intervals, Akka saves a full copy of the actor's current state alongside the journal. On recovery, Akka loads the latest snapshot first, then replays only the events that came after it. Recovery time drops from seconds to milliseconds.</p>
+
+      <h2>Choosing your journal backend</h2>
+      <p>Akka Persistence supports pluggable journal backends. For production, the most common choices are Cassandra - via the Akka Persistence Cassandra plugin - and relational databases through Akka Persistence JDBC. Cassandra is a natural fit because append-only writes map perfectly to its data model.</p>
+
+      <h2>CQRS and Akka Projections</h2>
+      <p>Event sourcing naturally leads to CQRS - Command Query Responsibility Segregation. Your persistent actors handle writes. Separate read models handle queries. These are different data structures, optimized for different access patterns.</p>
+
+      <p>Akka Projections is the standard way to build read models in the Akka ecosystem. A projection consumes events from the journal and updates a read-side store - a Postgres table, an Elasticsearch index, a Redis cache.</p>
+
+      <h2>The Personal Take</h2>
+      <p>The biggest mistake I see teams make with event sourcing is using it everywhere. Not every entity needs a full event history. Use it for aggregates where audit trails matter - financial transactions, order lifecycles, user account changes. Event sourcing is a tool, not a religion.</p>
+
+      <h2>Evolving your event schema</h2>
+      <p>Events are permanent. Once your application has persisted 2 million OrderPlaced events with a certain structure, you can't just change the schema and replay them. The practical answer is event upcasting - a mechanism to transform older event formats to newer ones during replay.</p>
+
+      <p>Plan for this from day one. Version your events. Keep your event handler logic lean. Don't embed complex business calculations in your events - just record what happened, and let the handler derive consequences.</p>
+
+      <h2>Putting it all together</h2>
+      <p>Akka Persistence with event sourcing gives you crash-resilient actors, a full audit trail, and a clean separation between writes and reads. The learning curve is real - it changes how you think about data modeling. But for systems where data integrity and history matter, it's one of the most solid architectures available on the JVM.</p>
+    </div>
+        </article>
+      </main></div>
   </body>
 </html>
   

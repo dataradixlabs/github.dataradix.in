@@ -13,12 +13,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    <script type="module" crossorigin src="/assets/index-DnyZ4665.js"></script>
+    <script type="module" crossorigin src="/assets/index-DQEkZTvH.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
     <link rel="stylesheet" crossorigin href="/assets/index-D4mwE8AY.css">
-          <title>Akka Monitoring with Kamon (Part 1): The Anatomy of Actor Metrics &amp; Bytecode Instrumentation | DataRadix</title>
+      <title>Akka Monitoring with Kamon (Part 1): The Anatomy of Actor Metrics &amp; Bytecode Instrumentation | DataRadix</title>
     <meta name="description" content="Part 1 of the Kamon monitoring series. Master AspectJ bytecode weaving, actor mailbox latency instrumentation, and routing dispatch metrics in high-scale Akk..." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://dataradix.in/blog/akka-monitoring-with-kamon-part-1/" />
@@ -46,7 +46,7 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-    <nav aria-label="Primary navigation">
+        <nav aria-label="Primary navigation">
     <a href="/">Home</a> |
     <a href="/services">Services</a> |
     <a href="/case-studies">Case Studies</a> |
@@ -56,19 +56,110 @@
     <a href="/about">About</a> |
     <a href="/contact">Contact</a>
   </nav>
-    <article>
-      <h1>DataRadix — Enterprise Software Engineering &amp; Digital Transformation</h1>
-      <p>Custom software development, Scala &amp; distributed systems architecture, cloud infrastructure, AI engineering, and developer tools.</p>
-      <section>
-          <h2>Core Services</h2>
-          <ul><li><a href="/services/scala-backend-engineering">Scala Backend Engineering</a> — High-Concurrency, Fault-Tolerant Distributed Microservices</li><li><a href="/services/scala-data-engineering">Scala Data Engineering</a> — Petabyte-Scale Distributed Data Pipelines &amp; Real-Time Streaming</li><li><a href="/services/web-development-services">Web Development</a> — High-Performance Web Architectures</li><li><a href="/services/cloud-infrastructure-devops">Cloud &amp; DevOps</a> — Scalable infrastructure and automation</li><li><a href="/services/data-engineering-ai-solutions">Data Engineering &amp; AI</a> — Transform data into actionable insights</li><li><a href="/services/ui-ux-design-experience">UI/UX Design</a> — Beautiful, intuitive user experiences</li><li><a href="/services/it-strategy-consulting">IT Consulting</a> — Strategic technology guidance</li><li><a href="/services/apache-cassandra-services">Apache Cassandra Architecture &amp; Optimization</a> — Distributed NoSQL Database Modeling, Tuning &amp; Multi-Region Setup</li><li><a href="/services/apache-flink-services">Apache Flink Stream Processing</a> — Real-Time Stateful Stream Analytics, CEP &amp; Event-Time Windowing</li><li><a href="/services/apache-kafka-services">Enterprise Apache Kafka Services</a> — Cluster Architecture, KRaft Upgrades, MirrorMaker 2 &amp; Disaster Recovery</li><li><a href="/services/azure-expertise">Microsoft Azure Cloud Architecture</a> — Enterprise Azure Infrastructure, AKS, Cosmos DB &amp; Event Hubs</li><li><a href="/services/backend-development">Mission-Critical Backend Engineering</a> — High-Throughput Microservices, Clean Architecture &amp; Resilient APIs</li></ul>
-        </section>
-        <section>
-          <h2>Latest Engineering Insights</h2>
-          <ul><li><a href="/blog/scala-apache-spark-iceberg-lakehouse">Building Real-Time Lakehouses with Scala, Apache Spark, and Apache Iceberg</a></li><li><a href="/blog/most-relevant-technologies-for-software-engineers-in-2027">The Most Relevant Technologies for Software Engineers in 2027</a></li><li><a href="/blog/mastering-akka-clustering">Mastering Akka Clustering: Build Systems That Don&#39;t Fall Apart</a></li><li><a href="/blog/high-performance-akka-http">High-Performance Akka HTTP: Beyond the Basic REST API</a></li><li><a href="/blog/akka-persistence-event-sourcing">Akka Persistence and Event Sourcing: Store What Happened, Not Just What Is</a></li><li><a href="/blog/future-of-ai-development">The Future of AI in Software Development</a></li><li><a href="/blog/microservices-best-practices">Microservices Architecture: Best Practices for 2026</a></li><li><a href="/blog/react-server-components">Understanding React Server Components</a></li><li><a href="/blog/kubernetes-production">Running Kubernetes in Production: Lessons Learned</a></li><li><a href="/blog/mobile-app-performance">Optimizing Mobile App Performance</a></li><li><a href="/blog/design-systems-guide">Building Scalable Design Systems</a></li><li><a href="/blog/5-scala-libraries-that-will-make-your-life-easier">5 Scala Libraries That Will Make Your Life Easier</a></li></ul>
-        </section>
-    </article>
-  </main></div>
+        <article>
+          <header>
+            <p>Observability &amp; SRE · November 29, 2026 · By Utkarsh</p>
+            <h1>Akka Monitoring with Kamon (Part 1): The Anatomy of Actor Metrics &amp; Bytecode Instrumentation</h1>
+            <p>Part 1 of the Kamon monitoring series. Master AspectJ bytecode weaving, actor mailbox latency instrumentation, and routing dispatch metrics in high-scale Akka clusters.</p>
+          </header>
+          <div><p class="lead text-lg text-slate-300 mb-6">Operating an Akka or Apache Pekko actor cluster in production without deep telemetry is flying blind. When an actor system slows down, traditional JVM profiling metrics (CPU utilization and heap allocation) fail to diagnose the root problem. An actor system can run at 15% CPU while your system is deadlocked because messages are accumulating in an unmonitored mailbox. <strong>Kamon</strong> provides specialized bytecode-level instrumentation engineered specifically for asynchronous actor runtimes.</p>
+
+<div class="bg-slate-950 border border-cyan-500/30 rounded-xl p-6 my-8 shadow-xl">
+  <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-2">
+    <span>⚡ Production Observability Series</span>
+    <span>•</span>
+    <span>Part 1: Actor Internals</span>
+  </div>
+  <h3 class="text-white font-bold text-lg mb-2">Why Standard APM Tools Fail on the Actor Model</h3>
+  <p class="text-slate-300 text-sm leading-relaxed">Traditional APM agents (like Dynatrace or legacy AppDynamics) rely on synchronous thread-local stack inspection. In an actor system, a thread does not belong to a transaction: a single thread executes message A for Actor 1, switches to message B for Actor 2, and yields back to the dispatcher fork-join pool. Kamon solves this via AspectJ context propagation and mailbox instrumentation.</p>
+</div>
+
+<h2>The Three Fundamental Actor Metrics That Matter</h2>
+<p>To measure the true health of an actor-based architecture, SREs must monitor three core dimensions:</p>
+<ol>
+  <li><strong>Mailbox Time (Queuing Latency):</strong> The exact duration a message waits inside the actor's <code>MessageQueue</code> before the underlying dispatcher assigns a thread to invoke <code>receive</code>. Elevated mailbox time is the definitive indicator of thread starvation or slow downstream actors.</li>
+  <li><strong>Processing Time (Execution Latency):</strong> The wall-clock time consumed by the actor inside its <code>receive</code> block executing business logic. If processing time exceeds 10 milliseconds, the actor is likely executing blocking I/O or intensive CPU operations on the shared dispatcher.</li>
+  <li><strong>Mailbox Size:</strong> The current count of unprocessed envelopes enqueued in memory. A growing mailbox indicates an imbalance between ingress event rate and consumer capacity.</li>
+</ol>
+
+<div class="bg-slate-950 border border-slate-800 rounded-xl p-6 my-6 font-mono text-xs text-slate-300 overflow-x-auto">
+<pre class="leading-loose">
+[ Inbound Message Sent ]
+          │
+          │  ─── Kamon Records: Message Enqueue Timestamp (T0)
+          ▼
+[ Mailbox Queue ]  ═══════════════════════════════╗
+  • Envelope 1                                    ║  MAILBOX TIME (T1 - T0)
+  • Envelope 2                                    ║  (Queuing delay inside mailbox)
+  • Target Envelope                               ║
+          │  ─── Kamon Records: Dispatch Dequeue (T1) ══╝
+          ▼
+[ Actor Receive Execution ]  ═════════════════════╗
+  • Business Logic Processing                     ║  PROCESSING TIME (T2 - T1)
+  • State Mutation                                ║  (Execution on dispatcher thread)
+          │  ─── Kamon Records: Execution Complete (T2) ╝
+          ▼
+[ Next Message Dequeued ]
+</pre>
+</div>
+
+<h2>Setting Up Kamon Bytecode Instrumentation via Kanela</h2>
+<p>Kamon utilizes <strong>Kanela</strong>, an open-source Java agent for dynamic bytecode manipulation that weaves instrumentation hooks into Akka classes at JVM startup without requiring code modifications:</p>
+
+<div class="my-6 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+  <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+    <span>build.sbt & JVM Agent Configuration</span>
+    <span>sbt 1.9+</span>
+  </div>
+  <pre class="p-4 text-sm font-mono text-cyan-300 overflow-x-auto leading-relaxed"><code>// Add Kamon dependencies
+libraryDependencies ++= Seq(
+  "io.kamon" %% "kamon-bundle" % "2.7.0",
+  "io.kamon" %% "kamon-prometheus" % "2.7.0"
+)
+
+// Enable Kanela Java Agent in sbt
+enablePlugins(JavaAgent)
+javaAgents += "io.kamon" % "kanela-agent" % "1.0.18" % "runtime"
+
+// In production Dockerfile:
+// CMD ["java", "-javaagent:/app/kanela-agent.jar", "-jar", "/app/cluster-node.jar"]</code></pre>
+</div>
+
+<h2>Configuring Actor Filter Patterns in <code>application.conf</code></h2>
+<p>Tracking every ephemeral worker actor in an enterprise system with millions of short-lived actors will overwhelm your metric time-series database. Configure explicit inclusion and exclusion regex patterns:</p>
+
+<div class="my-6 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+  <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+    <span>application.conf Kamon Actor Filtering</span>
+    <span>HOCON Configuration</span>
+  </div>
+  <pre class="p-4 text-sm font-mono text-cyan-300 overflow-x-auto leading-relaxed"><code>kamon {
+  instrumentation.akka.filters {
+    actors.track {
+      includes = [
+        "PaymentClusterSystem/user/payment-gateway-router",
+        "PaymentClusterSystem/user/ledger-writer-**",
+        "PaymentClusterSystem/user/kafka-consumer-group-*"
+      ]
+      excludes = [
+        "PaymentClusterSystem/system/**",
+        "PaymentClusterSystem/user/ephemeral-worker-*"
+      ]
+    }
+  }
+
+  metric.tick-interval = 1 second
+}</code></pre>
+</div>
+
+<h2>Key Takeaways for SREs</h2>
+<ul>
+  <li>Always prioritize <strong>Mailbox Time (p99)</strong> over raw CPU metrics when assessing cluster stability.</li>
+  <li>Ensure your Kanela Java Agent is loaded before any Akka classes are initialized by the JVM classloader.</li>
+  <li>Stay tuned for <strong>Part 2</strong>, where we explore trace context propagation across asynchronous futures and cluster boundaries.</li>
+</ul></div>
+        </article>
+      </main></div>
   </body>
 </html>
   

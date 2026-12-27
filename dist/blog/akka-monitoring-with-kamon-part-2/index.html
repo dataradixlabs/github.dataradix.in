@@ -13,12 +13,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    <script type="module" crossorigin src="/assets/index-DnyZ4665.js"></script>
+    <script type="module" crossorigin src="/assets/index-DQEkZTvH.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
     <link rel="stylesheet" crossorigin href="/assets/index-D4mwE8AY.css">
-          <title>Akka Monitoring with Kamon (Part 2): Distributed Trace Context Propagation Across Futures &amp; HTTP | DataRadix</title>
+      <title>Akka Monitoring with Kamon (Part 2): Distributed Trace Context Propagation Across Futures &amp; HTTP | DataRadix</title>
     <meta name="description" content="Part 2 of the Kamon monitoring series. Trace asynchronous execution across Scala Futures, actor ask patterns, and outbound HTTP requests with W3C TraceContex..." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://dataradix.in/blog/akka-monitoring-with-kamon-part-2/" />
@@ -46,7 +46,7 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-    <nav aria-label="Primary navigation">
+        <nav aria-label="Primary navigation">
     <a href="/">Home</a> |
     <a href="/services">Services</a> |
     <a href="/case-studies">Case Studies</a> |
@@ -56,19 +56,100 @@
     <a href="/about">About</a> |
     <a href="/contact">Contact</a>
   </nav>
-    <article>
-      <h1>DataRadix — Enterprise Software Engineering &amp; Digital Transformation</h1>
-      <p>Custom software development, Scala &amp; distributed systems architecture, cloud infrastructure, AI engineering, and developer tools.</p>
-      <section>
-          <h2>Core Services</h2>
-          <ul><li><a href="/services/scala-backend-engineering">Scala Backend Engineering</a> — High-Concurrency, Fault-Tolerant Distributed Microservices</li><li><a href="/services/scala-data-engineering">Scala Data Engineering</a> — Petabyte-Scale Distributed Data Pipelines &amp; Real-Time Streaming</li><li><a href="/services/web-development-services">Web Development</a> — High-Performance Web Architectures</li><li><a href="/services/cloud-infrastructure-devops">Cloud &amp; DevOps</a> — Scalable infrastructure and automation</li><li><a href="/services/data-engineering-ai-solutions">Data Engineering &amp; AI</a> — Transform data into actionable insights</li><li><a href="/services/ui-ux-design-experience">UI/UX Design</a> — Beautiful, intuitive user experiences</li><li><a href="/services/it-strategy-consulting">IT Consulting</a> — Strategic technology guidance</li><li><a href="/services/apache-cassandra-services">Apache Cassandra Architecture &amp; Optimization</a> — Distributed NoSQL Database Modeling, Tuning &amp; Multi-Region Setup</li><li><a href="/services/apache-flink-services">Apache Flink Stream Processing</a> — Real-Time Stateful Stream Analytics, CEP &amp; Event-Time Windowing</li><li><a href="/services/apache-kafka-services">Enterprise Apache Kafka Services</a> — Cluster Architecture, KRaft Upgrades, MirrorMaker 2 &amp; Disaster Recovery</li><li><a href="/services/azure-expertise">Microsoft Azure Cloud Architecture</a> — Enterprise Azure Infrastructure, AKS, Cosmos DB &amp; Event Hubs</li><li><a href="/services/backend-development">Mission-Critical Backend Engineering</a> — High-Throughput Microservices, Clean Architecture &amp; Resilient APIs</li></ul>
-        </section>
-        <section>
-          <h2>Latest Engineering Insights</h2>
-          <ul><li><a href="/blog/scala-apache-spark-iceberg-lakehouse">Building Real-Time Lakehouses with Scala, Apache Spark, and Apache Iceberg</a></li><li><a href="/blog/most-relevant-technologies-for-software-engineers-in-2027">The Most Relevant Technologies for Software Engineers in 2027</a></li><li><a href="/blog/mastering-akka-clustering">Mastering Akka Clustering: Build Systems That Don&#39;t Fall Apart</a></li><li><a href="/blog/high-performance-akka-http">High-Performance Akka HTTP: Beyond the Basic REST API</a></li><li><a href="/blog/akka-persistence-event-sourcing">Akka Persistence and Event Sourcing: Store What Happened, Not Just What Is</a></li><li><a href="/blog/future-of-ai-development">The Future of AI in Software Development</a></li><li><a href="/blog/microservices-best-practices">Microservices Architecture: Best Practices for 2026</a></li><li><a href="/blog/react-server-components">Understanding React Server Components</a></li><li><a href="/blog/kubernetes-production">Running Kubernetes in Production: Lessons Learned</a></li><li><a href="/blog/mobile-app-performance">Optimizing Mobile App Performance</a></li><li><a href="/blog/design-systems-guide">Building Scalable Design Systems</a></li><li><a href="/blog/5-scala-libraries-that-will-make-your-life-easier">5 Scala Libraries That Will Make Your Life Easier</a></li></ul>
-        </section>
-    </article>
-  </main></div>
+        <article>
+          <header>
+            <p>Observability &amp; SRE · November 29, 2026 · By Utkarsh</p>
+            <h1>Akka Monitoring with Kamon (Part 2): Distributed Trace Context Propagation Across Futures &amp; HTTP</h1>
+            <p>Part 2 of the Kamon monitoring series. Trace asynchronous execution across Scala Futures, actor ask patterns, and outbound HTTP requests with W3C TraceContext standards.</p>
+          </header>
+          <div><p class="lead text-lg text-slate-300 mb-6">In synchronous architectures, tracing a request is straightforward: a unique trace identifier is stored in a thread-local variable and passed down the call stack. But in reactive Scala systems, execution jumps asynchronously across thread boundaries: from an Akka HTTP routing thread, across an Akka actor <code>ask</code> pattern, into a Scala <code>Future</code> chain, and finally across network boundaries via a gRPC or HTTP client. Without specialized context propagation, distributed traces break instantly.</p>
+
+<div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-6 my-8 shadow-xl">
+  <div class="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-wider mb-2">
+    <span>⚡ Production Observability Series</span>
+    <span>•</span>
+    <span>Part 2: Distributed Tracing</span>
+  </div>
+  <h3 class="text-white font-bold text-lg mb-2">Preserving Causality Across Asynchronous Threads</h3>
+  <p class="text-slate-300 text-sm leading-relaxed">Kamon solves the asynchronous propagation dilemma by instrumenting JVM bytecodes to automatically transfer context tokens across Scala Futures, actor envelopes, and network protocols using OpenTelemetry and W3C TraceContext standards.</p>
+</div>
+
+<h2>The Anatomy of Trace Context Disruption</h2>
+<p>Consider a standard reactive payment flow:</p>
+<ol>
+  <li>Inbound HTTP request arrives on Netty worker thread <code>Thread-1</code>.</li>
+  <li>The request creates a message sent via <code>router ? ProcessPayment(txId)</code>. The message enters a mailbox; <code>Thread-1</code> returns to the pool.</li>
+  <li>Seconds later, worker thread <code>Thread-8</code> dequeues the message and executes the actor logic.</li>
+  <li>The actor issues an external credit check via <code>Future { sttpClient.send(...) }</code>, which executes on execution context thread <code>Thread-14</code>.</li>
+</ol>
+<p>If you rely on naive <code>ThreadLocal</code> variables, steps 2, 3, and 4 lose the trace identity completely. Kamon's <code>kanela-agent</code> wraps <code>Future</code> transformations (<code>map</code>, <code>flatMap</code>, <code>onComplete</code>) and actor envelopes, carrying the trace token seamlessly across thread boundaries.</p>
+
+<div class="my-6 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+  <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+    <span>Manual Span Management & Context Ingestion</span>
+    <span>Scala 2.13 / 3</span>
+  </div>
+  <pre class="p-4 text-sm font-mono text-cyan-300 overflow-x-auto leading-relaxed"><code>import kamon.Kamon
+import kamon.trace.Span
+import scala.concurrent.{ExecutionContext, Future}
+
+class PaymentSettlementService(implicit ec: ExecutionContext) {
+
+  def executeSettlement(transactionId: String, amount: BigDecimal): Future[Boolean] = {
+    // 1. Create a logical trace span linked to current active context
+    val settlementSpan = Kamon.spanBuilder("settle_transaction")
+      .tag("transaction.id", transactionId)
+      .tag("transaction.amount", amount.toString())
+      .start()
+
+    // 2. Evaluate future within the span's context scope
+    Kamon.runWithSpan(settlementSpan) {
+      callDownstreamPaymentGateway(transactionId, amount)
+        .map { result =>
+          settlementSpan.tag("gateway.status", "SUCCESS")
+          settlementSpan.finish()
+          result
+        }
+        .recover { case ex: Throwable =>
+          settlementSpan.fail("Gateway invocation failed", ex)
+          settlementSpan.finish()
+          false
+        }
+    }
+  }
+
+  private def callDownstreamPaymentGateway(txId: String, amount: BigDecimal): Future[Boolean] = Future {
+    // The active span is automatically propagated across this Future thread boundary!
+    val currentTraceId = Kamon.currentSpan().trace.id.string
+    println(s"Executing gateway call under Trace ID: $currentTraceId on thread: ${Thread.currentThread().getName}")
+    true
+  }
+}</code></pre>
+</div>
+
+<h2>Propagating W3C TraceContext Headers Across Network Boundaries</h2>
+<p>When communicating with external microservices, Kamon serializes the active trace state into standard W3C <code>traceparent</code> headers:</p>
+
+<div class="my-6 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+  <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
+    <span>Outbound HTTP Client Header Injection</span>
+    <span>HTTP W3C TraceContext</span>
+  </div>
+  <pre class="p-4 text-sm font-mono text-cyan-300 overflow-x-auto leading-relaxed"><code>import kamon.trace.TraceContextPropagation
+import org.apache.pekko.http.scaladsl.model.headers.RawHeader
+import org.apache.pekko.http.scaladsl.model.HttpRequest
+
+def enrichRequestWithTracing(request: HttpRequest): HttpRequest = {
+  val textMap = TraceContextPropagation.B3.write(Kamon.currentContext())
+  val tracingHeaders = textMap.values.map { case (k, v) => RawHeader(k, v) }
+  request.withHeaders(request.headers ++ tracingHeaders)
+}</code></pre>
+</div>
+
+<h2>Visualizing Asynchronous Spans in Jaeger / Zipkin</h2>
+<p>By capturing the exact queue delays inside actor mailboxes, Kamon renders true distributed waterfall diagrams. You can immediately see whether a 250ms API response spent 240ms waiting inside an actor mailbox or 240ms executing a slow SQL query.</p></div>
+        </article>
+      </main></div>
   </body>
 </html>
   

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.55" />
+
+  <!-- Subtle glow -->
+  <circle cx="940" cy="180" r="240" fill="#6366f1" opacity="0.12" />
+  <circle cx="240" cy="520" r="220" fill="#22d3ee" opacity="0.10" />
+
+  <!-- Outer Harness Frame -->
+  <rect x="650" y="135" width="470" height="405" rx="18" fill="#0b1220" stroke="url(#accent)" stroke-width="2.5" />
+  <text x="680" y="172" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">PRODUCTION AGENT HARNESS</text>
+
+  <!-- Harness Layers -->
+  <rect x="680" y="198" width="410" height="46" rx="8" fill="#111c32" stroke="#334155" />
+  <text x="702" y="227" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">01. Context Engine &amp; Memory Budget</text>
+
+  <rect x="680" y="256" width="410" height="46" rx="8" fill="#111c32" stroke="#334155" />
+  <text x="702" y="285" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">02. Typed Tools &amp; Sandboxed Execution</text>
+
+  <!-- Inner Core Model -->
+  <rect x="715" y="318" width="340" height="64" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2" />
+  <text x="885" y="346" text-anchor="middle" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5">SWAPPABLE CORE</text>
+  <text x="885" y="369" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Frontier / Open-Weight LLM</text>
+
+  <rect x="680" y="398" width="410" height="46" rx="8" fill="#111c32" stroke="#334155" />
+  <text x="702" y="427" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">03. Deterministic Verification &amp; Evals</text>
+
+  <rect x="680" y="456" width="410" height="46" rx="8" fill="#111c32" stroke="#334155" />
+  <text x="702" y="485" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">04. Checkpoints · Guardrails · Traces</text>
+
+  <!-- Left Title Block -->
+  <rect x="80" y="160" width="175" height="32" rx="16" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2" />
+  <text x="167" y="181" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">AI ENGINEERING</text>
+
+  <text x="80" y="258" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="800">Forget the Model</text>
+  <text x="80" y="314" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="800">Leaderboard.</text>
+
+  <text x="80" y="388" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">The Agent Harness</text>
+  <text x="80" y="432" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">Is the Real Product.</text>
+
+  <text x="80" y="492" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="19">How reliable AI agents are actually built</text>
+  <text x="80" y="518" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="19">and shipped to production in 2027.</text>
+
+  <!-- Bottom bar -->
+  <text x="80" y="618" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">dataradix.in/blog</text>
+  <text x="1120" y="618" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">2027 ARCHITECTURE GUIDE</text>
+</svg>
