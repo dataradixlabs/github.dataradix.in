@@ -2211,6 +2211,328 @@ export const TESTIMONIALS = [
 
 const BASE_BLOG_POSTS = [
   {
+    id: 'deterministic-evals-before-llm-judges-how-to-test-production-ai-agents',
+    image: '/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents.svg',
+    title: 'Deterministic Evals Before LLM Judges: How to Actually Test Production AI Agents',
+    excerpt: 'Grading AI agents with another LLM is expensive, noisy, and easy to game. Here is a practical, layered evaluation strategy that puts deterministic checks, state invariants, and trace replay in front of LLM-as-a-judge.',
+    author: { name: 'Utkarsh', avatar: 'U', bio: 'Software Development Engineer' },
+    date: 'December 28, 2026',
+    publishDate: '2026-12-28',
+    modifiedDate: '2026-12-28T07:05:00Z',
+    readTime: '11 min read',
+    category: 'AI Engineering',
+    icon: ShieldCheck,
+    featured: true,
+    content: `
+      <p>Every team that ships an AI agent hits the same wall about three weeks after launch. Someone tweaks a prompt, upgrades the model, or edits a tool description. The change passes five manual happy-path checks in Slack, gets merged on Friday, and quietly breaks a billing edge case on Monday morning.</p>
+
+      <p>So the team decides it is time for <strong>agent evaluations</strong>. And almost immediately, they reach for the most tempting shortcut in the ecosystem: <em>"Let's use another LLM as a judge to score every response from 1 to 10."</em></p>
+
+      <p>It looks clever in a slide deck. In production CI, it becomes slow, pricey, inconsistent, and weirdly flattering — LLM judges routinely give confident, well-formatted wrong answers an 8/10. If you are building serious systems (especially inside a disciplined <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">production agent harness</a>), the rule is simple: <strong>run every deterministic check you can before you ever ask an LLM to judge anything.</strong></p>
+
+      <h2>Why LLM-as-a-Judge Fails as Your First Line of Defense</h2>
+
+      <p>LLM judges are not useless — they are just wildly overused for things regular code checks faster and with 100% repeatability. Relying on them as your primary gate introduces four predictable headaches:</p>
+
+      <ul>
+        <li><strong>Non-determinism in CI:</strong> The exact same agent output can score <code>PASS</code> on run one and <code>FAIL</code> on run two, training engineers to ignore failing eval pipelines.</li>
+        <li><strong>Style bias over correctness:</strong> Models reward polished prose, bullet lists, and authoritative tone — even when an underlying ID, SQL column, or calculation is flat-out wrong.</li>
+        <li><strong>Cost and latency drag:</strong> Running a frontier judge on hundreds of multi-turn traces turns a 30-second test suite into a 12-minute billable workflow.</li>
+        <li><strong>Blindness to side effects:</strong> A judge reading a final chat message cannot tell whether your agent called a mutating API twice, exceeded its token budget, or leaked a forbidden field into a tool call.</li>
+      </ul>
+
+      <h2>The 4-Gate Agent Evaluation Pyramid</h2>
+
+      <p>Reliable <strong>AI agent testing</strong> mirrors the classic software testing pyramid: lots of fast, cheap, deterministic assertions at the bottom, and a small, calibrated slice of LLM judgment strictly at the top.</p>
+
+      <h3>Gate 1: Deterministic Outcome Assertions</h3>
+
+      <p>Before grading <em>how</em> an agent wrote its answer, check <em>whether the artifact actually works</em>. Nearly every real engineering or workflow agent produces something machine-verifiable:</p>
+      <ul>
+        <li><strong>Coding agents:</strong> Does the patch apply cleanly? Does the compiler/type-checker pass? Do existing and new unit tests pass?</li>
+        <li><strong>Data &amp; SQL agents:</strong> Does the query pass syntax and schema validation in a dry-run? Are column names valid? Is the returned row count within expected bounds?</li>
+        <li><strong>Structured extraction &amp; API agents:</strong> Does the JSON conform strictly to the schema? Do totals sum correctly? Do foreign keys exist in the target system?</li>
+        <li><strong>Support &amp; ops agents:</strong> Was the right tool called with the right customer ID, status enum, and idempotency key?</li>
+      </ul>
+
+      <p>None of those checks require a single token of judge inference. They run in milliseconds, cost nothing, and never hallucinate.</p>
+
+      <h3>Gate 2: Trajectory, Policy, and Cost Invariants</h3>
+
+      <p>Two agents can reach the same right answer — one cleanly in 3 steps for \$0.02, and the other by stumbling through 19 retries, touching a sensitive table, and burning \$0.85. A good harness tests the <em>execution trace</em>, not just the final string:</p>
+      <ul>
+        <li><strong>Step and cost ceilings:</strong> Assert <code>steps &lt;= maxExpectedSteps</code> and <code>costUsd &lt;= budget</code>.</li>
+        <li><strong>Loop detection:</strong> Fail if the agent issues the exact same tool call with identical arguments more than once.</li>
+        <li><strong>Security &amp; permission checks:</strong> Assert forbidden tools were never invoked and no PII or secrets leaked into external arguments.</li>
+        <li><strong>State-delta verification:</strong> Run the agent against a seeded sandbox database or mock service, then assert the <em>actual end state</em> matches expectations (for example, exactly one ticket created, not two).</li>
+      </ul>
+
+      <h3>Gate 3: Calibrated LLM-as-a-Judge (Only for Subjective Quality)</h3>
+
+      <p>Once Gates 1 and 2 are green, <em>then</em> bring in an LLM judge for what regular code genuinely cannot measure: clarity, tone, conciseness, whether an explanation actually addresses the user's question, or whether a summary misses nuance.</p>
+
+      <p>To keep LLM judges trustworthy instead of noisy:</p>
+      <ul>
+        <li><strong>Use binary pass/fail rubrics, not 1–10 scales.</strong> A clear checklist (<em>"Does it cite the exact failing service?"</em>, <em>"Does it avoid promising an ETA?"</em>) beats vague numeric scoring every time.</li>
+        <li><strong>Require evidence before verdict.</strong> Make the judge quote the exact span from the trace or output before returning <code>pass: true | false</code>.</li>
+        <li><strong>Calibrate against human labels.</strong> Have engineers hand-label 30–50 real traces once, and only trust a judge prompt whose agreement rate clears ~85%+.</li>
+      </ul>
+
+      <h3>Gate 4: Production Trace Replay as Golden Regression Tests</h3>
+
+      <p>The highest-signal eval dataset you will ever own does not come from synthetic benchmarks — it comes from your own production incidents. Every time an agent misbehaves in the wild, export the minimal failing task, sanitized inputs, and expected state assertion into a versioned regression suite.</p>
+
+      <p>Over a few months, your team builds an irreplaceable benchmark reflecting <em>your</em> actual schemas, messy user phrasing, and edge cases — not a generic leaderboard dataset.</p>
+
+      <h2>A Practical Eval Runner Pattern in TypeScript</h2>
+
+      <p>You do not need a heavy vendor platform to start gating PRs with deterministic agent evals. Here is a clean, readable runner shape you can drop straight into CI:</p>
+
+      <pre><code>interface EvalCase {
+  id: string;
+  task: Task;
+  maxSteps: number;
+  maxCostUsd: number;
+  forbiddenTools?: string[];
+  assertResult: (output: unknown, finalState: SandboxState) =&gt; string[]; // returns list of errors
+  judgeRubric?: string[]; // only evaluated if deterministic gates pass
+}
+
+async function evaluateCase(evalCase: EvalCase): Promise&lt;EvalReport&gt; {
+  const sandbox = await createSeededSandbox(evalCase.id);
+  const trace = await runAgentInSandbox(evalCase.task, sandbox);
+  const errors: string[] = [];
+
+  // Gate 1: Deterministic outcome &amp; end-state assertions
+  errors.push(...evalCase.assertResult(trace.output, sandbox.snapshot()));
+
+  // Gate 2: Trajectory, cost &amp; policy invariants
+  if (trace.steps.length &gt; evalCase.maxSteps) {
+    errors.push(\`Exceeded step budget: \${trace.steps.length} &gt; \${evalCase.maxSteps}\`);
+  }
+  if (trace.totalCostUsd &gt; evalCase.maxCostUsd) {
+    errors.push(\`Exceeded cost budget: $\${trace.totalCostUsd.toFixed(4)} &gt; $\${evalCase.maxCostUsd}\`);
+  }
+  for (const tool of evalCase.forbiddenTools ?? []) {
+    if (trace.steps.some(s =&gt; s.tool === tool)) {
+      errors.push(\`Forbidden tool invoked: \${tool}\`);
+    }
+  }
+
+  // Stop early if deterministic gates failed — never waste judge tokens
+  if (errors.length &gt; 0) {
+    return { id: evalCase.id, passed: false, stage: 'deterministic', errors };
+  }
+
+  // Gate 3: Optional calibrated LLM judge strictly for subjective checks
+  if (evalCase.judgeRubric?.length) {
+    const verdict = await runBinaryJudge(trace.output, evalCase.judgeRubric);
+    if (!verdict.passed) {
+      return { id: evalCase.id, passed: false, stage: 'llm_judge', errors: verdict.failures };
+    }
+  }
+
+  return { id: evalCase.id, passed: true, stage: 'all_passed', errors: [] };
+}</code></pre>
+
+      <h2>Deterministic Checks vs. LLM Judges: Quick Comparison</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Deterministic Checks</th>
+            <th>LLM-as-a-Judge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Repeatability</strong></td>
+            <td>100% deterministic across runs</td>
+            <td>Probabilistic; sensitive to wording &amp; version</td>
+          </tr>
+          <tr>
+            <td><strong>Cost &amp; Speed</strong></td>
+            <td>Milliseconds, effectively free</td>
+            <td>Seconds per case, adds API spend</td>
+          </tr>
+          <tr>
+            <td><strong>Best For</strong></td>
+            <td>Schemas, tests, SQL, state deltas, policy &amp; cost caps</td>
+            <td>Tone, clarity, nuance, completeness</td>
+          </tr>
+          <tr>
+            <td><strong>CI Blocking Role</strong></td>
+            <td>Hard merge blocker on every PR</td>
+            <td>Advisory or nightly drift monitor (calibrated)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>How This Connects to Context Engineering</h2>
+
+      <p>Once your eval suite is deterministic, you can finally test architectural decisions honestly instead of guessing — including how aggressively you trim prompts and compact history. Pair this layered eval pipeline with disciplined <a href="/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/">context engineering and memory budgets</a>, and every model upgrade, compaction tweak, or tool rewrite becomes a measured engineering change rather than a leap of faith.</p>
+
+      <h2>Start Small This Week</h2>
+      <ol>
+        <li>Collect the 15 most common real tasks your agent handles (plus 5 failures that hurt you before).</li>
+        <li>Write deterministic assertions for final output schema, end-state mutations, step caps, and cost budgets.</li>
+        <li>Run those assertions on every PR touching prompts, tools, or harness code.</li>
+        <li>Add a calibrated binary LLM judge <em>only</em> for criteria code cannot verify.</li>
+      </ol>
+
+      <p>Great agent engineering is not about eliminating uncertainty with magic prompts. It is about wrapping probabilistic models in verifiable, repeatable engineering gates you can actually trust on a Friday deploy.</p>
+    `,
+  },
+  {
+    id: 'context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure',
+    image: '/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure.svg',
+    title: 'Context Engineering for AI Agents: Compaction, Memory Budgets, and Progressive Disclosure',
+    excerpt: 'Long context windows do not automatically produce smarter agents. Learn how production AI teams engineer context like CPU cache memory using strict token budgets, structured compaction, and progressive disclosure.',
+    author: { name: 'Utkarsh', avatar: 'U', bio: 'Software Development Engineer' },
+    date: 'December 28, 2026',
+    publishDate: '2026-12-28',
+    modifiedDate: '2026-12-28T07:00:00Z',
+    readTime: '12 min read',
+    category: 'AI Engineering',
+    icon: Layers,
+    featured: true,
+    content: `
+      <p>When models started advertising 200K, 500K, and million-token context windows, a lot of engineering teams quietly breathed a sigh of relief. <em>"Great — we don't have to worry about retrieval or pruning anymore. Just shove the whole repo, the entire ticket history, and every raw API response into the prompt."</em></p>
+
+      <p>Then the invoices arrived. Latency crept from two seconds to twenty. And worse, the agents actually got <strong>dumber</strong> halfway through long runs — forgetting an explicit rule from turn one, re-reading files they already inspected, or hallucinating arguments buried inside 40,000 tokens of stale stack traces.</p>
+
+      <p>Bigger windows did not kill context management; they exposed why <strong>context engineering</strong> is one of the highest-leverage skills inside a <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">production agent harness</a>.</p>
+
+      <h2>The Core Mental Model: Context Is CPU Cache, Not Hard Disk</h2>
+
+      <p>Think of your LLM's context window less like a database and more like <strong>L1 CPU cache</strong>. It is precious, fast-access working memory for the <em>single next decision</em> the model has to make — not a dumping ground for everything the process has ever seen.</p>
+
+      <p>Every extra irrelevant token you pack into a step competes for attention, increases the chance of conflicting instructions (<em>context rot</em>), slows time-to-first-token, and compounds your bill on every subsequent turn of the loop.</p>
+
+      <p>Strong agent teams answer one question before every model call: <strong>"What is the smallest, cleanest slice of state the model needs to choose the right next step?"</strong></p>
+
+      <h2>1. Set Explicit Memory Budgets</h2>
+
+      <p>Unbounded prompts grow quietly until they break. Instead of appending messages forever, divide your working context into fixed, enforceable token budgets:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Context Slot</th>
+            <th>Suggested Share</th>
+            <th>What Belongs Here</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pinned Invariants</strong></td>
+            <td>~10%</td>
+            <td>System role, security boundaries, core schema rules, task acceptance criteria</td>
+          </tr>
+          <tr>
+            <td><strong>Progressive Retrieval</strong></td>
+            <td>~35%</td>
+            <td>Only the specific file slices, docs, or tool specs pulled for the current step</td>
+          </tr>
+          <tr>
+            <td><strong>Compacted State Summary</strong></td>
+            <td>~20%</td>
+            <td>Decisions made so far, modified artifact IDs, open blockers, verified facts</td>
+          </tr>
+          <tr>
+            <td><strong>Reasoning Headroom</strong></td>
+            <td>~35%</td>
+            <td>Buffer for the next tool result, error feedback, and model output without truncation</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Those exact percentages can shift by workload, but the principle never changes: <strong>every slot competes inside a hard cap</strong>. When a slot fills up, older or lower-signal items get evicted or compacted — never silently overflowing the window.</p>
+
+      <h2>2. Progressive Disclosure Over Preloading Everything</h2>
+
+      <p>A common anti-pattern in <strong>tool calling</strong> systems is loading 60 tool definitions, complete OpenAPI specs, and entire directories of reference docs into turn one — even when a task only touches two endpoints.</p>
+
+      <p><strong>Progressive disclosure</strong> flips that workflow into two lightweight stages:</p>
+      <ol>
+        <li><strong>Expose a compact index first:</strong> Give the model a short directory listing, table-of-contents, or one-line tool catalog (name + brief purpose).</li>
+        <li><strong>Load details on demand:</strong> Only when the model decides a specific file, schema, or skill is relevant does the harness fetch the full definition or targeted line range into the working slice.</li>
+      </ol>
+
+      <p>The result is dramatic: you can support dozens of internal tools and large documentation sets while keeping turn-one prompts tiny, sharp, and cheap.</p>
+
+      <h2>3. Structured Compaction (Keep Facts, Spill Raw Artifacts)</h2>
+
+      <p>Raw tool outputs are the #1 cause of context bloat in real <strong>agentic workflows</strong>. A single test suite failure, grep search, or SQL preview can dump 25,000 tokens of noise when the agent only needed the three failing lines.</p>
+
+      <p>Instead of appending raw blobs directly into chat history, apply <strong>structured compaction</strong> inside your harness:</p>
+      <ul>
+        <li><strong>Save raw outputs externally:</strong> Write large logs, JSON payloads, and diffs to disk or object storage under a deterministic artifact ID (for example, <code>artifact://run-481/pytest-step-4.log</code>).</li>
+        <li><strong>Return a compact summary + pointer:</strong> Pass the agent the exit code, failure count, top error lines, and a handle to inspect a narrower slice if needed.</li>
+        <li><strong>Promote settled facts to a state ledger:</strong> Periodically fold completed turns into a clean structured record (<em>"Completed: updated billing schema. Open: verify retry backoff test. Known constraint: do not drop legacy column."</em>) and drop the verbose back-and-forth transcript.</li>
+      </ul>
+
+      <p>Notice the subtle win: <strong>compaction should be lossless for decisions and lossy for noise.</strong> Never summarize away an exact ID, error code, file path, or hard constraint — keep those verbatim inside pinned state.</p>
+
+      <h2>A Simple Budgeted Context Builder Pattern</h2>
+
+      <p>Here is a compact TypeScript pattern showing how to enforce memory budgets and offload oversized tool outputs before calling the model:</p>
+
+      <pre><code>interface ContextSlots {
+  pinnedRules: string;          // Never evicted
+  stateLedger: string;          // Compacted structured facts
+  activeSlices: string[];       // On-demand files/schemas (LRU evicted)
+  lastToolResult: string;       // Compacted output + artifact pointer
+}
+
+const MAX_TOOL_OUTPUT_CHARS = 4_000;
+
+function compactToolOutput(raw: string, artifactId: string): string {
+  if (raw.length &lt;= MAX_TOOL_OUTPUT_CHARS) return raw;
+
+  // Store full raw output outside the context window for targeted follow-ups
+  saveArtifact(artifactId, raw);
+  const head = raw.slice(0, 1_800);
+  const tail = raw.slice(-1_200);
+
+  return [
+    head,
+    \`\n... [truncated \${raw.length - 3_000} chars — full output saved at \${artifactId}] ...\n\`,
+    tail,
+  ].join('');
+}
+
+function assembleBoundedPrompt(slots: ContextSlots, budgetTokens: number): string {
+  const fixed = [slots.pinnedRules, slots.stateLedger, slots.lastToolResult].join('\n\n');
+  let remaining = budgetTokens - estimateTokens(fixed);
+  const keptSlices: string[] = [];
+
+  // Keep the most recently requested retrieval slices that fit inside the remaining budget
+  for (const slice of [...slots.activeSlices].reverse()) {
+    const cost = estimateTokens(slice);
+    if (cost &lt;= remaining) {
+      keptSlices.unshift(slice);
+      remaining -= cost;
+    }
+  }
+
+  return [slots.pinnedRules, slots.stateLedger, ...keptSlices, slots.lastToolResult].join('\n\n');
+}</code></pre>
+
+      <h2>Three Context Bugs That Silently Break Production Agents</h2>
+      <ul>
+        <li><strong>Burying invariants in the middle:</strong> Critical constraints placed inside a huge tool log lose attention fast. Keep immutable rules pinned cleanly at the top (and re-assert key acceptance criteria before final output).</li>
+        <li><strong>Compacting too aggressively:</strong> Over-summarizing code snippets, numbers, or exact column names forces the model to guess. Compact prose and boilerplate — keep identifiers verbatim.</li>
+        <li><strong>Shipping compaction blind:</strong> Changing your truncation threshold or summary format changes agent behavior. Always verify context tweaks with <a href="/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents/">deterministic agent evals</a> so you can measure whether accuracy stayed high while token spend dropped.</li>
+      </ul>
+
+      <h2>Takeaway</h2>
+
+      <p>The best AI engineering teams in 2027 are not bragging about how many tokens they can cram into a single prompt. They are engineering tight, intentional <strong>memory budgets</strong> — revealing tools and knowledge progressively, compacting noisy execution history into crisp state ledgers, and keeping raw artifacts one lookup away. Treat context like cache memory, and your agents immediately get faster, cheaper, and noticeably sharper.</p>
+    `,
+  },
+  {
     id: 'why-the-agent-harness-is-the-real-product-in-2027',
     image: '/blog/why-the-agent-harness-is-the-real-product-in-2027.svg',
     title: 'Forget the Model Leaderboard: Why the Agent Harness Is the Real Product in 2027',

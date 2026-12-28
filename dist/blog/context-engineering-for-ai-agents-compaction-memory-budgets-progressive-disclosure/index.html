@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PZCNVB6Z');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
+    <script type="module" crossorigin src="/assets/index-BWxlUXmP.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4mwE8AY.css">
+      <title>Context Engineering for AI Agents: Compaction, Memory Budgets, and Progressive Disclosure | DataRadix</title>
+    <meta name="description" content="Long context windows do not automatically produce smarter agents. Learn how production AI teams engineer context like CPU cache memory using strict token bud..." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dataradix.in/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/" />
+    <meta property="og:title" content="Context Engineering for AI Agents: Compaction, Memory Budgets, and Progressive Disclosure | DataRadix" />
+    <meta property="og:description" content="Long context windows do not automatically produce smarter agents. Learn how production AI teams engineer context like CPU cache memory using strict token bud..." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dataradix.in/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/" />
+    <meta property="og:image" content="https://dataradix.in/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure.svg" />
+    <meta property="og:site_name" content="DataRadix" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Context Engineering for AI Agents: Compaction, Memory Budgets, and Progressive Disclosure | DataRadix" />
+    <meta name="twitter:description" content="Long context windows do not automatically produce smarter agents. Learn how production AI teams engineer context like CPU cache memory using strict token bud..." />
+    <meta name="twitter:image" content="https://dataradix.in/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure.svg" />
+    <meta property="article:published_time" content="2026-12-28" />
+    <meta property="article:modified_time" content="2026-12-28T07:00:00Z" />
+    <meta property="article:author" content="Utkarsh" />
+    <meta property="article:section" content="AI Engineering" />
+    <script id="dr-jsonld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataradix.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dataradix.in/blog"},{"@type":"ListItem","position":3,"name":"Context Engineering for AI Agents: Compaction, Memory Budgets, and Progressive Disclosure","item":"https://dataradix.in/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure"}]},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Context Engineering for AI Agents: Compaction, Memory Budgets, and Progressive Disclosure","description":"Long context windows do not automatically produce smarter agents. Learn how production AI teams engineer context like CPU cache memory using strict token bud...","image":"https://dataradix.in/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure.svg","datePublished":"2026-12-28","dateModified":"2026-12-28T07:00:00Z","author":{"@type":"Person","name":"Utkarsh"},"publisher":{"@type":"Organization","name":"DataRadix","logo":{"@type":"ImageObject","url":"https://dataradix.in/logo.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dataradix.in/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/"}}]}</script>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZCNVB6Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
+        <nav aria-label="Primary navigation">
+    <a href="/">Home</a> |
+    <a href="/services">Services</a> |
+    <a href="/case-studies">Case Studies</a> |
+    <a href="/blog">Blog</a> |
+    <a href="/learn">Learn</a> |
+    <a href="/tools">Tools</a> |
+    <a href="/about">About</a> |
+    <a href="/contact">Contact</a>
+  </nav>
+        <article>
+          <header>
+            <p>AI Engineering · December 28, 2026 · By Utkarsh</p>
+            <h1>Context Engineering for AI Agents: Compaction, Memory Budgets, and Progressive Disclosure</h1>
+            <p>Long context windows do not automatically produce smarter agents. Learn how production AI teams engineer context like CPU cache memory using strict token budgets, structured compaction, and progressive disclosure.</p>
+          </header>
+          <div>
+      <p>When models started advertising 200K, 500K, and million-token context windows, a lot of engineering teams quietly breathed a sigh of relief. <em>"Great — we don't have to worry about retrieval or pruning anymore. Just shove the whole repo, the entire ticket history, and every raw API response into the prompt."</em></p>
+
+      <p>Then the invoices arrived. Latency crept from two seconds to twenty. And worse, the agents actually got <strong>dumber</strong> halfway through long runs — forgetting an explicit rule from turn one, re-reading files they already inspected, or hallucinating arguments buried inside 40,000 tokens of stale stack traces.</p>
+
+      <p>Bigger windows did not kill context management; they exposed why <strong>context engineering</strong> is one of the highest-leverage skills inside a <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">production agent harness</a>.</p>
+
+      <h2>The Core Mental Model: Context Is CPU Cache, Not Hard Disk</h2>
+
+      <p>Think of your LLM's context window less like a database and more like <strong>L1 CPU cache</strong>. It is precious, fast-access working memory for the <em>single next decision</em> the model has to make — not a dumping ground for everything the process has ever seen.</p>
+
+      <p>Every extra irrelevant token you pack into a step competes for attention, increases the chance of conflicting instructions (<em>context rot</em>), slows time-to-first-token, and compounds your bill on every subsequent turn of the loop.</p>
+
+      <p>Strong agent teams answer one question before every model call: <strong>"What is the smallest, cleanest slice of state the model needs to choose the right next step?"</strong></p>
+
+      <h2>1. Set Explicit Memory Budgets</h2>
+
+      <p>Unbounded prompts grow quietly until they break. Instead of appending messages forever, divide your working context into fixed, enforceable token budgets:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Context Slot</th>
+            <th>Suggested Share</th>
+            <th>What Belongs Here</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pinned Invariants</strong></td>
+            <td>~10%</td>
+            <td>System role, security boundaries, core schema rules, task acceptance criteria</td>
+          </tr>
+          <tr>
+            <td><strong>Progressive Retrieval</strong></td>
+            <td>~35%</td>
+            <td>Only the specific file slices, docs, or tool specs pulled for the current step</td>
+          </tr>
+          <tr>
+            <td><strong>Compacted State Summary</strong></td>
+            <td>~20%</td>
+            <td>Decisions made so far, modified artifact IDs, open blockers, verified facts</td>
+          </tr>
+          <tr>
+            <td><strong>Reasoning Headroom</strong></td>
+            <td>~35%</td>
+            <td>Buffer for the next tool result, error feedback, and model output without truncation</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Those exact percentages can shift by workload, but the principle never changes: <strong>every slot competes inside a hard cap</strong>. When a slot fills up, older or lower-signal items get evicted or compacted — never silently overflowing the window.</p>
+
+      <h2>2. Progressive Disclosure Over Preloading Everything</h2>
+
+      <p>A common anti-pattern in <strong>tool calling</strong> systems is loading 60 tool definitions, complete OpenAPI specs, and entire directories of reference docs into turn one — even when a task only touches two endpoints.</p>
+
+      <p><strong>Progressive disclosure</strong> flips that workflow into two lightweight stages:</p>
+      <ol>
+        <li><strong>Expose a compact index first:</strong> Give the model a short directory listing, table-of-contents, or one-line tool catalog (name + brief purpose).</li>
+        <li><strong>Load details on demand:</strong> Only when the model decides a specific file, schema, or skill is relevant does the harness fetch the full definition or targeted line range into the working slice.</li>
+      </ol>
+
+      <p>The result is dramatic: you can support dozens of internal tools and large documentation sets while keeping turn-one prompts tiny, sharp, and cheap.</p>
+
+      <h2>3. Structured Compaction (Keep Facts, Spill Raw Artifacts)</h2>
+
+      <p>Raw tool outputs are the #1 cause of context bloat in real <strong>agentic workflows</strong>. A single test suite failure, grep search, or SQL preview can dump 25,000 tokens of noise when the agent only needed the three failing lines.</p>
+
+      <p>Instead of appending raw blobs directly into chat history, apply <strong>structured compaction</strong> inside your harness:</p>
+      <ul>
+        <li><strong>Save raw outputs externally:</strong> Write large logs, JSON payloads, and diffs to disk or object storage under a deterministic artifact ID (for example, <code>artifact://run-481/pytest-step-4.log</code>).</li>
+        <li><strong>Return a compact summary + pointer:</strong> Pass the agent the exit code, failure count, top error lines, and a handle to inspect a narrower slice if needed.</li>
+        <li><strong>Promote settled facts to a state ledger:</strong> Periodically fold completed turns into a clean structured record (<em>"Completed: updated billing schema. Open: verify retry backoff test. Known constraint: do not drop legacy column."</em>) and drop the verbose back-and-forth transcript.</li>
+      </ul>
+
+      <p>Notice the subtle win: <strong>compaction should be lossless for decisions and lossy for noise.</strong> Never summarize away an exact ID, error code, file path, or hard constraint — keep those verbatim inside pinned state.</p>
+
+      <h2>A Simple Budgeted Context Builder Pattern</h2>
+
+      <p>Here is a compact TypeScript pattern showing how to enforce memory budgets and offload oversized tool outputs before calling the model:</p>
+
+      <pre><code>interface ContextSlots {
+  pinnedRules: string;          // Never evicted
+  stateLedger: string;          // Compacted structured facts
+  activeSlices: string[];       // On-demand files/schemas (LRU evicted)
+  lastToolResult: string;       // Compacted output + artifact pointer
+}
+
+const MAX_TOOL_OUTPUT_CHARS = 4_000;
+
+function compactToolOutput(raw: string, artifactId: string): string {
+  if (raw.length &lt;= MAX_TOOL_OUTPUT_CHARS) return raw;
+
+  // Store full raw output outside the context window for targeted follow-ups
+  saveArtifact(artifactId, raw);
+  const head = raw.slice(0, 1_800);
+  const tail = raw.slice(-1_200);
+
+  return [
+    head,
+    `
+... [truncated ${raw.length - 3_000} chars — full output saved at ${artifactId}] ...
+`,
+    tail,
+  ].join('');
+}
+
+function assembleBoundedPrompt(slots: ContextSlots, budgetTokens: number): string {
+  const fixed = [slots.pinnedRules, slots.stateLedger, slots.lastToolResult].join('
+
+');
+  let remaining = budgetTokens - estimateTokens(fixed);
+  const keptSlices: string[] = [];
+
+  // Keep the most recently requested retrieval slices that fit inside the remaining budget
+  for (const slice of [...slots.activeSlices].reverse()) {
+    const cost = estimateTokens(slice);
+    if (cost &lt;= remaining) {
+      keptSlices.unshift(slice);
+      remaining -= cost;
+    }
+  }
+
+  return [slots.pinnedRules, slots.stateLedger, ...keptSlices, slots.lastToolResult].join('
+
+');
+}</code></pre>
+
+      <h2>Three Context Bugs That Silently Break Production Agents</h2>
+      <ul>
+        <li><strong>Burying invariants in the middle:</strong> Critical constraints placed inside a huge tool log lose attention fast. Keep immutable rules pinned cleanly at the top (and re-assert key acceptance criteria before final output).</li>
+        <li><strong>Compacting too aggressively:</strong> Over-summarizing code snippets, numbers, or exact column names forces the model to guess. Compact prose and boilerplate — keep identifiers verbatim.</li>
+        <li><strong>Shipping compaction blind:</strong> Changing your truncation threshold or summary format changes agent behavior. Always verify context tweaks with <a href="/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents/">deterministic agent evals</a> so you can measure whether accuracy stayed high while token spend dropped.</li>
+      </ul>
+
+      <h2>Takeaway</h2>
+
+      <p>The best AI engineering teams in 2027 are not bragging about how many tokens they can cram into a single prompt. They are engineering tight, intentional <strong>memory budgets</strong> — revealing tools and knowledge progressively, compacting noisy execution history into crisp state ledgers, and keeping raw artifacts one lookup away. Treat context like cache memory, and your agents immediately get faster, cheaper, and noticeably sharper.</p>
+    </div>
+        </article>
+      </main></div>
+  </body>
+</html>
+  

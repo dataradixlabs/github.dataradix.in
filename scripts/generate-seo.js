@@ -78,9 +78,9 @@ async function generateSitemap() {
     }
   }
 
-  const servicesMatch = dataContent.match(/export const SERVICES = \[([\s\S]*?)\];/);
-  const baseBlogPostsMatch = dataContent.match(/const BASE_BLOG_POSTS = \[([\s\S]*?)\];/);
-  const caseStudiesMatch = dataContent.match(/export const CASE_STUDIES = \[([\s\S]*?)\];/);
+  const servicesMatch = dataContent.match(/export const SERVICES = \[([\s\S]*?)\n\];/);
+  const baseBlogPostsMatch = dataContent.match(/const BASE_BLOG_POSTS = \[([\s\S]*?)\n\];/);
+  const caseStudiesMatch = dataContent.match(/export const CASE_STUDIES = \[([\s\S]*?)\n\];/);
 
   const scalaDataPath = path.resolve(__dirname, '../src/app/data/scalaLeetCode.ts');
   let scalaSlugs = [];

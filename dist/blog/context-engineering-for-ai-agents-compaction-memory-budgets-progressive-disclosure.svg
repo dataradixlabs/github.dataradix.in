@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.55" />
+
+  <circle cx="930" cy="210" r="240" fill="#22d3ee" opacity="0.10" />
+  <circle cx="240" cy="520" r="220" fill="#10b981" opacity="0.08" />
+
+  <!-- Right Memory Budget Stack -->
+  <rect x="650" y="130" width="470" height="415" rx="18" fill="#0b1220" stroke="url(#accent)" stroke-width="2.5" />
+  <text x="680" y="168" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">CONTEXT WINDOW BUDGET (e.g. 32K)</text>
+
+  <!-- Pinned System Rules -->
+  <rect x="680" y="196" width="410" height="58" rx="8" fill="#0c2636" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="702" y="221" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">PINNED INVARIANTS · 10%</text>
+  <text x="702" y="242" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14">System policy, contracts, acceptance criteria</text>
+
+  <!-- Active Working Memory -->
+  <rect x="680" y="268" width="410" height="68" rx="8" fill="#0d2a2d" stroke="#22d3ee" stroke-width="1.5" />
+  <text x="702" y="294" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">PROGRESSIVE RETRIEVAL · 35%</text>
+  <text x="702" y="317" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14">On-demand files, schemas, tool docs (not preloaded)</text>
+
+  <!-- Compacted History -->
+  <rect x="680" y="350" width="410" height="68" rx="8" fill="#0f2922" stroke="#10b981" stroke-width="1.5" />
+  <text x="702" y="376" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">COMPACTED STATE SUMMARY · 20%</text>
+  <text x="702" y="399" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14">Decisions, diffs, artifact IDs (raw logs on disk)</text>
+
+  <!-- Headroom -->
+  <rect x="680" y="432" width="410" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-dasharray="6 5" stroke-width="1.5" />
+  <text x="702" y="462" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">RESERVED REASONING HEADROOM · 35%</text>
+  <text x="702" y="486" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="14">Space for next tool call, verification &amp; output</text>
+
+  <!-- Left Title Block -->
+  <rect x="80" y="155" width="175" height="32" rx="16" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2" />
+  <text x="167" y="176" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">AI ENGINEERING</text>
+
+  <text x="80" y="252" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">Context Engineering</text>
+  <text x="80" y="306" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">for AI Agents</text>
+
+  <text x="80" y="378" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">Compaction, Memory Budgets</text>
+  <text x="80" y="418" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">&amp; Progressive Disclosure</text>
+
+  <text x="80" y="482" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="18">Why dumping 1M tokens ruins agent reasoning —</text>
+  <text x="80" y="508" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="18">and how to treat context like CPU cache memory.</text>
+
+  <text x="80" y="618" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">dataradix.in/blog</text>
+  <text x="1120" y="618" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">AGENT HARNESS SERIES · PART 2</text>
+</svg>
