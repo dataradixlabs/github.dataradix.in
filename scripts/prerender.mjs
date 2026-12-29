@@ -170,6 +170,33 @@ function buildHeadTags(page) {
   return lines.join('\n    ');
 }
 
+const CRITICAL_SSR_STYLE = `<style id="dr-ssr-style">
+      .dr-ssr-shell{min-height:100vh;background:#ffffff;color:#0a0a0a;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.7;-webkit-font-smoothing:antialiased;}
+      .dr-ssr-header{border-bottom:1px solid #e5e5e5;background:#fafafa;}
+      .dr-ssr-nav{max-width:1120px;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 1.5rem;}
+      .dr-ssr-brand{font-weight:700;font-size:0.95rem;color:#0a0a0a;text-decoration:none;letter-spacing:-0.02em;}
+      .dr-ssr-links{display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;align-items:center;}
+      .dr-ssr-links a{color:#666666;text-decoration:none;font-size:0.8rem;}
+      .dr-ssr-links a:hover{color:#0a0a0a;}
+      .dr-ssr-main{max-width:860px;margin:0 auto;padding:2.5rem 1.25rem 4rem;}
+      .dr-ssr-meta{font-size:0.75rem;color:#666666;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 0.85rem;}
+      .dr-ssr-main h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.18;font-weight:700;letter-spacing:-0.025em;margin:0 0 1.25rem;color:#0a0a0a;}
+      .dr-ssr-main h2{font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.3;font-weight:700;margin:2.25rem 0 0.85rem;color:#0a0a0a;}
+      .dr-ssr-main h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 0.6rem;color:#0a0a0a;}
+      .dr-ssr-main p,.dr-ssr-main li{color:#404040;font-size:0.92rem;line-height:1.8;}
+      .dr-ssr-main p{margin:0 0 1.15rem;}
+      .dr-ssr-main ul,.dr-ssr-main ol{margin:0 0 1.35rem;padding-left:1.5rem;}
+      .dr-ssr-main li{margin-bottom:0.5rem;}
+      .dr-ssr-main a{color:#0a0a0a;text-decoration:underline;text-underline-offset:3px;}
+      .dr-ssr-main code{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:0.35rem;padding:0.1rem 0.35rem;font-size:0.85em;}
+      .dr-ssr-main pre{background:#111214;color:#e5e7eb;border:1px solid rgba(255,255,255,0.08);border-radius:1rem;padding:1rem 1.25rem;overflow-x:auto;margin:1.5rem 0;}
+      .dr-ssr-main pre code{background:transparent;border:none;padding:0;color:#e5e7eb;}
+      .dr-ssr-main table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.85rem;display:block;overflow-x:auto;}
+      .dr-ssr-main th,.dr-ssr-main td{border:1px solid #e5e5e5;padding:0.65rem 0.9rem;text-align:left;vertical-align:top;}
+      .dr-ssr-main th{background:#f5f5f5;color:#0a0a0a;font-weight:600;}
+      .dr-ssr-lead{font-size:1rem;color:#525252;margin:0 0 2rem;padding-bottom:1.5rem;border-bottom:1px solid #e5e5e5;}
+    </style>`;
+
 function renderHtml(template, page) {
   let html = template;
 
@@ -183,10 +210,11 @@ function renderHtml(template, page) {
     .replace(/<meta\s+property="og:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+property="article:[^"]*"[^>]*>\s*/gi, '')
-    .replace(/<script\s+id="dr-jsonld"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+    .replace(/<script\s+id="dr-jsonld"[^>]*>[\s\S]*?<\/script>\s*/gi, '')
+    .replace(/<style\s+id="dr-ssr-style"[^>]*>[\s\S]*?<\/style>\s*/gi, '');
 
   const headTags = buildHeadTags(page);
-  html = html.replace('</head>', `    ${headTags}\n  </head>`);
+  html = html.replace('</head>', `    ${headTags}\n    ${CRITICAL_SSR_STYLE}\n  </head>`);
 
   if (page.bodyHtml) {
     html = html.replace('<div id="root"></div>', `<div id="root">${page.bodyHtml}</div>`);
@@ -209,27 +237,32 @@ function makeBreadcrumbSchema(items) {
 }
 
 function buildNavHtml() {
-  return `<nav aria-label="Primary navigation">
-    <a href="/">Home</a> |
-    <a href="/services">Services</a> |
-    <a href="/case-studies">Case Studies</a> |
-    <a href="/blog">Blog</a> |
-    <a href="/learn">Learn</a> |
-    <a href="/tools">Tools</a> |
-    <a href="/about">About</a> |
-    <a href="/contact">Contact</a>
-  </nav>`;
+  return `<header class="dr-ssr-header">
+    <nav class="dr-ssr-nav" aria-label="Primary navigation">
+      <a class="dr-ssr-brand" href="/">DataRadix</a>
+      <div class="dr-ssr-links">
+        <a href="/services/">Services</a>
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/blog/">Blog</a>
+        <a href="/learn/">Learn</a>
+        <a href="/tools/">Tools</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </nav>
+  </header>`;
+}
+
+function buildPageShell(innerHtml) {
+  return `<div class="dr-ssr-shell">${buildNavHtml()}<main class="dr-ssr-main">${innerHtml}</main></div>`;
 }
 
 function buildFallbackBody(heading, description, extraHtml = '') {
-  return `<main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-    ${buildNavHtml()}
-    <article>
+  return buildPageShell(`<article>
       <h1>${escapeHtml(heading)}</h1>
-      <p>${escapeHtml(description)}</p>
+      <p class="dr-ssr-lead">${escapeHtml(description)}</p>
       ${extraHtml}
-    </article>
-  </main>`;
+    </article>`);
 }
 
 async function prerender() {
@@ -624,17 +657,14 @@ async function prerender() {
           },
         },
       ],
-      bodyHtml: `<main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-        ${buildNavHtml()}
-        <article>
+      bodyHtml: buildPageShell(`<article>
           <header>
-            <p>${escapeHtml(post.category || '')} · ${escapeHtml(post.date || publishedTime || '')} · By ${escapeHtml(authorName)}</p>
+            <p class="dr-ssr-meta">${escapeHtml(post.category || '')} · ${escapeHtml(post.date || publishedTime || '')} · By ${escapeHtml(authorName)}</p>
             <h1>${escapeHtml(post.title)}</h1>
-            <p>${escapeHtml(post.excerpt || '')}</p>
+            <p class="dr-ssr-lead">${escapeHtml(post.excerpt || '')}</p>
           </header>
           <div>${post.content || ''}</div>
-        </article>
-      </main>`,
+        </article>`),
     });
   }
 

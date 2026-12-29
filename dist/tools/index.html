@@ -34,6 +34,32 @@
     <meta name="twitter:description" content="Free browser-based calculators and engineering utilities: SIP, EMI, FIRE, JSON formatter, JWT decoder, Regex tester, Kafka estimator, and startup runway calc..." />
     <meta name="twitter:image" content="https://dataradix.in/logo.svg" />
     <script id="dr-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataradix.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://dataradix.in/tools"}]}</script>
+    <style id="dr-ssr-style">
+      .dr-ssr-shell{min-height:100vh;background:#ffffff;color:#0a0a0a;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.7;-webkit-font-smoothing:antialiased;}
+      .dr-ssr-header{border-bottom:1px solid #e5e5e5;background:#fafafa;}
+      .dr-ssr-nav{max-width:1120px;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 1.5rem;}
+      .dr-ssr-brand{font-weight:700;font-size:0.95rem;color:#0a0a0a;text-decoration:none;letter-spacing:-0.02em;}
+      .dr-ssr-links{display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;align-items:center;}
+      .dr-ssr-links a{color:#666666;text-decoration:none;font-size:0.8rem;}
+      .dr-ssr-links a:hover{color:#0a0a0a;}
+      .dr-ssr-main{max-width:860px;margin:0 auto;padding:2.5rem 1.25rem 4rem;}
+      .dr-ssr-meta{font-size:0.75rem;color:#666666;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 0.85rem;}
+      .dr-ssr-main h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.18;font-weight:700;letter-spacing:-0.025em;margin:0 0 1.25rem;color:#0a0a0a;}
+      .dr-ssr-main h2{font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.3;font-weight:700;margin:2.25rem 0 0.85rem;color:#0a0a0a;}
+      .dr-ssr-main h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 0.6rem;color:#0a0a0a;}
+      .dr-ssr-main p,.dr-ssr-main li{color:#404040;font-size:0.92rem;line-height:1.8;}
+      .dr-ssr-main p{margin:0 0 1.15rem;}
+      .dr-ssr-main ul,.dr-ssr-main ol{margin:0 0 1.35rem;padding-left:1.5rem;}
+      .dr-ssr-main li{margin-bottom:0.5rem;}
+      .dr-ssr-main a{color:#0a0a0a;text-decoration:underline;text-underline-offset:3px;}
+      .dr-ssr-main code{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:0.35rem;padding:0.1rem 0.35rem;font-size:0.85em;}
+      .dr-ssr-main pre{background:#111214;color:#e5e7eb;border:1px solid rgba(255,255,255,0.08);border-radius:1rem;padding:1rem 1.25rem;overflow-x:auto;margin:1.5rem 0;}
+      .dr-ssr-main pre code{background:transparent;border:none;padding:0;color:#e5e7eb;}
+      .dr-ssr-main table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.85rem;display:block;overflow-x:auto;}
+      .dr-ssr-main th,.dr-ssr-main td{border:1px solid #e5e5e5;padding:0.65rem 0.9rem;text-align:left;vertical-align:top;}
+      .dr-ssr-main th{background:#f5f5f5;color:#0a0a0a;font-weight:600;}
+      .dr-ssr-lead{font-size:1rem;color:#525252;margin:0 0 2rem;padding-bottom:1.5rem;border-bottom:1px solid #e5e5e5;}
+    </style>
   </head>
 
   <body>
@@ -41,23 +67,24 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZCNVB6Z"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-    <nav aria-label="Primary navigation">
-    <a href="/">Home</a> |
-    <a href="/services">Services</a> |
-    <a href="/case-studies">Case Studies</a> |
-    <a href="/blog">Blog</a> |
-    <a href="/learn">Learn</a> |
-    <a href="/tools">Tools</a> |
-    <a href="/about">About</a> |
-    <a href="/contact">Contact</a>
-  </nav>
-    <article>
+    <div id="root"><div class="dr-ssr-shell"><header class="dr-ssr-header">
+    <nav class="dr-ssr-nav" aria-label="Primary navigation">
+      <a class="dr-ssr-brand" href="/">DataRadix</a>
+      <div class="dr-ssr-links">
+        <a href="/services/">Services</a>
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/blog/">Blog</a>
+        <a href="/learn/">Learn</a>
+        <a href="/tools/">Tools</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </nav>
+  </header><main class="dr-ssr-main"><article>
       <h1>Free Finance, Developer &amp; Founder Tools</h1>
-      <p>Free browser-based calculators and engineering utilities: SIP, EMI, FIRE, JSON formatter, JWT decoder, Regex tester, Kafka estimator, and startup runway calculators.</p>
+      <p class="dr-ssr-lead">Free browser-based calculators and engineering utilities: SIP, EMI, FIRE, JSON formatter, JWT decoder, Regex tester, Kafka estimator, and startup runway calculators.</p>
       <ul><li><a href="/tools/sip-calculator">SIP &amp; Step-Up SIP Calculator</a> — Estimate mutual fund wealth with regular SIP, annual Step-Up SIP, and real inflation-adjusted returns.</li><li><a href="/tools/lumpsum-vs-sip">Lumpsum vs. SIP Comparator</a> — Compare investing a lump sum upfront against spreading the same total capital through a monthly SIP.</li><li><a href="/tools/swp-calculator">SWP (Systematic Withdrawal Plan) Calculator</a> — Model monthly withdrawals from your investment corpus and see whether your savings sustain or deplete.</li><li><a href="/tools/emi-calculator">Loan / EMI &amp; Prepayment Calculator</a> — Calculate home, car, or personal loan EMIs and quantify interest and years saved via prepayments.</li><li><a href="/tools/salary-calculator">CTC to In-Hand Salary &amp; Tax Regime Calculator</a> — Compare India Old vs. New Tax Regime take-home pay with EPF, standard deduction, and professional tax.</li><li><a href="/tools/ppf-fd-rd-calculator">PPF, EPF, NPS &amp; FD vs. RD Calculator</a> — Compare safe fixed-income instruments side by side including maturity corpus and post-tax FD/RD yield.</li><li><a href="/tools/fire-calculator">FIRE (Financial Independence) Calculator</a> — Calculate your Lean, Regular, and Fat FIRE numbers and project the age you can become financially independent.</li><li><a href="/tools/json-formatter">JSON Formatter, Validator &amp; Diff Tool</a> — Format, minify, validate JSON with error pointers, and compare two JSON payloads side by side.</li><li><a href="/tools/jwt-decoder">JWT Decoder &amp; Expiry Inspector</a> — Decode JWT headers and payloads offline in your browser with human-readable timestamps and expiry status.</li><li><a href="/tools/regex-tester">Regex Tester &amp; Match Highlighter</a> — Test JavaScript regular expressions with live match highlighting, flags, capture groups, and common presets.</li><li><a href="/tools/cron-builder">Cron Expression Builder &amp; Humanizer</a> — Build 5-field cron schedules visually, translate them to plain English, and preview the next 5 run times.</li><li><a href="/tools/encoding-uuid">Base64 / URL Encoder–Decoder &amp; UUID Generator</a> — Encode and decode Base64 or URL strings and generate bulk UUID v4 identifiers locally.</li><li><a href="/tools/kafka-estimator">Kafka Partition &amp; Storage Estimator</a> — Size Apache Kafka disk storage, network bandwidth, and recommended partition counts from throughput and retention.</li><li><a href="/tools/mvp-cost-estimator">Software / MVP Cost &amp; Timeline Estimator</a> — Estimate realistic software MVP budgets and delivery timelines based on scope, platforms, integrations, and team model.</li><li><a href="/tools/cloud-cost-estimator">Cloud Build vs. Buy / Infra Estimator</a> — Compare monthly cloud spend between managed serverless/PaaS and self-hosted compute + storage + egress.</li><li><a href="/tools/runway-calculator">Startup Runway &amp; Burn Rate Calculator</a> — Project cash runway, net burn, break-even month, and zero-cash date with monthly revenue growth modeling.</li></ul>
-    </article>
-  </main></div>
+    </article></main></div></div>
   </body>
 </html>
   

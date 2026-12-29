@@ -34,6 +34,32 @@
     <meta name="twitter:description" content="Explore DataRadix engineering services: Scala backend development, cloud infrastructure, DevOps, data engineering, AI solutions, and web development." />
     <meta name="twitter:image" content="https://dataradix.in/logo.svg" />
     <script id="dr-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataradix.in/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://dataradix.in/services"}]}</script>
+    <style id="dr-ssr-style">
+      .dr-ssr-shell{min-height:100vh;background:#ffffff;color:#0a0a0a;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.7;-webkit-font-smoothing:antialiased;}
+      .dr-ssr-header{border-bottom:1px solid #e5e5e5;background:#fafafa;}
+      .dr-ssr-nav{max-width:1120px;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 1.5rem;}
+      .dr-ssr-brand{font-weight:700;font-size:0.95rem;color:#0a0a0a;text-decoration:none;letter-spacing:-0.02em;}
+      .dr-ssr-links{display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;align-items:center;}
+      .dr-ssr-links a{color:#666666;text-decoration:none;font-size:0.8rem;}
+      .dr-ssr-links a:hover{color:#0a0a0a;}
+      .dr-ssr-main{max-width:860px;margin:0 auto;padding:2.5rem 1.25rem 4rem;}
+      .dr-ssr-meta{font-size:0.75rem;color:#666666;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 0.85rem;}
+      .dr-ssr-main h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.18;font-weight:700;letter-spacing:-0.025em;margin:0 0 1.25rem;color:#0a0a0a;}
+      .dr-ssr-main h2{font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.3;font-weight:700;margin:2.25rem 0 0.85rem;color:#0a0a0a;}
+      .dr-ssr-main h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 0.6rem;color:#0a0a0a;}
+      .dr-ssr-main p,.dr-ssr-main li{color:#404040;font-size:0.92rem;line-height:1.8;}
+      .dr-ssr-main p{margin:0 0 1.15rem;}
+      .dr-ssr-main ul,.dr-ssr-main ol{margin:0 0 1.35rem;padding-left:1.5rem;}
+      .dr-ssr-main li{margin-bottom:0.5rem;}
+      .dr-ssr-main a{color:#0a0a0a;text-decoration:underline;text-underline-offset:3px;}
+      .dr-ssr-main code{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:0.35rem;padding:0.1rem 0.35rem;font-size:0.85em;}
+      .dr-ssr-main pre{background:#111214;color:#e5e7eb;border:1px solid rgba(255,255,255,0.08);border-radius:1rem;padding:1rem 1.25rem;overflow-x:auto;margin:1.5rem 0;}
+      .dr-ssr-main pre code{background:transparent;border:none;padding:0;color:#e5e7eb;}
+      .dr-ssr-main table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.85rem;display:block;overflow-x:auto;}
+      .dr-ssr-main th,.dr-ssr-main td{border:1px solid #e5e5e5;padding:0.65rem 0.9rem;text-align:left;vertical-align:top;}
+      .dr-ssr-main th{background:#f5f5f5;color:#0a0a0a;font-weight:600;}
+      .dr-ssr-lead{font-size:1rem;color:#525252;margin:0 0 2rem;padding-bottom:1.5rem;border-bottom:1px solid #e5e5e5;}
+    </style>
   </head>
 
   <body>
@@ -41,23 +67,24 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZCNVB6Z"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-    <nav aria-label="Primary navigation">
-    <a href="/">Home</a> |
-    <a href="/services">Services</a> |
-    <a href="/case-studies">Case Studies</a> |
-    <a href="/blog">Blog</a> |
-    <a href="/learn">Learn</a> |
-    <a href="/tools">Tools</a> |
-    <a href="/about">About</a> |
-    <a href="/contact">Contact</a>
-  </nav>
-    <article>
+    <div id="root"><div class="dr-ssr-shell"><header class="dr-ssr-header">
+    <nav class="dr-ssr-nav" aria-label="Primary navigation">
+      <a class="dr-ssr-brand" href="/">DataRadix</a>
+      <div class="dr-ssr-links">
+        <a href="/services/">Services</a>
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/blog/">Blog</a>
+        <a href="/learn/">Learn</a>
+        <a href="/tools/">Tools</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </nav>
+  </header><main class="dr-ssr-main"><article>
       <h1>Enterprise Engineering Services</h1>
-      <p>Explore DataRadix engineering services: Scala backend development, cloud infrastructure, DevOps, data engineering, AI solutions, and web development.</p>
+      <p class="dr-ssr-lead">Explore DataRadix engineering services: Scala backend development, cloud infrastructure, DevOps, data engineering, AI solutions, and web development.</p>
       <ul><li><a href="/services/scala-backend-engineering">Scala Backend Engineering</a> — High-Concurrency, Fault-Tolerant Distributed Microservices</li><li><a href="/services/scala-data-engineering">Scala Data Engineering</a> — Petabyte-Scale Distributed Data Pipelines &amp; Real-Time Streaming</li><li><a href="/services/web-development-services">Web Development</a> — High-Performance Web Architectures</li><li><a href="/services/cloud-infrastructure-devops">Cloud &amp; DevOps</a> — Scalable infrastructure and automation</li><li><a href="/services/data-engineering-ai-solutions">Data Engineering &amp; AI</a> — Transform data into actionable insights</li><li><a href="/services/ui-ux-design-experience">UI/UX Design</a> — Beautiful, intuitive user experiences</li><li><a href="/services/it-strategy-consulting">IT Consulting</a> — Strategic technology guidance</li><li><a href="/services/apache-cassandra-services">Apache Cassandra Architecture &amp; Optimization</a> — Distributed NoSQL Database Modeling, Tuning &amp; Multi-Region Setup</li><li><a href="/services/apache-flink-services">Apache Flink Stream Processing</a> — Real-Time Stateful Stream Analytics, CEP &amp; Event-Time Windowing</li><li><a href="/services/apache-kafka-services">Enterprise Apache Kafka Services</a> — Cluster Architecture, KRaft Upgrades, MirrorMaker 2 &amp; Disaster Recovery</li><li><a href="/services/azure-expertise">Microsoft Azure Cloud Architecture</a> — Enterprise Azure Infrastructure, AKS, Cosmos DB &amp; Event Hubs</li><li><a href="/services/backend-development">Mission-Critical Backend Engineering</a> — High-Throughput Microservices, Clean Architecture &amp; Resilient APIs</li><li><a href="/services/bespoke-ai-chatbot-for-your-business">Bespoke Enterprise AI Chatbots</a> — Domain-Specific Agentic Assistants with Secure Guardrails &amp; RAG</li><li><a href="/services/blockchain">Enterprise Blockchain &amp; Distributed Ledger</a> — Smart Contracts, Cryptographic Protocols &amp; Decentralized Systems</li><li><a href="/services/cloud-cost-reduction-for-your-business">Cloud Cost Optimization &amp; FinOps</a> — Slashing AWS, GCP &amp; Azure Cloud Compute Costs by up to 60%</li><li><a href="/services/computer-vision-solutions">Computer Vision &amp; Visual AI Systems</a> — Object Detection, Biomedical Analysis &amp; Video Stream Processing</li><li><a href="/services/data-analytics">Modern Enterprise Data Analytics</a> — Real-Time BI Dashboards, Semantic Data Layers &amp; Predictive Insights</li><li><a href="/services/digital-product-engineering">Digital Product Engineering</a> — End-to-End Product Design, Cloud Architecture &amp; Full-Lifecycle Delivery</li><li><a href="/services/distributed-platform-architecture">Distributed Platform Architecture</a> — Multi-Region Topologies, High Availability &amp; Consensus Protocols</li><li><a href="/services/end-to-end-google-cloud-services">Google Cloud Platform (GCP) Services</a> — GKE, BigQuery, Pub/Sub, Vertex AI &amp; Anthos Cloud Architecture</li><li><a href="/services/fintech-software-development">FinTech Software Development</a> — Banking Rails, Double-Entry Ledgers, Payment Gateways &amp; Compliance</li><li><a href="/services/game-development">Multiplayer Game &amp; Backend Development</a> — High-Concurrency Game Servers, WebSockets &amp; Real-Time Sync Engines</li><li><a href="/services/hire-senior-scala-devs-in-days">Dedicated Senior Scala Squads</a> — Elite Vetted Scala 3, Akka &amp; ZIO Architects Deployed in 5 Days</li><li><a href="/services/java-development">Modern Enterprise Java Development</a> — Java 21-25 Virtual Threads (Loom), Spring Boot 3 &amp; Reactive Microservices</li><li><a href="/services/jvm-legacy-systems-migration">JVM Legacy Systems Migration</a> — De-Monolithing Legacy Java/JBoss to Cloud-Native Microservices</li><li><a href="/services/kotlin-software-development">Kotlin Backend &amp; Multiplatform Engineering</a> — Asynchronous Coroutines, Ktor, Spring WebFlux &amp; Type-Safe APIs</li><li><a href="/services/llm-enhanced-solutions">LLM-Enhanced Enterprise Solutions</a> — RAG Pipelines, Vector Search, Semantic Routing &amp; Model Fine-Tuning</li><li><a href="/services/mlops-services">Production MLOps Engineering</a> — Continuous Training, Feature Stores, Model Serving &amp; Automated CI/CD</li><li><a href="/services/mobile-app-development">Cross-Platform Mobile Development</a> — High-Performance iOS &amp; Android Applications with React Native</li><li><a href="/services/modern-development-node-js">Modern Node.js &amp; Bun Development</a> — Ultra-Fast Microservices with Node.js, Fastify, Bun &amp; TypeScript</li><li><a href="/services/mvp-development-services">Startup MVP Development</a> — From Concept to Market-Ready Software in 6 to 8 Weeks</li><li><a href="/services/mvsp-development-services">Minimum Viable Secure Product (MVSP)</a> — Enterprise Security Hardening, Zero-Trust Architecture &amp; Audits</li><li><a href="/services/next-gen-systems-integration">Next-Gen Systems Integration</a> — Bridges Across gRPC, Kafka, REST, SOAP &amp; Legacy Protocols</li><li><a href="/services/observability-services">Enterprise Observability &amp; SRE</a> — OpenTelemetry, Grafana Mimir/Loki/Tempo &amp; Distributed Tracing</li><li><a href="/services/private-blockchain-for-business">Private Blockchain for Business</a> — Permissioned Ledgers with Hyperledger Fabric &amp; Quorum</li><li><a href="/services/professionally-crafted-applications-with-react">Enterprise React Application Development</a> — Next.js 15, React 19, Server Components &amp; Design Systems</li><li><a href="/services/qa-automation">QA Automation Engineering</a> — Automated E2E Testing with Playwright, Cypress &amp; Contract Tests</li><li><a href="/services/qa-process">QA Process Consulting &amp; Test Strategy</a> — Comprehensive Test Governance, Risk Assessment &amp; Quality Audits</li><li><a href="/services/redis-szybkosc-i-skalowalnosc">Redis Architecture &amp; High-Speed Caching</a> — Sub-Millisecond In-Memory Caching, Redis Streams &amp; Sharding</li><li><a href="/services/reliable-development-with-typescript">Type-Safe TypeScript Engineering</a> — End-to-End Type Safety Across Frontend, Backend &amp; Database Schemas</li><li><a href="/services/rust-expertise">Systems Engineering with Rust</a> — Bare-Metal Speed, Memory Safety, Async Tokio &amp; WebAssembly</li><li><a href="/services/secure-and-reliable-kubernetes-solutions">Production Kubernetes Solutions</a> — Cluster Hardening, GitOps with ArgoCD, Istio &amp; Autoscaling</li><li><a href="/services/secure-scalable-applications-with-angular">Enterprise Angular Development</a> — Robust Single Page Applications with Angular, TypeScript &amp; NgRx</li><li><a href="/services/software-development-with-elixir">Elixir &amp; Phoenix Engineering</a> — Massively Concurrent, Fault-Tolerant OTP Systems &amp; LiveView</li><li><a href="/services/software-modernization">Software Architecture Modernization</a> — Transforming Rigid Legacy Stacks into Cloud-Native Microservices</li><li><a href="/services/software-security-built-into-delivery">DevSecOps &amp; Software Supply Chain Security</a> — Automated SAST/DAST, SLSA Provenance &amp; Container Hardening</li><li><a href="/services/top-notch-aws-services">Top-Notch AWS Cloud Architecture</a> — AWS Well-Architected Framework, Serverless, EKS &amp; Cloud Security</li></ul>
-    </article>
-  </main></div>
+    </article></main></div></div>
   </body>
 </html>
   
