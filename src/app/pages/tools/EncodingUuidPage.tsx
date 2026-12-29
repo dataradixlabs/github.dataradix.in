@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Copy, Check, RefreshCw } from 'lucide-react';
 import { getToolBySlug } from '@/app/data/tools';
 import { ToolLayout } from '@/app/components/tools/ToolLayout';
+import { CodeBlock } from '@/app/components/ui/CodeBlock';
 import { copyText } from '@/lib/toolUtils';
 
 function makeUuid(): string {
@@ -111,9 +112,13 @@ export function EncodingUuidPage() {
               Copy All
             </button>
           </div>
-          <pre className="p-4 border border-border bg-background font-mono text-xs sm:text-sm space-y-1 overflow-x-auto max-h-96 overflow-y-auto">
-            {uuids.join('\n')}
-          </pre>
+          <CodeBlock
+            code={uuids.join('\n')}
+            language="text"
+            title="uuid"
+            maxHeightClass="max-h-96 overflow-y-auto"
+            className="my-0"
+          />
         </div>
       ) : (
         <div className="space-y-4">

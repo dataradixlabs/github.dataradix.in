@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Search, ExternalLink, Code2, CheckCircle2, Sparkles, BookOpen, ChevronRight, Copy, Check } from 'lucide-react';
 import { SCALA_LEETCODE_PROBLEMS, ScalaLeetCodeProblem } from '@/app/data/scalaLeetCode';
 import { SEOManager } from '@/app/components/ui/SEOManager';
+import { CodeBlock } from '@/app/components/ui/CodeBlock';
 
 export function LearnPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -237,9 +238,11 @@ export function LearnPage() {
                         </button>
                       </div>
 
-                      <pre className="overflow-x-auto text-[12px] leading-relaxed text-neutral-200 py-1 font-mono">
-                        <code>{problem.solutionCode}</code>
-                      </pre>
+                      <CodeBlock
+                        code={problem.solutionCode}
+                        language="scala"
+                        className="my-2"
+                      />
 
                       <div className="flex items-center justify-between pt-3 mt-3 border-t border-neutral-800/80">
                         <a

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { ArrowLeft, Calendar, Clock, Share2, Bookmark, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '@/app/data';
 import { SEOManager } from '@/app/components/ui/SEOManager';
+import { RichArticleContent } from '@/app/components/ui/RichArticleContent';
 
 export function BlogPostPage() {
   const { id } = useParams();
@@ -199,8 +200,9 @@ export function BlogPostPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
               className="prose max-w-none"
-              dangerouslySetInnerHTML={{ __html: post.content || '' }}
-            />
+            >
+              <RichArticleContent html={post.content || ''} />
+            </motion.div>
           )}
         </div>
       </article>

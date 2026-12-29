@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { getToolBySlug } from '@/app/data/tools';
 import { ToolLayout } from '@/app/components/tools/ToolLayout';
+import { CodeBlock } from '@/app/components/ui/CodeBlock';
 
 const SAMPLE_JWT =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkRhdGFSYWRpeCBFbmdpbmVlciIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTczNTY4OTYwMCwiZXhwIjoxODkzNDU2MDAwfQ.signature-placeholder';
@@ -84,23 +85,19 @@ export function JwtDecoderPage() {
                 )}
               </div>
 
-              <div className="border border-border bg-card">
-                <div className="px-4 py-2 border-b border-border bg-secondary text-xs font-mono uppercase text-muted-foreground">
-                  Header (Algorithm & Token Type)
-                </div>
-                <pre className="p-4 text-xs font-mono overflow-x-auto text-foreground">
-                  {JSON.stringify(decoded.header, null, 2)}
-                </pre>
-              </div>
+              <CodeBlock
+                code={JSON.stringify(decoded.header, null, 2)}
+                language="json"
+                title="Header (Algorithm & Token Type)"
+                className="my-0"
+              />
 
-              <div className="border border-border bg-card">
-                <div className="px-4 py-2 border-b border-border bg-secondary text-xs font-mono uppercase text-muted-foreground">
-                  Payload (Claims)
-                </div>
-                <pre className="p-4 text-xs font-mono overflow-x-auto text-foreground">
-                  {JSON.stringify(decoded.payload, null, 2)}
-                </pre>
-              </div>
+              <CodeBlock
+                code={JSON.stringify(decoded.payload, null, 2)}
+                language="json"
+                title="Payload (Claims)"
+                className="my-0"
+              />
             </>
           )}
         </div>

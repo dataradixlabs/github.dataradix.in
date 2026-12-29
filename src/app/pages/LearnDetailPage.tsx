@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Code2, Copy, Check, CheckCircle2, Sparkles, Clock, HardDrive, Share2 } from 'lucide-react';
 import { SCALA_LEETCODE_PROBLEMS, ScalaLeetCodeProblem } from '@/app/data/scalaLeetCode';
 import { SEOManager } from '@/app/components/ui/SEOManager';
+import { CodeBlock } from '@/app/components/ui/CodeBlock';
 import { DiscussionSection } from '@/app/components/DiscussionSection';
 
 export function LearnDetailPage() {
@@ -155,36 +156,11 @@ export function LearnDetailPage() {
       <section className="py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Solution Code Box */}
-          <div className="rounded-xl bg-neutral-950 text-neutral-100 border border-neutral-800 shadow-xl overflow-hidden font-mono">
-            <div className="flex items-center justify-between px-6 py-3.5 bg-neutral-900/90 border-b border-neutral-800 text-neutral-400">
-              <div className="flex items-center gap-2.5">
-                <Code2 className="w-5 h-5 text-primary" />
-                <span className="text-xs uppercase tracking-wider font-semibold text-neutral-200">
-                  Scala Solution ({problem.title})
-                </span>
-              </div>
-              <button
-                onClick={handleCopy}
-                className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-400" />
-                    <span className="text-emerald-400">Copied to Clipboard</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" />
-                    <span>Copy Solution</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <pre className="p-6 overflow-x-auto text-sm leading-relaxed text-neutral-200">
-              <code>{problem.solutionCode}</code>
-            </pre>
-          </div>
+          <CodeBlock
+            code={problem.solutionCode}
+            language="scala"
+            className="my-0"
+          />
 
           {/* Complexity Analysis Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
