@@ -2211,6 +2211,238 @@ export const TESTIMONIALS = [
 
 const BASE_BLOG_POSTS = [
   {
+    id: 'durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates',
+    image: '/blog/durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates.svg',
+    title: 'Durable Agent Loops: Checkpointing, Crash Recovery, and Human-in-the-Loop Gates',
+    excerpt: 'An in-memory while(true) loop is fine for a demo and fatal in production. Learn how to build durable, event-sourced AI agent loops with safe checkpoints, crash recovery, circuit breakers, and zero-cost human-in-the-loop pauses.',
+    author: { name: 'Utkarsh', avatar: 'U', bio: 'Software Development Engineer' },
+    date: 'December 29, 2026',
+    publishDate: '2026-12-29',
+    modifiedDate: '2026-12-29T07:05:00Z',
+    readTime: '11 min read',
+    category: 'AI Engineering',
+    icon: Workflow,
+    featured: true,
+    content: `
+      <p>The easiest way to spot whether an AI agent has ever run real traffic is to look at its control loop. Prototypes live inside an in-memory <code>while (true)</code> loop running inside a single HTTP request or background worker. If the container restarts mid-run, the LLM provider throws a transient 503, or a human takes four hours to approve a refund — the entire execution vanishes into thin air.</p>
+
+      <p>In distributed systems, we solved this problem years ago with event logs, state machines, and durable execution. Inside a modern <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">production agent harness</a>, those exact same primitives turn fragile multi-step prompts into workflows that survive crashes, deploys, and long human pauses.</p>
+
+      <h2>Why Long-Running Agent Loops Need Durability</h2>
+
+      <p>Unlike a single chat completion that returns in 800 milliseconds, real <strong>agentic workflows</strong> are slow, stateful, and full of external side effects:</p>
+      <ul>
+        <li><strong>Multi-minute or multi-hour timelines:</strong> A CI repair agent or procurement workflow might run 12 steps, wait for a build, then sit idle overnight waiting for manager sign-off.</li>
+        <li><strong>Normal infrastructure churn:</strong> Kubernetes evicts pods, deploys roll out mid-step, and upstream APIs rate-limit aggressively.</li>
+        <li><strong>Expensive partial progress:</strong> If step 14 fails because of a network blip, re-running steps 1 through 13 wastes real money, risks duplicate side effects, and can even produce a different path on retry.</li>
+      </ul>
+
+      <h2>Model Every Run as an Append-Only Event Log</h2>
+
+      <p>The single cleanest architectural upgrade you can make to an agent runtime is replacing mutable in-memory state with an <strong>append-only event log</strong> stored in Postgres, DynamoDB, or a durable workflow engine (like Temporal or an Akka/Pekko event-sourced entity).</p>
+
+      <p>Every meaningful transition appends one immutable event:</p>
+      <ul>
+        <li><code>RUN_STARTED</code> — initial task, policy snapshot, model tier, and budget limits.</li>
+        <li><code>STEP_DECIDED</code> — model output, token usage, latency, and cost for that step.</li>
+        <li><code>TOOL_EXECUTED</code> — idempotency key, compacted result, and artifact pointer (never raw multi-megabyte blobs).</li>
+        <li><code>APPROVAL_REQUESTED</code> — exact action diff, risk tier, and who is allowed to approve.</li>
+        <li><code>APPROVAL_RESOLVED</code> — approver identity, decision (<code>approved</code> | <code>rejected</code>), and timestamp.</li>
+        <li><code>RUN_FINISHED</code> — terminal status (<code>success</code> | <code>failed</code> | <code>timeout</code> | <code>budget_exceeded</code>).</li>
+      </ul>
+
+      <p>Because state is simply a fold over those events, <strong>checkpointing and replay come for free</strong>. When a worker crashes at step 9, the next healthy worker reads events 1 through 8, rebuilds the exact context, and resumes cleanly at step 9 — without paying twice or repeating already-committed tool calls.</p>
+
+      <h2>Human-in-the-Loop Without Holding Open a Thread</h2>
+
+      <p>A common beginner mistake when building <strong>human-in-the-loop</strong> approvals is blocking a worker thread or holding an HTTP connection open while waiting for a user to click <em>Approve</em> in Slack or email. That collapses under load the moment ten approvals sit pending overnight.</p>
+
+      <p>In a durable harness, pausing is just a normal state transition:</p>
+      <ol>
+        <li>The policy engine intercepts a high-impact tool call (such as issuing a refund over \$200, running a production migration, or sending an external email).</li>
+        <li>The runtime writes an <code>APPROVAL_REQUESTED</code> event containing a human-readable diff of the exact parameters and transitions the run to <code>WAITING_FOR_APPROVAL</code>.</li>
+        <li>The worker exits immediately — <strong>zero CPU, memory, or open sockets consumed</strong> while waiting.</li>
+        <li>Hours later, when the reviewer clicks Approve (or Reject with feedback), an API webhook appends <code>APPROVAL_RESOLVED</code> and enqueues the run ID back onto the worker queue.</li>
+        <li>A fresh worker replays the event log, executes the approved action <em>once</em> using its pre-generated idempotency key (from our <a href="/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors/">tool design guide</a>), and finishes the loop.</li>
+      </ol>
+
+      <h2>Four Circuit Breakers Every Agent Loop Must Enforce</h2>
+
+      <p>Probabilistic models get stuck in ways deterministic microservices rarely do. Always wrap your durable loop in four hard runtime limits:</p>
+      <ul>
+        <li><strong>Max steps:</strong> Hard cap on turns (e.g., 15–25 for most workflows) so a confused agent cannot spin indefinitely.</li>
+        <li><strong>Max wall-clock deadline:</strong> Active execution time budget separate from human-approval wait time.</li>
+        <li><strong>Max token &amp; dollar budget:</strong> Track cumulative spend inside the event log and trip cleanly before a single bad task blows up your monthly bill.</li>
+        <li><strong>Repeated-action detector:</strong> Hash <code>(toolName, canonicalArgs)</code>; if the agent repeats an identical failing call, inject explicit corrective feedback or trip to human review.</li>
+      </ul>
+
+      <h2>A Minimal Durable State-Transition Step</h2>
+
+      <p>Notice how clean a crash-safe step worker becomes when each invocation advances a persisted run by <strong>exactly one step</strong>:</p>
+
+      <pre><code>type RunStatus = 'running' | 'waiting_approval' | 'completed' | 'failed';
+
+async function advanceRunOnce(runId: string, store: EventStore, policy: PolicyEngine) {
+  const events = await store.loadEvents(runId);
+  const state = reduceRunState(events);
+
+  if (state.status !== 'running') return state.status;
+
+  // Hard circuit breakers checked from durable state before every model call
+  if (state.stepCount &gt;= state.config.maxSteps) {
+    await store.append(runId, { type: 'RUN_FINISHED', status: 'failed', reason: 'max_steps' });
+    return 'failed';
+  }
+  if (state.totalCostUsd &gt;= state.config.maxCostUsd) {
+    await store.append(runId, { type: 'RUN_FINISHED', status: 'failed', reason: 'budget_exceeded' });
+    return 'failed';
+  }
+
+  const context = buildBoundedContext(state);
+  const decision = await callModel(context);
+  await store.append(runId, { type: 'STEP_DECIDED', decision, costUsd: decision.costUsd });
+
+  if (decision.type === 'complete') {
+    await store.append(runId, { type: 'RUN_FINISHED', status: 'completed', output: decision.output });
+    return 'completed';
+  }
+
+  const verdict = policy.check(decision.tool, decision.args, state);
+  if (verdict === 'ask_human') {
+    await store.append(runId, {
+      type: 'APPROVAL_REQUESTED',
+      tool: decision.tool,
+      args: decision.args,
+      idempotencyKey: makeKey(runId, state.stepCount),
+    });
+    return 'waiting_approval'; // Worker exits immediately — zero held compute
+  }
+
+  const result = await executeIdempotent(decision.tool, decision.args, makeKey(runId, state.stepCount));
+  await store.append(runId, { type: 'TOOL_EXECUTED', result: compactResult(result) });
+
+  await enqueueNextTick(runId);
+  return 'running';
+}</code></pre>
+
+      <h2>The Bonus Payoff: Instant Auditability and Regression Evals</h2>
+
+      <p>Once every agent run lives in an immutable event log, debugging stops being guesswork. You can inspect the exact context, tool call, approval decision, and error for any run in seconds — and feed real incident logs straight back into your <a href="/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents/">deterministic eval suite</a> so the same failure never ships twice.</p>
+
+      <p>If your agent matters enough to touch real users or real money, retire the in-memory <code>while (true)</code> loop. Treat agent execution like durable distributed software — checkpoint every step, pause for humans cleanly, and let your harness handle the messy reality of production.</p>
+    `,
+  },
+  {
+    id: 'tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors',
+    image: '/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors.svg',
+    title: 'Tool Design for AI Agents: Idempotency, Strict Schemas, and Recoverable Errors',
+    excerpt: 'Most broken AI agent tool calls are really API design bugs. Learn how to design agent-friendly tools with strict schemas, idempotency keys, least-privilege sandboxing, and error messages models can actually recover from.',
+    author: { name: 'Utkarsh', avatar: 'U', bio: 'Software Development Engineer' },
+    date: 'December 29, 2026',
+    publishDate: '2026-12-29',
+    modifiedDate: '2026-12-29T07:00:00Z',
+    readTime: '10 min read',
+    category: 'AI Engineering',
+    icon: Terminal,
+    featured: true,
+    content: `
+      <p>When an AI agent fails a workflow, teams almost always blame the model first. They bump the temperature down, rewrite the system prompt in all caps, or switch to a pricier frontier model. Then they inspect the trace log — and realize the tool returned <code>Error 400: Invalid payload</code> with zero hint about which field was wrong.</p>
+
+      <p>Humans have internal documentation, Slack channels, and tribal knowledge to figure out weird APIs. Models only have the <strong>tool schema</strong> and the <strong>tool response</strong>. Inside a reliable <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">agent harness</a>, good <strong>tool calling</strong> design eliminates far more failures than prompt engineering ever will.</p>
+
+      <h2>1. Design Narrow, Purpose-Built Tools (Not Raw REST Pass-Throughs)</h2>
+
+      <p>Wrapping an entire 40-parameter internal REST endpoint and handing it straight to an LLM is a guaranteed way to burn tokens and confuse selection. Models excel when each tool does <strong>one clear job</strong> with obvious intent:</p>
+      <ul>
+        <li>Prefer <code>lookup_customer_invoices(customer_id, status)</code> over a generic <code>query_api(method, path, body)</code>.</li>
+        <li>Replace free-form strings with narrow <strong>enums</strong> wherever valid values are known (<code>status: 'open' | 'paid' | 'overdue'</code>).</li>
+        <li>Keep tool catalogs small on turn one — pair this with <a href="/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/">progressive disclosure</a> so you do not flood the context window with 50 unused definitions.</li>
+        <li>Hide internal defaults (tenant ID, auth tokens, API versions) inside the harness runtime so the model can never guess or spoof them.</li>
+      </ul>
+
+      <h2>2. Enforce Idempotency on Every Mutating Tool</h2>
+
+      <p>In distributed systems, retries happen constantly — timeouts, transient 502s, pod restarts, or a model re-issuing a step inside a <a href="/blog/durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates/">durable agent loop</a>. If your <code>issue_refund</code>, <code>create_ticket</code>, or <code>send_email</code> tool is not idempotent, a single retry can double-charge a customer or spam a client.</p>
+
+      <p><strong>Best practice:</strong> Generate and attach the <code>idempotencyKey</code> inside your harness runtime (not by asking the model to invent a UUID), deduplicate on the server side, and return the original success response safely on replay.</p>
+
+      <h2>3. Write Error Messages Models Can Actually Recover From</h2>
+
+      <p>A stack trace or terse HTTP code is a dead end for an agent. Good <strong>recoverable error</strong> payloads turn a failure into a one-step self-correction by answering three questions:</p>
+      <ol>
+        <li><strong>What failed?</strong> (Exact field or precondition.)</li>
+        <li><strong>Why did it fail?</strong> (Actual value vs. expected constraint.)</li>
+        <li><strong>What should the agent do next?</strong> (Retryable vs. non-retryable, valid options, or alternate tool.)</li>
+      </ol>
+
+      <pre><code>// Bad: leaves the model guessing blindly
+{ "error": "400 Bad Request" }
+
+// Good: structured, specific, and immediately actionable
+{
+  "ok": false,
+  "retryable": true,
+  "code": "INVALID_DATE_RANGE",
+  "field": "end_date",
+  "message": "end_date (2026-12-01) must be after start_date (2026-12-15).",
+  "hint": "Provide an ISO-8601 date (YYYY-MM-DD) after 2026-12-15, or omit end_date to default to today."
+}</code></pre>
+
+      <h2>4. Keep Tool Outputs Compact and Verifiable</h2>
+
+      <p>Returning a raw 500-row JSON dump from a database tool blows up your token budget and hides the single answer the agent needed. Return capped, structured slices along with summary metadata (<code>totalMatches: 542, showing: 20, truncated: true</code>) and an artifact pointer or pagination cursor so the model knows there is more without drowning in it.</p>
+
+      <h2>5. Sandbox Everything That Executes Code or Touches External Systems</h2>
+
+      <p>Never rely on system prompt warnings like <em>"Only run safe read-only queries."</em> Enforce boundaries right inside the tool executor:</p>
+      <ul>
+        <li><strong>Separate read and write tools</strong> with distinct IAM credentials (a read-only database role physically cannot run <code>DELETE</code> or <code>DROP</code>).</li>
+        <li><strong>Run untrusted code, shell, or SQL inside ephemeral sandboxes</strong> with CPU, memory, timeout, and network egress limits.</li>
+        <li><strong>Validate every output</strong> against a strict schema before returning it upstream or committing side effects — and lock those contracts down with <a href="/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents/">deterministic evals</a> in CI.</li>
+      </ul>
+
+      <h2>Tool Quality Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Fragile Tool</th>
+            <th>Agent-Ready Tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Parameters</strong></td>
+            <td>Loose strings &amp; optional blobs</td>
+            <td>Strict JSON schema, narrow enums, clear descriptions</td>
+          </tr>
+          <tr>
+            <td><strong>Retries</strong></td>
+            <td>Duplicate side effects on timeout</td>
+            <td>Runtime-managed idempotency key</td>
+          </tr>
+          <tr>
+            <td><strong>Errors</strong></td>
+            <td>Raw stack trace or <code>Error 500</code></td>
+            <td>Structured code, exact field, retryable flag &amp; hint</td>
+          </tr>
+          <tr>
+            <td><strong>Security</strong></td>
+            <td>Shared admin credentials + prompt rules</td>
+            <td>Scoped read/write roles + sandboxed execution</td>
+          </tr>
+          <tr>
+            <td><strong>Output Size</strong></td>
+            <td>Unbounded raw dumps</td>
+            <td>Bounded slice + total count + cursor/artifact pointer</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Before you upgrade your model or rewrite another prompt, inspect the last 20 failed tool calls in your logs. Fix the schemas, add idempotency, and rewrite the error messages — you will be surprised how fast your agent suddenly looks "smarter" on the exact same model.</p>
+    `,
+  },
+  {
     id: 'deterministic-evals-before-llm-judges-how-to-test-production-ai-agents',
     image: '/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents.svg',
     title: 'Deterministic Evals Before LLM Judges: How to Actually Test Production AI Agents',

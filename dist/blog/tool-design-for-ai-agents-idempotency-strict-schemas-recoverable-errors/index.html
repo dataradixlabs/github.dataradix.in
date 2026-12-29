@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PZCNVB6Z');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
+    <script type="module" crossorigin src="/assets/index-DdUGq4Cz.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4mwE8AY.css">
+      <title>Tool Design for AI Agents: Idempotency, Strict Schemas, and Recoverable Errors | DataRadix</title>
+    <meta name="description" content="Most broken AI agent tool calls are really API design bugs. Learn how to design agent-friendly tools with strict schemas, idempotency keys, least-privilege s..." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dataradix.in/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors/" />
+    <meta property="og:title" content="Tool Design for AI Agents: Idempotency, Strict Schemas, and Recoverable Errors | DataRadix" />
+    <meta property="og:description" content="Most broken AI agent tool calls are really API design bugs. Learn how to design agent-friendly tools with strict schemas, idempotency keys, least-privilege s..." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dataradix.in/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors/" />
+    <meta property="og:image" content="https://dataradix.in/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors.svg" />
+    <meta property="og:site_name" content="DataRadix" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tool Design for AI Agents: Idempotency, Strict Schemas, and Recoverable Errors | DataRadix" />
+    <meta name="twitter:description" content="Most broken AI agent tool calls are really API design bugs. Learn how to design agent-friendly tools with strict schemas, idempotency keys, least-privilege s..." />
+    <meta name="twitter:image" content="https://dataradix.in/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors.svg" />
+    <meta property="article:published_time" content="2026-12-29" />
+    <meta property="article:modified_time" content="2026-12-29T07:00:00Z" />
+    <meta property="article:author" content="Utkarsh" />
+    <meta property="article:section" content="AI Engineering" />
+    <script id="dr-jsonld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataradix.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dataradix.in/blog"},{"@type":"ListItem","position":3,"name":"Tool Design for AI Agents: Idempotency, Strict Schemas, and Recoverable Errors","item":"https://dataradix.in/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors"}]},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tool Design for AI Agents: Idempotency, Strict Schemas, and Recoverable Errors","description":"Most broken AI agent tool calls are really API design bugs. Learn how to design agent-friendly tools with strict schemas, idempotency keys, least-privilege s...","image":"https://dataradix.in/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors.svg","datePublished":"2026-12-29","dateModified":"2026-12-29T07:00:00Z","author":{"@type":"Person","name":"Utkarsh"},"publisher":{"@type":"Organization","name":"DataRadix","logo":{"@type":"ImageObject","url":"https://dataradix.in/logo.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dataradix.in/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors/"}}]}</script>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZCNVB6Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root"><main style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
+        <nav aria-label="Primary navigation">
+    <a href="/">Home</a> |
+    <a href="/services">Services</a> |
+    <a href="/case-studies">Case Studies</a> |
+    <a href="/blog">Blog</a> |
+    <a href="/learn">Learn</a> |
+    <a href="/tools">Tools</a> |
+    <a href="/about">About</a> |
+    <a href="/contact">Contact</a>
+  </nav>
+        <article>
+          <header>
+            <p>AI Engineering · December 29, 2026 · By Utkarsh</p>
+            <h1>Tool Design for AI Agents: Idempotency, Strict Schemas, and Recoverable Errors</h1>
+            <p>Most broken AI agent tool calls are really API design bugs. Learn how to design agent-friendly tools with strict schemas, idempotency keys, least-privilege sandboxing, and error messages models can actually recover from.</p>
+          </header>
+          <div>
+      <p>When an AI agent fails a workflow, teams almost always blame the model first. They bump the temperature down, rewrite the system prompt in all caps, or switch to a pricier frontier model. Then they inspect the trace log — and realize the tool returned <code>Error 400: Invalid payload</code> with zero hint about which field was wrong.</p>
+
+      <p>Humans have internal documentation, Slack channels, and tribal knowledge to figure out weird APIs. Models only have the <strong>tool schema</strong> and the <strong>tool response</strong>. Inside a reliable <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">agent harness</a>, good <strong>tool calling</strong> design eliminates far more failures than prompt engineering ever will.</p>
+
+      <h2>1. Design Narrow, Purpose-Built Tools (Not Raw REST Pass-Throughs)</h2>
+
+      <p>Wrapping an entire 40-parameter internal REST endpoint and handing it straight to an LLM is a guaranteed way to burn tokens and confuse selection. Models excel when each tool does <strong>one clear job</strong> with obvious intent:</p>
+      <ul>
+        <li>Prefer <code>lookup_customer_invoices(customer_id, status)</code> over a generic <code>query_api(method, path, body)</code>.</li>
+        <li>Replace free-form strings with narrow <strong>enums</strong> wherever valid values are known (<code>status: 'open' | 'paid' | 'overdue'</code>).</li>
+        <li>Keep tool catalogs small on turn one — pair this with <a href="/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/">progressive disclosure</a> so you do not flood the context window with 50 unused definitions.</li>
+        <li>Hide internal defaults (tenant ID, auth tokens, API versions) inside the harness runtime so the model can never guess or spoof them.</li>
+      </ul>
+
+      <h2>2. Enforce Idempotency on Every Mutating Tool</h2>
+
+      <p>In distributed systems, retries happen constantly — timeouts, transient 502s, pod restarts, or a model re-issuing a step inside a <a href="/blog/durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates/">durable agent loop</a>. If your <code>issue_refund</code>, <code>create_ticket</code>, or <code>send_email</code> tool is not idempotent, a single retry can double-charge a customer or spam a client.</p>
+
+      <p><strong>Best practice:</strong> Generate and attach the <code>idempotencyKey</code> inside your harness runtime (not by asking the model to invent a UUID), deduplicate on the server side, and return the original success response safely on replay.</p>
+
+      <h2>3. Write Error Messages Models Can Actually Recover From</h2>
+
+      <p>A stack trace or terse HTTP code is a dead end for an agent. Good <strong>recoverable error</strong> payloads turn a failure into a one-step self-correction by answering three questions:</p>
+      <ol>
+        <li><strong>What failed?</strong> (Exact field or precondition.)</li>
+        <li><strong>Why did it fail?</strong> (Actual value vs. expected constraint.)</li>
+        <li><strong>What should the agent do next?</strong> (Retryable vs. non-retryable, valid options, or alternate tool.)</li>
+      </ol>
+
+      <pre><code>// Bad: leaves the model guessing blindly
+{ "error": "400 Bad Request" }
+
+// Good: structured, specific, and immediately actionable
+{
+  "ok": false,
+  "retryable": true,
+  "code": "INVALID_DATE_RANGE",
+  "field": "end_date",
+  "message": "end_date (2026-12-01) must be after start_date (2026-12-15).",
+  "hint": "Provide an ISO-8601 date (YYYY-MM-DD) after 2026-12-15, or omit end_date to default to today."
+}</code></pre>
+
+      <h2>4. Keep Tool Outputs Compact and Verifiable</h2>
+
+      <p>Returning a raw 500-row JSON dump from a database tool blows up your token budget and hides the single answer the agent needed. Return capped, structured slices along with summary metadata (<code>totalMatches: 542, showing: 20, truncated: true</code>) and an artifact pointer or pagination cursor so the model knows there is more without drowning in it.</p>
+
+      <h2>5. Sandbox Everything That Executes Code or Touches External Systems</h2>
+
+      <p>Never rely on system prompt warnings like <em>"Only run safe read-only queries."</em> Enforce boundaries right inside the tool executor:</p>
+      <ul>
+        <li><strong>Separate read and write tools</strong> with distinct IAM credentials (a read-only database role physically cannot run <code>DELETE</code> or <code>DROP</code>).</li>
+        <li><strong>Run untrusted code, shell, or SQL inside ephemeral sandboxes</strong> with CPU, memory, timeout, and network egress limits.</li>
+        <li><strong>Validate every output</strong> against a strict schema before returning it upstream or committing side effects — and lock those contracts down with <a href="/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents/">deterministic evals</a> in CI.</li>
+      </ul>
+
+      <h2>Tool Quality Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Fragile Tool</th>
+            <th>Agent-Ready Tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Parameters</strong></td>
+            <td>Loose strings &amp; optional blobs</td>
+            <td>Strict JSON schema, narrow enums, clear descriptions</td>
+          </tr>
+          <tr>
+            <td><strong>Retries</strong></td>
+            <td>Duplicate side effects on timeout</td>
+            <td>Runtime-managed idempotency key</td>
+          </tr>
+          <tr>
+            <td><strong>Errors</strong></td>
+            <td>Raw stack trace or <code>Error 500</code></td>
+            <td>Structured code, exact field, retryable flag &amp; hint</td>
+          </tr>
+          <tr>
+            <td><strong>Security</strong></td>
+            <td>Shared admin credentials + prompt rules</td>
+            <td>Scoped read/write roles + sandboxed execution</td>
+          </tr>
+          <tr>
+            <td><strong>Output Size</strong></td>
+            <td>Unbounded raw dumps</td>
+            <td>Bounded slice + total count + cursor/artifact pointer</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Before you upgrade your model or rewrite another prompt, inspect the last 20 failed tool calls in your logs. Fix the schemas, add idempotency, and rewrite the error messages — you will be surprised how fast your agent suddenly looks "smarter" on the exact same model.</p>
+    </div>
+        </article>
+      </main></div>
+  </body>
+</html>
+  

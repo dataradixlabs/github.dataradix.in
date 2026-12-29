@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c15" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="50%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.55" />
+
+  <circle cx="930" cy="210" r="240" fill="#10b981" opacity="0.09" />
+  <circle cx="240" cy="520" r="220" fill="#3b82f6" opacity="0.09" />
+
+  <!-- Right Tool Contract Panel -->
+  <rect x="650" y="130" width="470" height="415" rx="18" fill="#0b1220" stroke="url(#accent)" stroke-width="2.5" />
+  <text x="680" y="168" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">SAFE TOOL CONTRACT PIPELINE</text>
+
+  <rect x="680" y="198" width="410" height="68" rx="8" fill="#0c2620" stroke="#10b981" stroke-width="1.5" />
+  <text x="702" y="224" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">01 · STRICT SCHEMA &amp; NARROW ENUMS</text>
+  <text x="702" y="247" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14">Reject malformed inputs before execution starts</text>
+
+  <rect x="680" y="280" width="410" height="68" rx="8" fill="#0d2530" stroke="#22d3ee" stroke-width="1.5" />
+  <text x="702" y="306" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">02 · IDEMPOTENCY KEY ENFORCEMENT</text>
+  <text x="702" y="329" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14">Safe retries — never double-charge or duplicate</text>
+
+  <rect x="680" y="362" width="410" height="68" rx="8" fill="#111d38" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="702" y="388" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">03 · SANDBOXED &amp; SCOPED EXECUTION</text>
+  <text x="702" y="411" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14">Read-only defaults, timeouts, egress allowlists</text>
+
+  <rect x="680" y="444" width="410" height="68" rx="8" fill="#1a1f2e" stroke="#64748b" stroke-width="1.5" />
+  <text x="702" y="470" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">04 · RECOVERABLE ERROR PAYLOADS</text>
+  <text x="702" y="493" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14">Tell the model exactly how to fix the next call</text>
+
+  <!-- Left Title Block -->
+  <rect x="80" y="155" width="175" height="32" rx="16" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+  <text x="167" y="176" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">AI ENGINEERING</text>
+
+  <text x="80" y="252" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">Tool Design</text>
+  <text x="80" y="306" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800">for AI Agents</text>
+
+  <text x="80" y="378" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">Idempotency, Strict Schemas</text>
+  <text x="80" y="418" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">&amp; Recoverable Errors</text>
+
+  <text x="80" y="482" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="18">Most broken tool calls are bad API design —</text>
+  <text x="80" y="508" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="18">build contracts models can use reliably.</text>
+
+  <text x="80" y="618" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">dataradix.in/blog</text>
+  <text x="1120" y="618" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">AGENT HARNESS SERIES · PART 4</text>
+</svg>
