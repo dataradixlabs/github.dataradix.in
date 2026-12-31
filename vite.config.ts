@@ -45,21 +45,14 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // Isolate 3D physics and runtime libraries
-          if (id.includes('@splinetool')) {
-            return 'vendor-spline';
-          }
-          // Isolate shader packages
-          if (id.includes('@paper-design/shaders')) {
-            return 'vendor-shaders';
-          }
-          // Isolate charts
-          if (id.includes('recharts')) {
-            return 'vendor-recharts';
-          }
-          // Isolate media / HLS streaming
-          if (id.includes('hls.js')) {
-            return 'vendor-hls';
+          // Keep React core cleanly cached; let Vite auto-split lazy imports (Spline, Recharts, Shaders, HLS)
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/scheduler/') ||
+            id.includes('/node_modules/react-router/')
+          ) {
+            return 'vendor-react';
           }
         },
       },
