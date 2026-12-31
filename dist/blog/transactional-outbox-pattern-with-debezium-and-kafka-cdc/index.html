@@ -13,27 +13,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    <script type="module" crossorigin src="/assets/index-CTYuSjII.js"></script>
+    <script type="module" crossorigin src="/assets/index-oCFBK3x3.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
     <link rel="stylesheet" crossorigin href="/assets/index-i-0WSfYf.css">
-      <title>Transactional Outbox Pattern with Debezium and Kafka CDC (Coming Soon) | DataRadix</title>
-    <meta name="description" content="An in-depth technical analysis and production architecture guide exploring transactional outbox pattern with debezium and kafka cdc across modern distributed..." />
-    <meta name="robots" content="noindex, follow" />
+      <title>Transactional Outbox Pattern with Debezium and Kafka CDC | DataRadix</title>
+    <meta name="description" content="Eliminate dual-write bugs between PostgreSQL and Apache Kafka using the Transactional Outbox Pattern, Debezium WAL logical replication, and the Outbox Event..." />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc/" />
-    <meta property="og:title" content="Transactional Outbox Pattern with Debezium and Kafka CDC (Coming Soon) | DataRadix" />
-    <meta property="og:description" content="An in-depth technical analysis and production architecture guide exploring transactional outbox pattern with debezium and kafka cdc across modern distributed..." />
-    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Transactional Outbox Pattern with Debezium and Kafka CDC | DataRadix" />
+    <meta property="og:description" content="Eliminate dual-write bugs between PostgreSQL and Apache Kafka using the Transactional Outbox Pattern, Debezium WAL logical replication, and the Outbox Event..." />
+    <meta property="og:type" content="article" />
     <meta property="og:url" content="https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc/" />
     <meta property="og:image" content="https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc.svg" />
     <meta property="og:site_name" content="DataRadix" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Transactional Outbox Pattern with Debezium and Kafka CDC (Coming Soon) | DataRadix" />
-    <meta name="twitter:description" content="An in-depth technical analysis and production architecture guide exploring transactional outbox pattern with debezium and kafka cdc across modern distributed..." />
+    <meta name="twitter:title" content="Transactional Outbox Pattern with Debezium and Kafka CDC | DataRadix" />
+    <meta name="twitter:description" content="Eliminate dual-write bugs between PostgreSQL and Apache Kafka using the Transactional Outbox Pattern, Debezium WAL logical replication, and the Outbox Event..." />
     <meta name="twitter:image" content="https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc.svg" />
-    <script id="dr-jsonld" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataradix.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dataradix.in/blog"},{"@type":"ListItem","position":3,"name":"Transactional Outbox Pattern with Debezium and Kafka CDC","item":"https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc"}]}</script>
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="article:modified_time" content="2026-12-31T22:30:00Z" />
+    <meta property="article:author" content="Utkarsh" />
+    <meta property="article:section" content="Kafka &amp; Real-Time Streaming" />
+    <script id="dr-jsonld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataradix.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dataradix.in/blog"},{"@type":"ListItem","position":3,"name":"Transactional Outbox Pattern with Debezium and Kafka CDC","item":"https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc"}]},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Transactional Outbox Pattern with Debezium and Kafka CDC","description":"Eliminate dual-write bugs between PostgreSQL and Apache Kafka using the Transactional Outbox Pattern, Debezium WAL logical replication, and the Outbox Event...","image":"https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc.svg","datePublished":"2026-12-24","dateModified":"2026-12-31T22:30:00Z","author":{"@type":"Person","name":"Utkarsh"},"publisher":{"@type":"Organization","name":"DataRadix","logo":{"@type":"ImageObject","url":"https://dataradix.in/logo.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dataradix.in/blog/transactional-outbox-pattern-with-debezium-and-kafka-cdc/"}}]}</script>
     <style id="dr-ssr-style">
       .dr-ssr-shell{min-height:100vh;background:#ffffff;color:#0a0a0a;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.7;-webkit-font-smoothing:antialiased;}
       .dr-ssr-header{border-bottom:1px solid #e5e5e5;background:#fafafa;}
@@ -81,10 +85,115 @@
       </div>
     </nav>
   </header><main class="dr-ssr-main"><article>
-      <h1>Transactional Outbox Pattern with Debezium and Kafka CDC — Coming Soon</h1>
-      <p class="dr-ssr-lead">An in-depth technical analysis and production architecture guide exploring transactional outbox pattern with debezium and kafka cdc across modern distributed systems.</p>
-      <p>Browse our <a href="/blog/">published technical articles</a> while this guide is being written.</p>
-    </article></main></div></div>
+          <header>
+            <p class="dr-ssr-meta">Kafka &amp; Real-Time Streaming · December 31, 2026 · By Utkarsh</p>
+            <h1>Transactional Outbox Pattern with Debezium and Kafka CDC</h1>
+            <p class="dr-ssr-lead">Eliminate dual-write bugs between PostgreSQL and Apache Kafka using the Transactional Outbox Pattern, Debezium WAL logical replication, and the Outbox Event Router SMT — with SQL schemas, connector config, and production guardrails.</p>
+          </header>
+          <div><p>Every distributed backend eventually runs into the <strong>dual-write problem</strong>: a service updates a row in PostgreSQL and then tries to publish an event to Apache Kafka. If the database commits and the Kafka call fails (or the pod crashes in between), your database says the order exists while downstream billing, notifications, and analytics never hear about it. Reverse the order and consumers process ghost events for transactions that rolled back.</p>
+
+<p>The <strong>Transactional Outbox Pattern</strong> paired with <strong>Debezium</strong> and <strong>Kafka Change Data Capture (CDC)</strong> eliminates that failure window cleanly — without distributed two-phase commits (2PC) or fragile polling cron jobs.</p>
+
+<h2>Why Dual Writes Always Break in Production</h2>
+
+<p>Even with retries and well-tuned timeouts, two independent networked systems (a relational database and a Kafka broker) cannot commit atomically without coordination:</p>
+<ul>
+  <li><strong>DB commits, Kafka fails:</strong> silent lost events that break eventual consistency and require painful manual reconciliation.</li>
+  <li><strong>Kafka publishes, DB rolls back:</strong> phantom events trigger emails, inventory holds, or payouts for transactions that never happened.</li>
+  <li><strong>Polling tables don't scale cleanly:</strong> naive <code>SELECT * FROM outbox WHERE sent = false</code> loops add read load, introduce seconds of lag, and still suffer duplicate publishes if a worker crashes after producing to Kafka but before updating <code>sent = true</code>.</li>
+</ul>
+
+<h2>How the Transactional Outbox + Debezium CDC Architecture Works</h2>
+
+<p>Instead of calling Kafka directly from application code, you write both your business mutation and your domain event inside the <strong>same local ACID database transaction</strong>:</p>
+<ol>
+  <li>Your service starts a single PostgreSQL transaction.</li>
+  <li>It updates the domain table (for example, <code>orders</code>) and inserts a row into <code>outbox_events</code>.</li>
+  <li>PostgreSQL commits both atomically — either both exist or neither exists.</li>
+  <li><strong>Debezium</strong> (running on Kafka Connect) tails PostgreSQL's Write-Ahead Log (WAL) via logical replication, reads committed inserts to <code>outbox_events</code> in near real time, and publishes them directly to Kafka topics with zero polling queries.</li>
+</ol>
+
+<h2>PostgreSQL Outbox Table Schema</h2>
+
+<p>Keep the outbox table narrow, append-only, and indexed for clean retention cleanup:</p>
+
+<pre><code class="language-sql">CREATE TABLE outbox_events (
+  id              UUID PRIMARY KEY,
+  aggregate_type  TEXT        NOT NULL,   -- e.g. 'Order', 'Payment'
+  aggregate_id    TEXT        NOT NULL,   -- used as Kafka partition key for ordering
+  event_type      TEXT        NOT NULL,   -- e.g. 'OrderCreated', 'PaymentSettled'
+  payload         JSONB       NOT NULL,
+  headers         JSONB       NOT NULL DEFAULT '{}'::jsonb,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Fast cleanup for rows older than your retention window
+CREATE INDEX idx_outbox_events_created_at ON outbox_events (created_at);</code></pre>
+
+<h2>Writing Business State and Outbox Event Atomically</h2>
+
+<p>Because both inserts share one database transaction, a failure anywhere rolls back cleanly:</p>
+
+<pre><code class="language-sql">BEGIN;
+
+INSERT INTO orders (id, customer_id, total_cents, status)
+VALUES ('ord_9f3a2c', 'cus_4812ab', 14900, 'CONFIRMED');
+
+INSERT INTO outbox_events (id, aggregate_type, aggregate_id, event_type, payload)
+VALUES (
+  '7e41d9c0-2b88-4c4e-9c12-1b6a7a8e0101',
+  'Order',
+  'ord_9f3a2c',
+  'OrderConfirmed',
+  '{"orderId":"ord_9f3a2c","customerId":"cus_4812ab","totalCents":14900}'::jsonb
+);
+
+COMMIT;</code></pre>
+
+<h2>Debezium Outbox Event Router Configuration</h2>
+
+<p>Out of the box, Debezium wraps row changes in a verbose CDC envelope (<code>before</code>, <code>after</code>, <code>source</code>). The built-in <strong>Outbox Event Router</strong> Single Message Transform (SMT) unwraps it into clean, domain-ready Kafka events routed by <code>aggregate_type</code>:</p>
+
+<pre><code class="language-json">{
+  "name": "orders-outbox-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres-primary.internal",
+    "database.port": "5432",
+    "database.user": "debezium_cdc",
+    "database.dbname": "orders",
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_orders_outbox",
+    "publication.name": "dbz_outbox_pub",
+    "table.include.list": "public.outbox_events",
+    "tombstones.on.delete": "false",
+    "transforms": "outbox",
+    "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",
+    "transforms.outbox.route.by.field": "aggregate_type",
+    "transforms.outbox.route.topic.replacement": "domain.${routedByValue}.events",
+    "transforms.outbox.table.field.event.key": "aggregate_id",
+    "transforms.outbox.table.field.event.type": "event_type",
+    "transforms.outbox.table.field.event.payload": "payload",
+    "transforms.outbox.table.fields.additional.placement": "event_type:header:eventType,id:header:eventId"
+  }
+}</code></pre>
+
+<h2>Delivery Semantics: At-Least-Once Means Idempotent Consumers</h2>
+
+<p>Debezium guarantees <strong>at-least-once delivery</strong> — if Kafka Connect restarts right after publishing to Kafka but before committing its WAL offset, the same outbox row can be published twice. That is normal and expected in distributed messaging.</p>
+
+<p>Every downstream consumer should therefore be <strong>idempotent</strong>: persist the <code>eventId</code> header (or use a natural unique constraint) inside the consumer's transaction so duplicate deliveries become harmless no-ops.</p>
+
+<h2>Operational Guardrails for Production</h2>
+<ol>
+  <li><strong>Monitor PostgreSQL WAL slot lag:</strong> if Debezium stops consuming for hours, an active logical replication slot retains WAL segments and can fill primary disk. Set alerts on <code>pg_replication_slots</code> lag bytes and configure <code>max_slot_wal_keep_size</code>.</li>
+  <li><strong>Prune <code>outbox_events</code> safely:</strong> since Debezium reads the WAL directly (not the table), you can periodically delete old rows — or use daily range partitioning and <code>DROP TABLE</code> old partitions instantly with zero bloat.</li>
+  <li><strong>Keep payloads versioned and compact:</strong> include a schema version header or register Avro/Protobuf/JSON schemas in Schema Registry so consumers evolve independently without breaking.</li>
+  <li><strong>Exclude <code>outbox_events</code> deletes from replication:</strong> if you delete rows via a cleanup job, ensure Debezium skips <code>DELETE</code> operations (the EventRouter ignores them by default) so cleanup never emits noise.</li>
+</ol>
+
+<p>Combined with <a href="/blog/akka-streams-backpressure-dynamic-buffer-windows-and-dropping-strategies/">backpressured stream consumers</a>, the Transactional Outbox Pattern gives you atomic database-to-Kafka consistency with low latency, full ordering per aggregate key, and clean operational visibility.</p></div>
+        </article></main></div></div>
   </body>
 </html>
   
