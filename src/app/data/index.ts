@@ -2211,6 +2211,136 @@ export const TESTIMONIALS = [
 
 const BASE_BLOG_POSTS = [
   {
+    id: 'agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing',
+    image: '/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing.svg',
+    title: 'Agent Observability & Cost Control: Replayable Traces, Token Budgets, and Model Routing',
+    excerpt: 'When an AI agent misfires in production or quietly blows through your monthly API budget, final chat logs are not enough. Learn how to instrument replayable execution traces, enforce per-tenant token caps, maximize prompt caching, and route tasks across model tiers.',
+    author: { name: 'Utkarsh', avatar: 'U', bio: 'Software Development Engineer' },
+    date: 'December 30, 2026',
+    publishDate: '2026-12-30',
+    modifiedDate: '2026-12-30T10:00:00Z',
+    readTime: '11 min read',
+    category: 'AI Engineering',
+    icon: Activity,
+    featured: true,
+    content: `
+      <p>Nothing ruins a quiet morning faster than opening your cloud dashboard and seeing an AI workflow spend \$1,400 overnight on a single customer's edge case — with no trace explaining which loop burned the tokens or why.</p>
+
+      <p>In Parts 1–5 of this series, we covered <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">why the harness is the real product</a>, <a href="/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/">context engineering</a>, <a href="/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents/">deterministic evals</a>, <a href="/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors/">safe tool design</a>, and <a href="/blog/durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates/">durable execution loops</a>. This finale closes the loop with the layer that keeps everything debuggable and affordable at scale: <strong>agent observability and cost control</strong>.</p>
+
+      <h2>Why Standard APM Logs Aren't Enough for AI Agents</h2>
+
+      <p>Traditional HTTP monitoring tells you status code, latency, and CPU usage. For a probabilistic multi-step agent, a request can return <code>200 OK</code> in 6 seconds while still hallucinating a tool argument, re-reading the same document four times, and costing 30x more than average.</p>
+
+      <p>Every production agent run needs a <strong>replayable trace</strong> organized as a parent run containing one span per step:</p>
+      <ul>
+        <li><strong>Run metadata:</strong> <code>run_id</code>, <code>tenant_id</code>, workflow name, harness version, and terminal outcome.</li>
+        <li><strong>Model call span:</strong> exact model ID, prompt version hash, input tokens, cached tokens, output tokens, TTFT, total latency, and calculated dollar cost.</li>
+        <li><strong>Context span:</strong> which slices entered each memory slot (pinned rules, retrieval, compacted summary) and what got truncated.</li>
+        <li><strong>Tool call span:</strong> tool name, redacted arguments, idempotency key, retry count, duration, status code, and compacted output pointer.</li>
+        <li><strong>Verification span:</strong> deterministic checks passed/failed, plus any human approval actor and decision.</li>
+      </ul>
+
+      <h2>Four Metrics That Actually Signal Trouble</h2>
+
+      <p>Do not drown your dashboard in vanity averages. Track these four signals per workflow and alert on sudden shifts:</p>
+      <ol>
+        <li><strong>Cost per successful task</strong> (not just cost per token): if a cheaper model takes 4x more retries, your real unit cost actually went <em>up</em>.</li>
+        <li><strong>First-pass deterministic pass rate:</strong> the percentage of runs that pass schema, compiler, or policy checks without needing a correction loop.</li>
+        <li><strong>Steps-to-completion p50 / p95:</strong> a sudden spike in p95 steps almost always means a tool error changed or a retrieval slice regressed.</li>
+        <li><strong>Prompt cache hit ratio:</strong> low cache hit rate is the easiest hidden margin leak in modern multi-turn agents.</li>
+      </ol>
+
+      <h2>Tiered Model Routing: Stop Sending Every Step to a Frontier Model</h2>
+
+      <p>Most agent workflows mix trivial steps with genuinely hard reasoning. Calling your most expensive frontier model to classify an intent, extract three JSON fields, or summarize a test log is pure waste.</p>
+
+      <p>A clean <strong>model router</strong> inside the harness matches each step to the smallest tier that reliably clears your deterministic eval suite:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Step Type</th>
+            <th>Recommended Tier</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Routing, tagging, JSON extraction</strong></td>
+            <td>Fast small / open-weight model</td>
+            <td>Sub-second latency, schema-constrained, 10–30x cheaper</td>
+          </tr>
+          <tr>
+            <td><strong>Tool-call orchestration &amp; compaction</strong></td>
+            <td>Mid-tier balanced model</td>
+            <td>Strong instruction following without frontier overhead</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-file planning &amp; hard debugging</strong></td>
+            <td>Frontier reasoning model</td>
+            <td>Higher first-pass accuracy saves total retries &amp; human time</td>
+          </tr>
+          <tr>
+            <td><strong>Escalation fallback</strong></td>
+            <td>Step up one tier on retry #2</td>
+            <td>Pay extra only for the ~5–10% of genuinely tricky runs</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Prompt Caching Is Free Margin (If You Order Your Prompt Properly)</h2>
+
+      <p>Provider prompt caching only works when the <strong>prefix of your prompt stays byte-for-byte identical</strong> across turns and runs. One tiny mistake — injecting a live timestamp, random UUID, or per-user counter on line 2 of the system prompt — silently drops your cache hit rate to zero.</p>
+
+      <p>Always order every prompt from <strong>most static to most dynamic</strong>: system rules and tool schemas first, stable domain docs second, compacted state ledger third, and live user input / timestamps strictly at the very end.</p>
+
+      <h2>A Lightweight Budget Guard &amp; Model Router Pattern</h2>
+
+      <pre><code>type ModelTier = 'fast' | 'balanced' | 'frontier';
+
+interface StepSpec {
+  kind: 'classify' | 'extract' | 'tool_step' | 'plan';
+  attempt: number;
+  estimatedInputTokens: number;
+}
+
+function chooseModelTier(spec: StepSpec, remainingBudgetUsd: number): ModelTier {
+  if (remainingBudgetUsd &lt; 0.03) return 'fast';
+  if (spec.attempt &gt;= 2) return 'frontier'; // Escalate only after a failed attempt
+
+  switch (spec.kind) {
+    case 'classify':
+    case 'extract':
+      return 'fast';
+    case 'tool_step':
+      return 'balanced';
+    case 'plan':
+      return 'frontier';
+  }
+}
+
+function assertTenantBudget(spentTodayUsd: number, dailyCapUsd: number, estimatedCostUsd: number) {
+  if (spentTodayUsd + estimatedCostUsd &gt; dailyCapUsd) {
+    throw new Error(\`Tenant daily AI budget exceeded (\${dailyCapUsd.toFixed(2)} USD). Routing to fallback/queue.\`);
+  }
+}</code></pre>
+
+      <h2>Complete Agent Harness Architecture Checklist</h2>
+      <p>If you followed all six parts of this series, you now have the blueprint for building reliable, auditable, cost-predictable AI agents in 2027:</p>
+      <ol>
+        <li><strong>Harness-first mindset:</strong> treat the model as a swappable core inside disciplined runtime code.</li>
+        <li><strong>Bounded context:</strong> pin invariants, disclose tools progressively, compact noisy logs to artifact pointers.</li>
+        <li><strong>Layered evals:</strong> block PRs with deterministic assertions before spending tokens on calibrated LLM judges.</li>
+        <li><strong>Agent-ready tools:</strong> strict schemas, runtime idempotency keys, scoped roles, and recoverable error hints.</li>
+        <li><strong>Durable execution:</strong> event-sourced checkpoints, hard circuit breakers, and zero-cost human approval pauses.</li>
+        <li><strong>Observability &amp; cost control:</strong> replayable step traces, static-prefix prompt caching, per-tenant caps, and tiered routing.</li>
+      </ol>
+
+      <p>None of this requires chasing the latest demo framework. It is just solid distributed systems engineering applied to probabilistic software — and that is exactly what wins in production.</p>
+    `,
+  },
+  {
     id: 'durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates',
     image: '/blog/durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates.svg',
     title: 'Durable Agent Loops: Checkpointing, Crash Recovery, and Human-in-the-Loop Gates',

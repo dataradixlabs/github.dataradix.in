@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PZCNVB6Z');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
+    <script type="module" crossorigin src="/assets/index-CTYuSjII.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-recharts-D3XaIK2B.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-shaders-XEyrpDut.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-spline-yKe-4-2X.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-i-0WSfYf.css">
+      <title>Agent Observability &amp; Cost Control: Replayable Traces, Token Budgets, and Model Routing | DataRadix</title>
+    <meta name="description" content="When an AI agent misfires in production or quietly blows through your monthly API budget, final chat logs are not enough. Learn how to instrument replayable..." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dataradix.in/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing/" />
+    <meta property="og:title" content="Agent Observability &amp; Cost Control: Replayable Traces, Token Budgets, and Model Routing | DataRadix" />
+    <meta property="og:description" content="When an AI agent misfires in production or quietly blows through your monthly API budget, final chat logs are not enough. Learn how to instrument replayable..." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dataradix.in/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing/" />
+    <meta property="og:image" content="https://dataradix.in/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing.svg" />
+    <meta property="og:site_name" content="DataRadix" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Agent Observability &amp; Cost Control: Replayable Traces, Token Budgets, and Model Routing | DataRadix" />
+    <meta name="twitter:description" content="When an AI agent misfires in production or quietly blows through your monthly API budget, final chat logs are not enough. Learn how to instrument replayable..." />
+    <meta name="twitter:image" content="https://dataradix.in/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing.svg" />
+    <meta property="article:published_time" content="2026-12-30" />
+    <meta property="article:modified_time" content="2026-12-30T10:00:00Z" />
+    <meta property="article:author" content="Utkarsh" />
+    <meta property="article:section" content="AI Engineering" />
+    <script id="dr-jsonld" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dataradix.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://dataradix.in/blog"},{"@type":"ListItem","position":3,"name":"Agent Observability & Cost Control: Replayable Traces, Token Budgets, and Model Routing","item":"https://dataradix.in/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing"}]},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agent Observability & Cost Control: Replayable Traces, Token Budgets, and Model Routing","description":"When an AI agent misfires in production or quietly blows through your monthly API budget, final chat logs are not enough. Learn how to instrument replayable...","image":"https://dataradix.in/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing.svg","datePublished":"2026-12-30","dateModified":"2026-12-30T10:00:00Z","author":{"@type":"Person","name":"Utkarsh"},"publisher":{"@type":"Organization","name":"DataRadix","logo":{"@type":"ImageObject","url":"https://dataradix.in/logo.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dataradix.in/blog/agent-observability-and-cost-control-replayable-traces-token-budgets-model-routing/"}}]}</script>
+    <style id="dr-ssr-style">
+      .dr-ssr-shell{min-height:100vh;background:#ffffff;color:#0a0a0a;font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.7;-webkit-font-smoothing:antialiased;}
+      .dr-ssr-header{border-bottom:1px solid #e5e5e5;background:#fafafa;}
+      .dr-ssr-nav{max-width:1120px;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 1.5rem;}
+      .dr-ssr-brand{font-weight:700;font-size:0.95rem;color:#0a0a0a;text-decoration:none;letter-spacing:-0.02em;}
+      .dr-ssr-links{display:flex;flex-wrap:wrap;gap:0.5rem 1.15rem;align-items:center;}
+      .dr-ssr-links a{color:#666666;text-decoration:none;font-size:0.8rem;}
+      .dr-ssr-links a:hover{color:#0a0a0a;}
+      .dr-ssr-main{max-width:860px;margin:0 auto;padding:2.5rem 1.25rem 4rem;}
+      .dr-ssr-meta{font-size:0.75rem;color:#666666;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 0.85rem;}
+      .dr-ssr-main h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.18;font-weight:700;letter-spacing:-0.025em;margin:0 0 1.25rem;color:#0a0a0a;}
+      .dr-ssr-main h2{font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.3;font-weight:700;margin:2.25rem 0 0.85rem;color:#0a0a0a;}
+      .dr-ssr-main h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 0.6rem;color:#0a0a0a;}
+      .dr-ssr-main p,.dr-ssr-main li{color:#404040;font-size:0.92rem;line-height:1.8;}
+      .dr-ssr-main p{margin:0 0 1.15rem;}
+      .dr-ssr-main ul,.dr-ssr-main ol{margin:0 0 1.35rem;padding-left:1.5rem;}
+      .dr-ssr-main li{margin-bottom:0.5rem;}
+      .dr-ssr-main a{color:#0a0a0a;text-decoration:underline;text-underline-offset:3px;}
+      .dr-ssr-main code{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:0.35rem;padding:0.1rem 0.35rem;font-size:0.85em;}
+      .dr-ssr-main pre{background:#111214;color:#e5e7eb;border:1px solid rgba(255,255,255,0.08);border-radius:1rem;padding:1rem 1.25rem;overflow-x:auto;margin:1.5rem 0;}
+      .dr-ssr-main pre code{background:transparent;border:none;padding:0;color:#e5e7eb;}
+      .dr-ssr-main table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.85rem;display:block;overflow-x:auto;}
+      .dr-ssr-main th,.dr-ssr-main td{border:1px solid #e5e5e5;padding:0.65rem 0.9rem;text-align:left;vertical-align:top;}
+      .dr-ssr-main th{background:#f5f5f5;color:#0a0a0a;font-weight:600;}
+      .dr-ssr-lead{font-size:1rem;color:#525252;margin:0 0 2rem;padding-bottom:1.5rem;border-bottom:1px solid #e5e5e5;}
+    </style>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZCNVB6Z"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root"><div class="dr-ssr-shell"><header class="dr-ssr-header">
+    <nav class="dr-ssr-nav" aria-label="Primary navigation">
+      <a class="dr-ssr-brand" href="/">DataRadix</a>
+      <div class="dr-ssr-links">
+        <a href="/services/">Services</a>
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/blog/">Blog</a>
+        <a href="/learn/">Learn</a>
+        <a href="/tools/">Tools</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </nav>
+  </header><main class="dr-ssr-main"><article>
+          <header>
+            <p class="dr-ssr-meta">AI Engineering · December 30, 2026 · By Utkarsh</p>
+            <h1>Agent Observability &amp; Cost Control: Replayable Traces, Token Budgets, and Model Routing</h1>
+            <p class="dr-ssr-lead">When an AI agent misfires in production or quietly blows through your monthly API budget, final chat logs are not enough. Learn how to instrument replayable execution traces, enforce per-tenant token caps, maximize prompt caching, and route tasks across model tiers.</p>
+          </header>
+          <div>
+      <p>Nothing ruins a quiet morning faster than opening your cloud dashboard and seeing an AI workflow spend $1,400 overnight on a single customer's edge case — with no trace explaining which loop burned the tokens or why.</p>
+
+      <p>In Parts 1–5 of this series, we covered <a href="/blog/why-the-agent-harness-is-the-real-product-in-2027/">why the harness is the real product</a>, <a href="/blog/context-engineering-for-ai-agents-compaction-memory-budgets-progressive-disclosure/">context engineering</a>, <a href="/blog/deterministic-evals-before-llm-judges-how-to-test-production-ai-agents/">deterministic evals</a>, <a href="/blog/tool-design-for-ai-agents-idempotency-strict-schemas-recoverable-errors/">safe tool design</a>, and <a href="/blog/durable-agent-loops-checkpointing-crash-recovery-human-in-the-loop-gates/">durable execution loops</a>. This finale closes the loop with the layer that keeps everything debuggable and affordable at scale: <strong>agent observability and cost control</strong>.</p>
+
+      <h2>Why Standard APM Logs Aren't Enough for AI Agents</h2>
+
+      <p>Traditional HTTP monitoring tells you status code, latency, and CPU usage. For a probabilistic multi-step agent, a request can return <code>200 OK</code> in 6 seconds while still hallucinating a tool argument, re-reading the same document four times, and costing 30x more than average.</p>
+
+      <p>Every production agent run needs a <strong>replayable trace</strong> organized as a parent run containing one span per step:</p>
+      <ul>
+        <li><strong>Run metadata:</strong> <code>run_id</code>, <code>tenant_id</code>, workflow name, harness version, and terminal outcome.</li>
+        <li><strong>Model call span:</strong> exact model ID, prompt version hash, input tokens, cached tokens, output tokens, TTFT, total latency, and calculated dollar cost.</li>
+        <li><strong>Context span:</strong> which slices entered each memory slot (pinned rules, retrieval, compacted summary) and what got truncated.</li>
+        <li><strong>Tool call span:</strong> tool name, redacted arguments, idempotency key, retry count, duration, status code, and compacted output pointer.</li>
+        <li><strong>Verification span:</strong> deterministic checks passed/failed, plus any human approval actor and decision.</li>
+      </ul>
+
+      <h2>Four Metrics That Actually Signal Trouble</h2>
+
+      <p>Do not drown your dashboard in vanity averages. Track these four signals per workflow and alert on sudden shifts:</p>
+      <ol>
+        <li><strong>Cost per successful task</strong> (not just cost per token): if a cheaper model takes 4x more retries, your real unit cost actually went <em>up</em>.</li>
+        <li><strong>First-pass deterministic pass rate:</strong> the percentage of runs that pass schema, compiler, or policy checks without needing a correction loop.</li>
+        <li><strong>Steps-to-completion p50 / p95:</strong> a sudden spike in p95 steps almost always means a tool error changed or a retrieval slice regressed.</li>
+        <li><strong>Prompt cache hit ratio:</strong> low cache hit rate is the easiest hidden margin leak in modern multi-turn agents.</li>
+      </ol>
+
+      <h2>Tiered Model Routing: Stop Sending Every Step to a Frontier Model</h2>
+
+      <p>Most agent workflows mix trivial steps with genuinely hard reasoning. Calling your most expensive frontier model to classify an intent, extract three JSON fields, or summarize a test log is pure waste.</p>
+
+      <p>A clean <strong>model router</strong> inside the harness matches each step to the smallest tier that reliably clears your deterministic eval suite:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Step Type</th>
+            <th>Recommended Tier</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Routing, tagging, JSON extraction</strong></td>
+            <td>Fast small / open-weight model</td>
+            <td>Sub-second latency, schema-constrained, 10–30x cheaper</td>
+          </tr>
+          <tr>
+            <td><strong>Tool-call orchestration &amp; compaction</strong></td>
+            <td>Mid-tier balanced model</td>
+            <td>Strong instruction following without frontier overhead</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-file planning &amp; hard debugging</strong></td>
+            <td>Frontier reasoning model</td>
+            <td>Higher first-pass accuracy saves total retries &amp; human time</td>
+          </tr>
+          <tr>
+            <td><strong>Escalation fallback</strong></td>
+            <td>Step up one tier on retry #2</td>
+            <td>Pay extra only for the ~5–10% of genuinely tricky runs</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Prompt Caching Is Free Margin (If You Order Your Prompt Properly)</h2>
+
+      <p>Provider prompt caching only works when the <strong>prefix of your prompt stays byte-for-byte identical</strong> across turns and runs. One tiny mistake — injecting a live timestamp, random UUID, or per-user counter on line 2 of the system prompt — silently drops your cache hit rate to zero.</p>
+
+      <p>Always order every prompt from <strong>most static to most dynamic</strong>: system rules and tool schemas first, stable domain docs second, compacted state ledger third, and live user input / timestamps strictly at the very end.</p>
+
+      <h2>A Lightweight Budget Guard &amp; Model Router Pattern</h2>
+
+      <pre><code>type ModelTier = 'fast' | 'balanced' | 'frontier';
+
+interface StepSpec {
+  kind: 'classify' | 'extract' | 'tool_step' | 'plan';
+  attempt: number;
+  estimatedInputTokens: number;
+}
+
+function chooseModelTier(spec: StepSpec, remainingBudgetUsd: number): ModelTier {
+  if (remainingBudgetUsd &lt; 0.03) return 'fast';
+  if (spec.attempt &gt;= 2) return 'frontier'; // Escalate only after a failed attempt
+
+  switch (spec.kind) {
+    case 'classify':
+    case 'extract':
+      return 'fast';
+    case 'tool_step':
+      return 'balanced';
+    case 'plan':
+      return 'frontier';
+  }
+}
+
+function assertTenantBudget(spentTodayUsd: number, dailyCapUsd: number, estimatedCostUsd: number) {
+  if (spentTodayUsd + estimatedCostUsd &gt; dailyCapUsd) {
+    throw new Error(`Tenant daily AI budget exceeded (${dailyCapUsd.toFixed(2)} USD). Routing to fallback/queue.`);
+  }
+}</code></pre>
+
+      <h2>Complete Agent Harness Architecture Checklist</h2>
+      <p>If you followed all six parts of this series, you now have the blueprint for building reliable, auditable, cost-predictable AI agents in 2027:</p>
+      <ol>
+        <li><strong>Harness-first mindset:</strong> treat the model as a swappable core inside disciplined runtime code.</li>
+        <li><strong>Bounded context:</strong> pin invariants, disclose tools progressively, compact noisy logs to artifact pointers.</li>
+        <li><strong>Layered evals:</strong> block PRs with deterministic assertions before spending tokens on calibrated LLM judges.</li>
+        <li><strong>Agent-ready tools:</strong> strict schemas, runtime idempotency keys, scoped roles, and recoverable error hints.</li>
+        <li><strong>Durable execution:</strong> event-sourced checkpoints, hard circuit breakers, and zero-cost human approval pauses.</li>
+        <li><strong>Observability &amp; cost control:</strong> replayable step traces, static-prefix prompt caching, per-tenant caps, and tiered routing.</li>
+      </ol>
+
+      <p>None of this requires chasing the latest demo framework. It is just solid distributed systems engineering applied to probabilistic software — and that is exactly what wins in production.</p>
+    </div>
+        </article></main></div></div>
+  </body>
+</html>
+  
