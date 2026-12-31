@@ -32,6 +32,16 @@ export default defineConfig({
     },
   },
   build: {
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter(
+          dep =>
+            !dep.includes('vendor-spline') &&
+            !dep.includes('vendor-recharts') &&
+            !dep.includes('vendor-hls') &&
+            !dep.includes('vendor-shaders')
+        ),
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
